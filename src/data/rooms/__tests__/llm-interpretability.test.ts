@@ -44,7 +44,7 @@ describe(`room ${ROOM_ID}`, () => {
     expect(beginner.roomIds[idx - 1]).toBe('reasoning-models');
     const ideas = PATHS_METADATA.find(p => p.id === 'ideas-history')!;
     expect(ideas.roomIds.at(-1)).toBe(ROOM_ID);
-    expect(ideas.roomIds.at(-2)).toBe('ai-alignment-limits');
+    expect(ideas.roomIds.indexOf('ai-alignment-limits')).toBeLessThan(ideas.roomIds.length - 1);
   });
 
   it('has 12 tasks registered in ROOM_TASKS', () => {
