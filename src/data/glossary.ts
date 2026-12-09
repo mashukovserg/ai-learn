@@ -1197,4 +1197,20 @@ export const GLOSSARY: Record<string, GlossaryTerm> = {
       en: 'All the training that comes after pretraining and turns a "text continuer" into an assistant: usually SFT on examples of instructions and answers first, then reinforcement learning — on human ratings (RLHF) or on tasks with verifiable answers, such as maths and code. Formally this is transfer learning too: the pretrained weights shift toward a new goal. It uses orders of magnitude less data than pretraining, yet it changes the product\'s behaviour noticeably.',
     },
   },
+  'ai-overviews': {
+    id: 'ai-overviews',
+    term: { ru: 'AI Overviews', en: 'AI Overviews' },
+    definition: {
+      ru: 'AI Overviews — блок Google Поиска, в котором языковая модель пишет короткий ответ по найденным страницам и ставит его над органическими ссылками; источники показаны ссылками сбоку или под текстом. Вырос из эксперимента Search Generative Experience (Search Labs, май 2023), запущен в США в мае 2024 года и к концу 2024-го расширен на большинство стран. Ключевая особенность формы: список результатов сохранён, но первый экран занимает сгенерированный текст — поэтому спор об этом продукте идёт не о качестве ответов, а о том, сколько трафика доходит до источников.',
+      en: 'AI Overviews is the Google Search block in which a language model writes a short answer from retrieved pages and places it above the organic links; sources are shown as links beside or below the text. It grew out of the Search Generative Experience experiment (Search Labs, May 2023), launched in the US in May 2024 and reached most countries by the end of that year. The defining trait of the form: the result list is kept, but the first screen belongs to generated text — which is why the argument about this product is less about answer quality than about how much traffic still reaches the sources.',
+    },
+  },
+  'ironies-of-automation': {
+    id: 'ironies-of-automation',
+    term: { ru: 'Иронии автоматизации', en: 'Ironies of automation' },
+    definition: {
+      ru: 'Чем больше задачи отдано автомату, тем хуже человек готов вмешаться, когда автомат ошибётся: навык ручного управления без практики угасает, следить за системой, которая почти всегда права, скучно и трудно, а вмешательство требуется в самых редких и сложных ситуациях. Это наблюдение Лизанн Бейнбридж из статьи «Ironies of automation» (Automatica, 1983). Следствие для любых схем «модель решает, человек присматривает»: надзор нужно проектировать как работу с тренировкой и реальными полномочиями, а не как подпись под готовым решением.',
+      en: 'The more of a task is handed to the automation, the less prepared the human is to step in when it fails: manual skill decays without practice, watching a system that is almost always right is dull and hard, and intervention is demanded in the rarest and hardest situations. The observation is Lisanne Bainbridge\'s, from "Ironies of automation" (Automatica, 1983). The consequence for any "the model decides, a human watches" scheme: oversight has to be designed as real work with practice and real authority, not as a signature under a finished decision.',
+    },
+  },
 };
