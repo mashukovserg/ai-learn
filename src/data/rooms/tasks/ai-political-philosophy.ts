@@ -196,4 +196,21 @@ export const aiPoliticalPhilosophyTasks: LocalizedTask[] = [
       passingScore: 70,
     },
   },
+  {
+    id: 10,
+    type: 'input',
+    question: {
+      ru: 'Как Джон Ролз называет мысленный эксперимент, в котором принципы общества выбирают за «завесой неведения», не зная своего класса, здоровья и талантов? Впишите название из двух слов.',
+      en: 'What does John Rawls call the thought experiment in which principles of society are chosen behind a "veil of ignorance", without knowing one\'s class, health or talents? Type the two-word name.',
+    },
+    answer: ['первоначальное положение', 'исходное положение', 'original position', 'the original position'],
+    hint: {
+      ru: 'Глава 3: термин стоит в тексте ссылкой на энциклопедию.',
+      en: 'Chapter 3: the term is a link to an encyclopedia entry in the text.',
+    },
+    explanation: {
+      ru: 'Верно. Первоначальное положение не выдаёт готовый закон, но меняет бремя доказательства: порядок должен быть приемлем для того, кому достанется худшая позиция.',
+      en: 'Correct. The original position does not output a ready-made statute, but it shifts the burden of proof: the arrangement must be acceptable to whoever ends up in the worst position.',
+    },
+  },
 ];
