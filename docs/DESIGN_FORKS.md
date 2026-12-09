@@ -394,7 +394,19 @@ inside the reading flow), both themes, 375 px — and judge by eye.
 headers, mono meta + progress on the right, one "continue" line as the only accent), **C** two columns
 (text list of paths left, the selected path's numbered rooms right — merges `/paths` and
 `/paths/[id]`), **D** compact two-column grid of quiet cards. A criteria table scores each against
-the five properties above. The room-page variants remain the next page to add.
+the five properties above.
+
+**Picker, second page — the room page (built 2026-12-09).**
+[`room-structure-picker.html`](room-structure-picker.html) shows AC-303 `agentic-team-protocols` in four
+layouts on real content (five chapter titles, the full text of chapter 1, tasks 1–12 and their types;
+task 1 is solvable in every variant), both themes, desktop and 375 px. **A** current (theory in one
+frame, a sticky rail with one task card and a progress card). **B** three columns, docs-style
+(chapters left, a 68ch reading column, a "Tasks" section of rows that expand in place, a thin rail
+listing all 12 tasks with status). **C** tasks inside the reading flow (a "Check" after each chapter,
+marked by an accent line rather than a frame; the mentor and mission tasks as a room finale; a thin
+TOC with per-chapter counters). **D** two modes, "Read" and "Practice" (text only, or tasks one by
+one with steps, TryHackMe/Duolingo-style). The task-to-chapter mapping in B–C is a demo: tasks have no
+chapter field today, so C would need one on ~600 tasks.
 
 **Current pick:** none yet — the shipped layout stays until a variant is chosen.
 

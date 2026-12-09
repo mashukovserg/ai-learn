@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Learn · Fork 6: структура страницы комнаты</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#0b0b0a;color:#e6e2da;line-height:1.5;-webkit-font-smoothing:antialiased;padding:28px 22px 60px}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+h1 .muted{color:#6b665e;font-weight:400}
+.lede{color:#8f8a82;font-size:13.5px;max-width:84ch;margin-bottom:10px}
+.lede b{color:#c9c4ba;font-weight:500}
+.lede a{color:#34d399;text-decoration:none;border-bottom:1px solid rgba(52,211,153,.35)}
+.crit{color:#8f8a82;font-size:13px;max-width:82ch;margin:0 0 22px 18px}
+.crit li{margin-bottom:3px}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.controls .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b665e;min-width:118px}
+button{font:inherit;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.opt{background:#161615;border:1px solid #2b2926;color:#c9c4ba;border-radius:9px;padding:7px 13px;font-size:13px}
+.opt:hover{border-color:#4a4640}
+.opt.on{border-color:#34d399;color:#fff;background:#16201b}
+.controls-gap{height:20px}
+.variant{margin-bottom:52px}
+.vhead{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+.vhead h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.vtag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2.5px 8px;border-radius:99px;border:1px solid #2b2926;color:#8f8a82}
+.vtag.cur{border-color:#7a4a1e;color:#e0a458}
+.vtag.rec{border-color:#2c5a41;color:#34d399}
+.vdesc{color:#8f8a82;font-size:13px;max-width:86ch;margin-bottom:6px}
+.tradeoff{font-size:12.5px;max-width:86ch;margin-bottom:14px}
+.tradeoff b{color:#a8b89d;font-weight:500}
+.tradeoff s{color:#b8938d;text-decoration:none;font-weight:500}
+.tradeoff span{color:#736e66}
+
+/* stage = the site's content area, real tokens from globals.css */
+.stage{border:1px solid #2b2926;border-radius:14px;padding:30px 28px 34px;container-type:inline-size;margin:0 auto;max-height:860px;overflow:auto}
+.stage.narrow{max-width:375px;padding:20px 16px 26px}
+.stage[data-page="dark"]{background:#121211;
+  --input:#1a1917;--card:#1c1b19;--card-dark:#171715;--deep:#0e0e0d;--muted:#2d2b28;
+  --b-card:#2b2926;--b-sub:#302e2b;--b-emph:#393733;
+  --t1:#e5e5e5;--t2:#a3a3a3;--t3:#737373;--t4:#525252;--heading:#d4d4d4;--body:#d4d4d4;
+  --acc:#34d399;--acc300:#6ee7b7;--acc950:#022c22;--acc-dim:rgba(16,185,129,.10);--acc-line:rgba(16,185,129,.35);
+  --hover:rgba(255,255,255,.03);--chip:rgba(255,255,255,.05);--track:#2d2b28}
+.stage[data-page="light"]{background:#fafafa;
+  --input:#ffffff;--card:#ffffff;--card-dark:#ffffff;--deep:#f2f2f2;--muted:#efefef;
+  --b-card:#e4e4e4;--b-sub:#dcdcdc;--b-emph:#cfcfcf;
+  --t1:#1a1a1a;--t2:#4d4d4d;--t3:#6f6f6f;--t4:#9e9e9e;--heading:#3f3f46;--body:#262626;
+  --acc:#047857;--acc300:#065f46;--acc950:#ecfdf5;--acc-dim:rgba(4,120,87,.08);--acc-line:rgba(4,120,87,.35);
+  --hover:rgba(0,0,0,.03);--chip:rgba(0,0,0,.045);--track:#e7e5e4}
+.stage svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.page{color:var(--t1);max-width:1120px;margin:0 auto}
+
+/* shared bits */
+.crumbs{font-size:12.5px;color:var(--t3);margin-bottom:14px}
+.crumbs b{color:var(--t2);font-weight:500}
+.rt{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px;color:var(--t1)}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--t3);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta .sep{color:var(--t4)}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:#fbbf24}
+.chh{font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--heading);margin:0 0 14px;line-height:1.3}
+.prose p{font-size:15.5px;line-height:1.75;color:var(--body);margin-bottom:16px}
+.prose .term{color:var(--acc);border-bottom:1px dashed var(--acc-line)}
+.folded{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--t4);margin:-4px 0 30px}
+.q{font-size:15px;font-weight:600;color:var(--t1);line-height:1.45;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.o{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:none;border:1px solid var(--b-sub);border-radius:6px;padding:9px 12px;font-size:14px;color:var(--t2);line-height:1.45}
+.o:hover{border-color:var(--b-emph);color:var(--t1)}
+.o .r{width:13px;height:13px;border:1.5px solid var(--t4);border-radius:50%;margin-top:3px;flex-shrink:0}
+.o.ok{border-color:var(--acc-line);color:var(--t1);background:var(--acc-dim)}
+.o.ok .r{border-color:var(--acc);background:var(--acc)}
+.o.bad{border-color:#7f3b36;color:var(--t2)}
+.fb{font-size:13.5px;color:var(--t2);margin-top:10px;line-height:1.55;display:none}
+.fb.show{display:block}
+.fb b{color:var(--acc);font-weight:600}
+.ttype{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.track{height:2px;background:var(--track);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc)}
+
+/* ===== A · current ===== */
+.a-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.a-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--acc-dim);color:var(--acc);border:1px solid var(--acc-line);font-family:inherit}
+.a-head{margin-bottom:22px}
+.a-head .meta{font-family:inherit;font-size:13px}
+.a-theory{background:var(--card-dark);border:1px solid var(--b-card);border-radius:12px;padding:26px 26px 8px}
+.a-rail{position:sticky;top:0;display:flex;flex-direction:column;gap:14px}
+.a-box{background:var(--card-dark);border:1px solid var(--b-card);border-radius:12px;padding:16px}
+.a-boxh{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.a-task{border:1px solid var(--b-sub);border-radius:10px;padding:12px;background:var(--input)}
+.a-task .q{font-size:14px}
+.a-task .o{background:var(--card);font-size:13px}
+.a-prog{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.a-prog b{color:var(--acc)}
+@container (max-width:760px){ .a-grid{grid-template-columns:1fr} .a-rail{position:static} .a-theory{padding:18px 16px 4px} }
+
+/* ===== B · three columns, docs-style ===== */
+.b-grid{display:grid;grid-template-columns:200px minmax(0,68ch) 220px;gap:40px;justify-content:center;align-items:start}
+.b-left,.b-right{position:sticky;top:0;font-size:13px}
+.nh{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin:0 0 8px}
+.b-ch{display:block;padding:5px 10px;color:var(--t2);border-left:1px solid var(--b-sub);text-decoration:none;line-height:1.4}
+.b-ch:hover{color:var(--t1)}
+.b-ch.on{color:var(--t1);border-left-color:var(--acc)}
+.b-ch .n{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--t4);margin-right:6px}
+.b-head{margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--b-sub)}
+.b-tl{list-style:none;margin-bottom:18px}
+.b-tl li{display:grid;grid-template-columns:20px 14px 1fr;gap:6px;align-items:center;padding:4px 0;color:var(--t2);font-size:12.5px;cursor:pointer}
+.b-tl li:hover{color:var(--t1)}
+.b-tl .i{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--t4)}
+.b-tl .s{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--t4)}
+.b-tl li.done .s{background:var(--acc);border-color:var(--acc)}
+.b-tl li.on{color:var(--t1)}
+.b-tl li.on .s{border-color:var(--acc)}
+.b-tasks{border-top:1px solid var(--b-sub);margin-top:10px;padding-top:26px}
+.b-tasks h3{font-size:20px;font-weight:600;color:var(--heading);margin-bottom:6px}
+.b-tasks .sub{font-size:13.5px;color:var(--t3);margin-bottom:18px}
+.b-trow{border-bottom:1px solid var(--b-sub)}
+.b-trow>.hd{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;padding:12px 0;cursor:pointer;font-size:14.5px;color:var(--t2)}
+.b-trow>.hd:hover{color:var(--t1)}
+.b-trow .i{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t4)}
+.b-trow .ty{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--t3)}
+.b-trow.open>.hd{color:var(--t1);font-weight:500}
+.b-trow .bd{display:none;padding:0 0 18px 38px}
+.b-trow.open .bd{display:block}
+@container (max-width:1000px){ .b-grid{grid-template-columns:180px minmax(0,1fr);gap:30px} .b-right{display:none} }
+@container (max-width:640px){ .b-grid{grid-template-columns:1fr} .b-left{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--b-sub)} .b-left .nh{display:none} .b-ch{white-space:nowrap;border:1px solid var(--b-sub);border-radius:99px;padding:4px 11px;font-size:12.5px} .b-ch.on{border-color:var(--acc-line)} .b-trow .bd{padding-left:0} }
+
+/* ===== C · tasks inside the reading flow ===== */
+.c-grid{display:grid;grid-template-columns:minmax(0,70ch) 210px;gap:48px;justify-content:center;align-items:start}
+.c-right{position:sticky;top:0;font-size:13px}
+.c-head{margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--b-sub)}
+.c-toc a{display:flex;justify-content:space-between;gap:8px;padding:5px 0 5px 10px;border-left:1px solid var(--b-sub);color:var(--t2);text-decoration:none;font-size:12.5px;line-height:1.4}
+.c-toc a.on{color:var(--t1);border-left-color:var(--acc)}
+.c-toc a .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--t4);white-space:nowrap}
+.c-toc a .k.ok{color:var(--acc)}
+.c-check{margin:6px 0 40px;border-left:2px solid var(--acc-line);padding:4px 0 4px 18px}
+.c-check .lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.c-check .more{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--t3);margin-top:14px}
+.c-final{border-top:1px solid var(--b-sub);padding-top:24px;margin-top:10px}
+.c-final h3{font-size:20px;font-weight:600;color:var(--heading);margin-bottom:6px}
+.c-final .sub{font-size:13.5px;color:var(--t3);margin-bottom:14px}
+.c-final .row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--b-sub);font-size:14.5px;color:var(--t2)}
+.c-final .row .i{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t4)}
+.c-final .row .ty{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--t3)}
+@container (max-width:760px){ .c-grid{grid-template-columns:1fr} .c-right{display:none} .c-check{padding-left:12px} }
+
+/* ===== D · two modes: read / practise ===== */
+.d-head{margin-bottom:0}
+.d-tabs{display:flex;gap:22px;border-bottom:1px solid var(--b-sub);margin:20px 0 28px}
+.d-tab{background:none;border:0;border-bottom:2px solid transparent;padding:0 0 10px;font-size:14px;color:var(--t3);margin-bottom:-1px}
+.d-tab.on{color:var(--t1);border-bottom-color:var(--acc)}
+.d-tab .c{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t4);margin-left:6px}
+.d-body{max-width:68ch;margin:0 auto}
+.d-step{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--t3);margin-bottom:8px}
+.d-dots{display:flex;gap:4px;margin-bottom:26px}
+.d-dots i{flex:1;height:3px;border-radius:2px;background:var(--track)}
+.d-dots i.done{background:var(--acc)}
+.d-dots i.on{background:var(--t2)}
+.d-nav{display:flex;justify-content:space-between;margin-top:22px;font-size:13.5px}
+.d-nav a{color:var(--t3);text-decoration:none}
+.d-nav a.go{color:var(--acc);font-weight:500}
+.d-end{margin-top:30px;padding-top:18px;border-top:1px solid var(--b-sub);font-size:13.5px;color:var(--t3)}
+.d-end a{color:var(--acc);text-decoration:none;font-weight:500}
+
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{border-bottom:1px solid #2b2926;padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6b665e;font-weight:500}
+td{color:#c9c4ba}
+td.y{color:#34d399}td.n{color:#e08a7f}td.p{color:#e0a458}
+.foot{color:#8f8a82;font-size:13px;max-width:86ch;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fork 6 · страница комнаты <span class="muted">— четыре раскладки</span></h1>
+  <p class="lede">
+    Вторая страница пикера <b>Fork 6 — структура и плотность</b> (<a href="DESIGN_FORKS.md">DESIGN_FORKS.md</a>; первая —
+    <a href="structure-picker.html">«Пути обучения»</a>). Одна и та же комната в четырёх раскладках: A — как сейчас, B–D — альтернативы.
+    Контент настоящий: комната <span class="mono">agentic-team-protocols</span> (AC-303) в <span class="mono">main</span> на 09.12.2026 —
+    заголовки пяти глав, полный текст главы 1, задания 1–12 и их типы. Главы 2–5 в макете свёрнуты.
+    <b>Привязка заданий к главам демонстрационная</b> (сейчас у заданий нет поля главы), прогресс тоже: пройдено 3 задания из 12.
+    Задание 1 можно решить в любом варианте. Сайдбар сайта не показан — он общий для всех вариантов и решается отдельно.
+  </p>
+  <p class="lede">Критерии Fork 6:</p>
+  <ol class="crit">
+    <li>Одна поверхность: блоки разделяет тонкая линия или чуть более светлая заливка, а не рамка.</li>
+    <li>Иерархия шрифтом и воздухом: два уровня заголовков, колонка чтения 65–70 символов, моно-метаданные.</li>
+    <li>Навигация текстом: список строк, а не плитки.</li>
+    <li>Правая колонка тонкая — оглавление и свойства, а не вторая стопка карточек.</li>
+    <li>Один акцент на экран: цвет несёт состояние и одно действие.</li>
+  </ol>
+  <div class="controls">
+    <span class="lbl">Тема сайта</span>
+    <button class="opt on" data-theme="dark">Тёмная (terminal)</button>
+    <button class="opt" data-theme="light">Светлая (saas)</button>
+  </div>
+  <div class="controls">
+    <span class="lbl">Ширина</span>
+    <button class="opt on" data-width="wide">Десктоп</button>
+    <button class="opt" data-width="narrow">Телефон, 375 px</button>
+  </div>
+  <div class="controls-gap"></div>
+
+  <section class="variant">
+    <div class="vhead"><h2>A · Как сейчас — теория в рамке, задания в липкой колонке</h2><span class="vtag cur">сейчас в проде</span></div>
+    <p class="vdesc">Теория — одна большая карточка. Справа — вторая колонка из двух карточек: «Задания комнаты» с одним заданием за раз и «Прогресс».</p>
+    <p class="tradeoff"><b>Плюс:</b> задание всегда на виду, пока читаешь. <s>Минус:</s> три рамки на экране; колонка теории узкая (на ноутбуке ~45 символов в строке); правая колонка спорит с текстом за внимание; варианты ответа в карточке внутри карточки. Не видно, сколько всего заданий и к какой главе относится текущее. <span>Против критериев 1, 2 и 4.</span></p>
+    <div class="stage" data-page="dark"><div class="page" id="A"></div></div>
+  </section>
+
+  <section class="variant">
+    <div class="vhead"><h2>B · Три колонки, как документация</h2><span class="vtag rec">гипотеза Fork 6</span></div>
+    <p class="vdesc">Слева — главы текстом. В центре — чтение шириной 68 символов без рамки, после глав — раздел «Задания»: строки, каждая раскрывается по месту. Справа — тонкий список всех 12 заданий со статусами и линия прогресса. Референс — Vercel Docs, Resend, Claude Docs.</p>
+    <p class="tradeoff"><b>Плюс:</b> лучшая читаемость; вся структура комнаты видна сразу — и главы, и задания. <s>Минус:</s> задания физически отделены от текста — к ним надо прокрутить или перейти по списку справа; на ноутбуке 1280 px правая колонка уже не помещается и прячется. <span>Ближе всего к исходной гипотезе.</span></p>
+    <div class="stage" data-page="dark"><div class="page" id="B"></div></div>
+  </section>
+
+  <section class="variant">
+    <div class="vhead"><h2>C · Задания внутри потока чтения</h2><span class="vtag rec">учебный ритм</span></div>
+    <p class="vdesc">Одна колонка чтения. После каждой главы — «Проверка»: её задания прямо в тексте, без рамки, с линией акцента слева. Итоговые задания (диалог с ментором, миссия) — в конце. Справа — тонкое оглавление, где у каждой главы счётчик решённых заданий. Референс — Brilliant, интерактивные учебники.</p>
+    <p class="tradeoff"><b>Плюс:</b> прочитал — сразу проверил себя на этом же месте; тон «учебника», а не «документации»; на телефоне работает без переделки. <s>Минус:</s> нужно поле «глава» у каждого задания (сейчас его нет — 57 комнат на разметку); страница становится длиннее. <span>Требует изменения данных, не только вёрстки.</span></p>
+    <div class="stage" data-page="dark"><div class="page" id="C"></div></div>
+  </section>
+
+  <section class="variant">
+    <div class="vhead"><h2>D · Два режима: «Читать» и «Практика»</h2><span class="vtag">просто и строго</span></div>
+    <p class="vdesc">Под заголовком — две вкладки. «Читать» — только текст, одна колонка 68 символов. «Практика» — задания по одному, с шагами сверху и кнопкой «Дальше», как в Duolingo или TryHackMe. Нажмите вкладку, чтобы переключить.</p>
+    <p class="tradeoff"><b>Плюс:</b> ничего не отвлекает: в каждом режиме одна задача; меньше всего изменений в данных; практика по шагам хорошо ложится на геймификацию. <s>Минус:</s> во время практики текст не виден — чтобы подсмотреть, нужно переключиться; теряется «задание рядом с текстом», которое есть сейчас. <span>Похоже на комнаты TryHackMe, на которые опирается проект.</span></p>
+    <div class="stage" data-page="dark"><div class="page" id="D"></div></div>
+  </section>
+
+  <section class="variant">
+    <div class="vhead"><h2>Сравнение по критериям Fork 6</h2></div>
+    <table>
+      <thead><tr><th>Критерий</th><th>A · сейчас</th><th>B · три колонки</th><th>C · в потоке</th><th>D · два режима</th></tr></thead>
+      <tbody>
+        <tr><td>1. Одна поверхность</td><td class="n">3 рамки + рамки вариантов</td><td class="y">линии</td><td class="y">линии, акцент слева</td><td class="y">линии</td></tr>
+        <tr><td>2. Ширина чтения 65–70 симв.</td><td class="n">~45 на ноутбуке</td><td class="y">68</td><td class="y">70</td><td class="y">68</td></tr>
+        <tr><td>3. Навигация текстом</td><td class="n">нет оглавления</td><td class="y">главы слева</td><td class="y">оглавление справа</td><td class="p">только вкладки</td></tr>
+        <tr><td>4. Тонкая правая колонка</td><td class="n">стопка карточек</td><td class="y">список заданий</td><td class="y">оглавление</td><td class="y">нет колонки</td></tr>
+        <tr><td>5. Один акцент</td><td class="p">бейдж, процент, иконки</td><td class="y">статусы</td><td class="y">линия проверки</td><td class="y">шаги</td></tr>
+        <tr><td>Задание рядом с текстом</td><td class="y">да, всегда</td><td class="p">ниже, по прокрутке</td><td class="y">сразу после главы</td><td class="n">другой режим</td></tr>
+        <tr><td>Видно все задания</td><td class="n">нет</td><td class="y">да</td><td class="p">по главам</td><td class="y">шаги</td></tr>
+        <tr><td>Изменения в данных</td><td class="y">—</td><td class="y">нет</td><td class="n">поле «глава» у ~600 заданий</td><td class="y">нет</td></tr>
+        <tr><td>Телефон 375 px</td><td class="p">колонка уходит вниз</td><td class="p">главы лентой</td><td class="y">без изменений</td><td class="y">без изменений</td></tr>
+      </tbody>
+    </table>
+    <p class="foot">Как выбрать: назовите букву. Варианты сочетаются — например, B для чтения и пошаговая практика D вместо раздела «Задания», или C без поля «глава» (все проверки в конце, как в B). Выбор стоит согласовать с первой страницей пикера, чтобы пути и комнаты говорили на одном языке.</p>
+  </section>
+</div>
+
+<script>
+const I = {
+  arrow:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  help:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+};
+
+// Real content: agentic-team-protocols (AC-303) on main, 2026-12-09.
+const TITLE = 'AC-303: Командные протоколы Agent Coding';
+const CH = [
+  'Глава 1: У кода больше нет автора, который помнит',
+  'Глава 2: Что должен нести пул-реквест от агента',
+  'Глава 3: Рубрика ревью — что проверяет человек, чего не проверит CI',
+  'Глава 4: Передача работы — сессия закрывается, запись остаётся',
+  'Глава 5: Кто меняет правила — общий файл как командный договор',
+];
+const P1 = [
+  'Пока код писали люди, у каждой странной строки был тот, кого можно спросить. Он мог уйти в отпуск или уволиться, но обычно помнил, почему сделал так. Когда код пишет <span class="term">агент</span>, этот человек исчезает дважды. Сессия агента закрывается и не помнит ничего — у неё нет вчера. А человек, который её вёл, часто не может объяснить diff, потому что читал не diff, а рассказ агента о нём. Объём кода растёт, а память о том, зачем он такой, падает.',
+  'Насколько ненадёжно ощущение «всё в порядке», показал эксперимент METR летом 2025 года. 16 опытных разработчиков открытых проектов решали 246 задач в своих же репозиториях; половину — с ИИ-инструментами, половину — без, по жребию. До начала они ожидали ускорения на 24%; после — были уверены, что стали быстрее на 20%. Замер показал, что с ИИ они были медленнее на 19%. Разрыв между ощущением и результатом — сорок процентных пунктов. Команда, которая опирается на «мне кажется, стало лучше», опирается на самый ненадёжный из имеющихся приборов.',
+  'На уровне организаций та же картина. Отчёт DORA за 2024 год, построенный на опросе нескольких тысяч специалистов, связал рост внедрения ИИ на 25% со снижением пропускной способности поставки на 1,5% и стабильности поставки — доли изменений, которые не пришлось откатывать или срочно чинить, — на 7,2%. Исследование GitClear на 211 миллионах изменённых строк за 2020–2024 годы добавляет механику: доля повторяющихся блоков выросла с 8,3% до 12,3% изменённых строк, а доля перемещённых строк — след рефакторинга — упала с 25% до менее 10%. Кода становится больше, повторов больше, наведения порядка меньше.',
+  'Ни одна из этих цифр не говорит «не используйте агентов». Они говорят, что устные договорённости перестали справляться. Договорённость «мы так обычно делаем» держится, пока её автор в комнате; с агентами появляется второй отсутствующий автор, и держаться уже не на ком. То, что записано и продолжает действовать в отсутствие обоих, называется протоколом. В этой комнате их четыре: что должен нести пул-реквест, как его читают, как передают незаконченную работу и кто меняет общие правила.',
+];
+// Tasks 1–12 (real questions, shortened labels). ch = DEMO chapter mapping.
+const T = [
+  {t:'Чем командный протокол отличается от «мы так обычно делаем»?', ty:'выбор', ch:0},
+  {t:'«Это не я писал, это агент» — кто отвечает за изменение?', ty:'выбор', ch:0},
+  {t:'Четыре поля шаблона пул-реквеста от агента', ty:'несколько', ch:1},
+  {t:'После какого размера изменения ревью теряет находки?', ty:'термин', ch:1},
+  {t:'Порядок рубрики ревью — от первого вопроса к решению', ty:'порядок', ch:2},
+  {t:'Почему одобрение того, кто вёл агента, — не ревью?', ty:'выбор', ch:2},
+  {t:'Разложите записи по трём местам', ty:'категории', ch:3},
+  {t:'Решение из журнала устарело — что делать?', ty:'выбор', ch:3},
+  {t:'Правила изменения общего файла правил', ty:'несколько', ch:4},
+  {t:'Какая метрика говорит о стабильности поставки?', ty:'выбор', ch:4},
+  {t:'Ментор: «Одобрить до обеда»', ty:'диалог', ch:5},
+  {t:'Миссия: конец дня, задача не закрыта', ty:'миссия', ch:5},
+];
+const DONE = 3;
+const Q1 = {
+  q:'Чем командный протокол отличается от «мы так обычно делаем»?',
+  o:['Протокол записан и продолжает действовать, когда автора договорённости нет рядом, а сессия агента уже закрыта',
+     'Протокол хранится в голове тимлида, который отвечает на вопросы',
+     'Протокол — это набор настроек агента, одинаковый у всех'],
+  ok:0,
+  ex:'Устная договорённость держится, пока её автор в комнате. С агентами появляется второй отсутствующий автор — сессия, у которой к вечеру нет памяти. Протокол — то, что переживает обоих.',
+};
+let qid = 0;
+const task1 = () => { const id = 'q' + (qid++); return `
+  <div class="q">${Q1.q}</div>
+  <div class="opts" data-q="${id}">${Q1.o.map((o,i)=>`<button class="o" data-i="${i}"><span class="r"></span><span>${o}</span></button>`).join('')}</div>
+  <div class="fb" id="${id}"><b>Верно.</b> ${Q1.ex}</div>`; };
+const prose = () => '<div class="prose">' + P1.map(p=>`<p>${p}</p>`).join('') + '</div>';
+const folded = '<div class="folded">… текст главы свёрнут в макете</div>';
+const meta = `<div class="meta"><span class="dot"></span>средний<span class="sep">·</span>35 мин<span class="sep">·</span>5 глав<span class="sep">·</span>12 заданий<span class="sep">·</span>${DONE}/12</div>`;
+const crumbs = '<div class="crumbs">Комнаты / Агентная разработка / <b>AC-303</b></div>';
+
+// A · current
+document.getElementById('A').innerHTML = `
+  <div class="a-grid">
+    <div>
+      <div class="a-head">${crumbs}<div class="rt">${TITLE}</div><div class="meta"><span class="a-badge">СРЕДНИЙ</span><span style="display:inline-flex;gap:6px;align-items:center">${I.clock} 35 мин</span></div></div>
+      <div class="a-theory"><div class="chh">${CH[0]}</div>${prose()}<div class="chh">${CH[1]}</div>${folded}</div>
+    </div>
+    <div class="a-rail">
+      <div class="a-box"><div class="a-boxh">${I.help} Задания комнаты</div><div class="a-task">${task1()}</div></div>
+      <div class="a-box"><div class="a-prog"><span>Прогресс</span><b>25%</b></div><div class="track"><i style="width:25%"></i></div></div>
+    </div>
+  </div>`;
+
+// B · three columns
+const bRows = T.map((x,i)=>`<div class="b-trow ${i===DONE?'open':''}"><div class="hd"><span class="i">${String(i+1).padStart(2,'0')}</span><span>${x.t}</span><span class="ty">${i<DONE?'✓ ':''}${x.ty}</span></div><div class="bd">${i===0||i===DONE?task1():'<div class="folded" style="margin:0">… задание свёрнуто в макете</div>'}</div></div>`).join('');
+document.getElementById('B').innerHTML = `
+  <div class="b-grid">
+    <nav class="b-left"><div class="nh">Главы</div>${CH.map((c,i)=>`<a class="b-ch ${i===0?'on':''}" href="#" onclick="return false"><span class="n">${i+1}</span>${c.replace(/^Глава \d+: /,'')}</a>`).join('')}<a class="b-ch" href="#" onclick="return false"><span class="n">→</span>Задания</a></nav>
+    <main>
+      <div class="b-head">${crumbs}<div class="rt">${TITLE}</div>${meta}</div>
+      <div class="chh">${CH[0]}</div>${prose()}
+      ${CH.slice(1).map(c=>`<div class="chh">${c}</div>${folded}`).join('')}
+      <div class="b-tasks"><h3>Задания</h3><p class="sub">12 заданий по всем главам. Строка раскрывается по нажатию.</p>${bRows}</div>
+    </main>
+    <aside class="b-right"><div class="nh">Задания · ${DONE}/12</div><div class="track" style="margin-bottom:12px"><i style="width:${DONE/12*100}%"></i></div>
+      <ul class="b-tl">${T.map((x,i)=>`<li class="${i<DONE?'done':''} ${i===DONE?'on':''}"><span class="i">${String(i+1).padStart(2,'0')}</span><span class="s"></span><span>${x.t.length>34?x.t.slice(0,32)+'…':x.t}</span></li>`).join('')}</ul></aside>
+  </div>`;
+document.querySelectorAll('#B .b-trow>.hd').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+
+// C · in-flow checks
+const byCh = c => T.map((x,i)=>({...x,i})).filter(x=>x.ch===c);
+const cnt = c => { const a=byCh(c); const d=a.filter(x=>x.i<DONE).length; return `<span class="k ${d===a.length?'ok':''}">${d}/${a.length}</span>`; };
+const check = c => { const a=byCh(c); return `<div class="c-check"><div class="lab">Проверка · ${a.length} задания</div>${c===0?task1():''}<div class="more">${c===0?'Следующее: ':''}${a.slice(c===0?1:0).map(x=>String(x.i+1).padStart(2,'0')+' '+x.t).join('<br>')}</div></div>`; };
+document.getElementById('C').innerHTML = `
+  <div class="c-grid">
+    <main>
+      <div class="c-head">${crumbs}<div class="rt">${TITLE}</div>${meta}</div>
+      <div class="chh">${CH[0]}</div>${prose()}${check(0)}
+      ${CH.slice(1).map((c,k)=>`<div class="chh">${c}</div>${folded}${check(k+1)}`).join('')}
+      <div class="c-final"><h3>Итог комнаты</h3><p class="sub">Два задания на всю комнату сразу.</p>${byCh(5).map(x=>`<div class="row"><span class="i">${x.i+1}</span><span>${x.t}</span><span class="ty">${x.ty}</span></div>`).join('')}</div>
+    </main>
+    <aside class="c-right"><div class="nh">На этой странице</div><div class="c-toc">${CH.map((c,i)=>`<a href="#" onclick="return false" class="${i===0?'on':''}"><span>${c.replace(/^Глава \d+: /,'')}</span>${cnt(i)}</a>`).join('')}<a href="#" onclick="return false"><span>Итог комнаты</span>${cnt(5)}</a></div>
+      <div class="nh" style="margin-top:22px">Прогресс · ${DONE}/12</div><div class="track"><i style="width:${DONE/12*100}%"></i></div></aside>
+  </div>`;
+
+// D · two modes
+function renderD(mode){
+  const head = `<div class="d-head">${crumbs}<div class="rt">${TITLE}</div>${meta}</div>
+    <div class="d-tabs"><button class="d-tab ${mode==='read'?'on':''}" data-m="read">Читать<span class="c">5 глав</span></button><button class="d-tab ${mode==='practice'?'on':''}" data-m="practice">Практика<span class="c">${DONE}/12</span></button></div>`;
+  const body = mode==='read'
+    ? `<div class="chh">${CH[0]}</div>${prose()}${CH.slice(1).map(c=>`<div class="chh">${c}</div>${folded}`).join('')}<div class="d-end">Прочитали? <a href="#" onclick="return false" data-go="1">Перейти к практике →</a></div>`
+    : `<div class="d-step"><span>Задание 1 из 12 · ${T[0].ty}</span><span>${DONE}/12 решено</span></div>
+       <div class="d-dots">${T.map((x,i)=>`<i class="${i<DONE?'done':''} ${i===0?'on':''}"></i>`).join('')}</div>${task1()}
+       <div class="d-nav"><a href="#" onclick="return false">← Подсмотреть в главе 1</a><a class="go" href="#" onclick="return false">Дальше →</a></div>`;
+  document.getElementById('D').innerHTML = head + `<div class="d-body">${body}</div>`;
+  document.querySelectorAll('#D .d-tab').forEach(b=>b.onclick=()=>renderD(b.dataset.m));
+  const go=document.querySelector('#D [data-go]'); if(go) go.onclick=()=>{renderD('practice');return false;};
+  wire();
+}
+
+function wire(){
+  document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; g.querySelectorAll('.o').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(i===Q1.ok?'ok':'bad'); document.getElementById(g.dataset.q).classList.toggle('show',i===Q1.ok);
+  }));
+}
+renderD('read');
+
+document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-theme]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.stage').forEach(s => s.dataset.page = b.dataset.theme);
+});
+document.querySelectorAll('[data-width]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-width]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.stage').forEach(s => s.classList.toggle('narrow', b.dataset.width === 'narrow'));
+});
+</script>
+</body>
+</html>
