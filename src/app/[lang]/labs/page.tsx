@@ -48,9 +48,9 @@ export default function LabsPage(props: { params: Promise<{ lang: string }> }) {
               </p>
               <div className="flex items-center gap-2 mt-3 text-xs text-neutral-600">
                 <span className="px-2 py-0.5 bg-card rounded border border-border-emphasis">Groq</span>
-                <span className="px-2 py-0.5 bg-card rounded border border-border-emphasis">Llama 3.3</span>
-                <span className="px-2 py-0.5 bg-card rounded border border-border-emphasis">Llama 4 Scout</span>
-                <span className="px-2 py-0.5 bg-card rounded border border-border-emphasis">Qwen 3</span>
+                <span className="px-2 py-0.5 bg-card rounded border border-border-emphasis">GPT-OSS 120B</span>
+                <span className="px-2 py-0.5 bg-card rounded border border-border-emphasis">GPT-OSS 20B</span>
+                <span className="px-2 py-0.5 bg-card rounded border border-border-emphasis">Qwen 3.8</span>
               </div>
             </div>
           </div>

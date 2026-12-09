@@ -2,6 +2,19 @@
 
 > **Активный роадмап:** [`ROADMAP_3M.ru.md`](ROADMAP_3M.ru.md) (16.05.2026 → 15.08.2026) — агенты берут работу в первую очередь оттуда; здесь остаются детальные punch-list'ы и журнал работ.
 
+## Завершено (2026-12-09 — Claude Code)
+
+- [x] **Сводная ветка `integrate/2026-12-cleanup`: 14 из 23 невлитых веток собраны поверх `origin/main` (`bcef763`).** Влиты: `docs/reference-datacamp`, `docs/vercel-git-integration`, `fix/dashboard-real-progress`, `content/pol-phil-citations` (несёт `codex/ai-political-philosophy`, `tools/anki-deck`, `design/typeface-ref-techpolicy`), `content/lazar-pascal-democracy-agi` (несёт `content/search-synthesis-links`), `content/hugging-face-incident-refs`, `content/input-term-tasks`, `content/llm-landscape-closed-api`, `content/llm-landscape-paragraphs-plus20`, `chore/remove-leaderboard`, `design/fork6-structure-picker`, `docs/karpathy-llm-output-formats`, `room/interpretability-reasoning`. Конфликты журналов (BACKLOG/PROGRESS) — обе стороны; глоссарий, REFERENCES, источники x-risk и задания 13–16 `ai-alignment-limits` — обе стороны (input-задания перенумерованы в 15–16). Комнат теперь 57. `check-all` зелёный после каждого слияния (2985 тестов).
+- [x] В `ai-political-philosophy` добавлено задание 10 — вписать термин «первоначальное положение» Ролза: гейт input-заданий из `content/input-term-tasks` не проходил для этой комнаты.
+- [x] Тест пути для `llm-interpretability` ослаблен: политическая философия теперь стоит в ideas-history между `ai-alignment-limits` и `llm-interpretability`.
+- [x] **Модели Groq обновлены.** Ключ проекта не видит ни одной из четырёх старых моделей. Лаборатория сравнения, PromptPlayground, Next-маршрут, схема бэкенда и модель агента по умолчанию теперь используют `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`. Каждая модель ответила на прямой вызов API (200); страница сравнения в браузере вернула оба ответа (~1 с каждый).
+- [ ] **Отложено до решения владельца:** стек `content/bash-vibecoding-room` (несёт `content/thm-voice-pilot`, `gates/agents-ablation`, `gates/prose-to-tests` — нужен вердикт по голосу THM и по сокращению AGENTS.md 424→176); `fix/room-header-container-query` (убирает обложки в шапке комнаты, конфликтует в странице комнаты — дизайн-решение, см. развилку 6); `claude/unruffled-joliot-e91798` (чистка запрещённых формулировок, отстаёт на 29 коммитов; в `src`/`docs` ещё 24 вхождения — проще сделать чистку заново, чем вливать).
+
+## Завершено (2026-11-01 — Codex)
+
+- [x] Проверено сравнение промптов локально в браузере с моделями по умолчанию. Интерфейс и отправка работают; Groq возвращает 404 model_not_found для llama-3.3-70b-versatile, приложение — 502 и показывает ошибку. Успешная генерация не подтверждена. Код приложения не менялся. (by Codex)
+- [x] Обновить доступные модели Groq и выбор по умолчанию, затем повторить сквозную проверку. (сделано 09.12.2026, см. выше)
+
 ## Очередь владельца
 
 - [ ] **Ошибка гидрации в `TaskTimeline`.** `src/components/TaskTimeline.tsx` инициализирует `useState` через `shuffle(correctOrder)` (`Math.random`), поэтому порядок на сервере никогда не совпадает с клиентским, и React пишет ошибку гидрации на каждом задании-таймлайне (видно на задании 1 комнаты `search-retrieval-to-synthesis` в обеих локалях, 05.09.2026). Починка: оставить `correctOrder` для первого рендера и перемешивать в `useEffect` (или за флагом mounted), затем проверить `TaskSorting`/`TaskCategorize` на тот же паттерн. (записано Claude Code)

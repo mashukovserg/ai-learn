@@ -21,7 +21,7 @@ from .schemas import (
 
 agent_router = APIRouter(prefix='/agent')
 
-DEFAULT_AGENT_MODEL = 'qwen/qwen3-32b'
+DEFAULT_AGENT_MODEL = 'qwen/qwen3.8-27b'
 
 ROLE_SYSTEM_PROMPTS = {
     'generalist': (

@@ -2,6 +2,19 @@
 
 > **Active roadmap:** [`ROADMAP_3M.md`](ROADMAP_3M.md) (2026-05-16 → 2026-08-15) — agents pick work from there first; this file keeps the detailed punch lists and the work log.
 
+## Completed (2026-12-09 — by Claude Code)
+
+- [x] **Integration branch `integrate/2026-12-cleanup`: 14 of 23 unmerged branches combined on top of `origin/main` (`bcef763`).** Merged: `docs/reference-datacamp`, `docs/vercel-git-integration`, `fix/dashboard-real-progress`, `content/pol-phil-citations` (carries `codex/ai-political-philosophy`, `tools/anki-deck`, `design/typeface-ref-techpolicy`), `content/lazar-pascal-democracy-agi` (carries `content/search-synthesis-links`), `content/hugging-face-incident-refs`, `content/input-term-tasks`, `content/llm-landscape-closed-api`, `content/llm-landscape-paragraphs-plus20`, `chore/remove-leaderboard`, `design/fork6-structure-picker`, `docs/karpathy-llm-output-formats`, `room/interpretability-reasoning`. Log-file conflicts (BACKLOG/PROGRESS) kept both sides; glossary, REFERENCES, x-risk sources and `ai-alignment-limits` tasks 13–16 kept both sides (input tasks renumbered 15–16). Room count is now 57. `check-all` green after every merge (2985 tests).
+- [x] `ai-political-philosophy` gets task 10, a type-the-term task on Rawls's original position — the input-term gate from `content/input-term-tasks` failed for the room.
+- [x] `llm-interpretability` path test relaxed: political philosophy now sits between `ai-alignment-limits` and `llm-interpretability` in ideas-history.
+- [x] **Groq models refreshed.** The project key lists none of the four old chat models. Compare lab, PromptPlayground, the Next route, backend schema and the agent default now use `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`. Each model answered a direct API call (200); the compare page in the browser returned both answers (~1 s each).
+- [ ] **Held for the owner:** `content/bash-vibecoding-room` stack (carries `content/thm-voice-pilot`, `gates/agents-ablation`, `gates/prose-to-tests` — the THM-voice verdict and the AGENTS.md 424→176 rewrite need a decision); `fix/room-header-container-query` (removes room header covers, conflicts in the room page — a design call, see Fork 6); `claude/unruffled-joliot-e91798` (forbidden-phrasing purge, 29 commits behind; 24 hits of the forbidden phrases are still in `src`/`docs` — redo the purge fresh rather than merge).
+
+## Completed (2026-11-01 — by Codex)
+
+- [x] Tested local prompt comparison in browser with default models. UI and request work, but Groq returns 404 model_not_found for llama-3.3-70b-versatile; application returns 502 and displays the error. Successful generation is unverified. No application code changed. (by Codex)
+- [x] Refresh available Groq models and defaults, then retest comparison end to end. (done 2026-12-09, see above)
+
 ## Owner queue
 
 - [ ] **`TaskTimeline` hydration mismatch.** `src/components/TaskTimeline.tsx` seeds `useState` with `shuffle(correctOrder)` (`Math.random`), so the server-rendered order never matches the client's and React logs a hydration error on every timeline task (seen on `search-retrieval-to-synthesis` task 1 in both locales, 2026-09-05). Fix: keep `correctOrder` for the initial render and shuffle inside a `useEffect` (or gate the shuffle behind a mounted flag), then re-check `TaskSorting`/`TaskCategorize` for the same pattern. (logged by Claude Code)
