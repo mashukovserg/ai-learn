@@ -55,7 +55,7 @@ AI learning platform with interactive theory + tasks, built with Next.js App Rou
 - Moved Skills Matrix to the Profile page (`/${lang}/settings`) and wired `/${lang}/skills` to redirect to `/${lang}/settings#skills-matrix` for backward compatibility.
 - Rooms pages (54 rooms):
   - `/${lang}/rooms` (listing page with live progress states, thematic focus filter, and compact difficulty/status metadata)
-  - `/${lang}/rooms/[id]` — Dynamic room renderer for 50 topics across foundations, debates, advanced systems, agent coding, and open models, including the Open Models pair (`local-models-101`, `llama-3-1-8b`), the `ai-career-trajectories` room with a dedicated career-roadmap theory layout, and the `opencode-terminal-agent` room built on genuine OpenCode session captures.
+  - `/${lang}/rooms/[id]` — Dynamic room renderer for 54 topics across foundations, debates, advanced systems, agent coding, and open models, including `ai-political-philosophy`, a bilingual bridge between classical political thought and contemporary AI governance cases.
 - Interactive task components:
   - `TaskQuestion` — input, multiple-choice, multiple-select
   - `TaskSorting` — drag-to-reorder with Framer Motion
@@ -165,6 +165,13 @@ npm run test:watch     # watch mode
 npm run test:coverage  # v8 coverage report
 ```
 The suite codifies the rules from `docs/AGENTS.md` → "Task data validation gate" and "Task ID sequencing" against `ROOMS_METADATA`, `PATHS_METADATA`, and `ROOM_TASKS`. The 47 pre-existing data defects surfaced by the initial run were fixed on 2026-07-15 (see `docs/TESTING.md` for history), and `npm run test` is now part of `check-all` — the suite gates every change.
+
+### Anki deck (offline review of every room)
+`docs/anki/ai-learn.apkg` turns all room tasks into flashcards: two top-level decks (`AI-Learn RU`, `AI-Learn EN`), one subdeck per room, and the room name on the back of every card. Regenerate after content changes:
+```bash
+npx vitest run --config scripts/anki/vitest.config.ts   # dumps scripts/anki/rooms.json
+python3 scripts/anki/build_deck.py scripts/anki/rooms.json docs/anki/ai-learn.apkg   # needs `pip install genanki`
+```
 
 ## Project docs
 All docs are available in English and Russian (`.ru.md`):
