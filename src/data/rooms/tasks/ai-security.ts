@@ -286,13 +286,13 @@ export const aiSecurityTasks: LocalizedTask[] = [
         items: [
           { ru: 'В набор для дообучения добавили повторяющуюся ложную фразу', en: 'A repeated false phrase was added to the fine-tuning set' },
           { ru: 'В данные предобучения попали документы с бэкдором', en: 'Documents with a backdoor entered the pre-training data' },
-          { ru: 'Изменили то, какой текст к какому вопросу оказывается близок', en: 'Which text ends up close to which question was changed' },
+          { ru: 'Изменили близость текстов к вопросам', en: 'The closeness between texts and questions was altered' },
           { ru: 'База наполнена почти одинаковыми копиями одной подделки', en: 'The database was filled with near-identical copies of one fake' }
         ],
         correctMapping: {
           'A repeated false phrase was added to the fine-tuning set': 'Model weights',
           'Documents with a backdoor entered the pre-training data': 'Model weights',
-          'Which text ends up close to which question was changed': 'Embeddings',
+          'The closeness between texts and questions was altered': 'Embeddings',
           'The database was filled with near-identical copies of one fake': 'Search results',
         }
       }

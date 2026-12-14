@@ -7,9 +7,10 @@
 - [x] **`ai-security` — data poisoning, two full chapters instead of one paragraph.** The owner pasted two passages (training data poisoning; embedding and corpus poisoning) and asked to add them to the relevant room. The text is rewritten in the room's voice, not copied. (by Claude Code)
   1. New Chapter 4 "Training Data Poisoning" and Chapter 5 "Knowledge Base Poisoning and Leaks via RAG"; the old RAG exfiltration callout moved to the end of Chapter 5; defense is now Chapter 6, with a paragraph on data provenance, source checks and retrieval logs.
   2. Tasks 10–14 appended (multiple-choice, 2 input, categorize, sorting); IDs 1–9 unchanged.
-  3. Corrected against the pasted text: the cosine example printed 0.99705 / 0.99999, the real values are 0.9947 / 0.9999; Microsoft did say that the Tay attack used a specific vulnerability; the Prompt Security post is dated 24 Nov 2025, not 2023.
-  4. Sources: OWASP LLM04:2025 and LLM08:2025; Souly et al. 2025 (arXiv:2510.07192, abstract); Zou et al. 2025, PoisonedRAG (arXiv:2402.07867, abstract); BBC, 25 Mar 2016; Prompt Security, 24 Nov 2025 (search excerpt only, the page blocks automated reading).
-- [ ] `ai-security` Chapter 5: the pasted figure "around 80% of tested queries retrieved the poisoned document" (Prompt Security) is not in the room because it was not verified. Open the post by hand, then add it if confirmed.
+  3. Corrected against the pasted text: the cosine example printed 0.99705 / 0.99999, the real values are 0.9947 / 0.9999; Microsoft did say that the Tay attack used a specific vulnerability.
+  4. Sources: OWASP LLM04:2025 and LLM08:2025; Souly et al. 2025 (arXiv:2510.07192, abstract); Zou et al. 2025, PoisonedRAG (arXiv:2402.07867, abstract); BBC, 25 Mar 2016.
+  5. Verified: worktree dev server — RU and EN pages return 200; tasks 11 and 12 accepted in RU, task 13 in EN; dark desktop and 500 px screenshots viewed. `check-all` green (3005). Not checked in the browser: tasks 10 and 14, the light theme.
+- [ ] `ai-security` Chapter 5: the Prompt Security case from the pasted text (one planted document, ~80% of queries, Llama 2, Chroma, "2023") is not in the room. Its link opened a SentinelOne product page on 2026-12-14, so nothing could be confirmed; a search excerpt dates the post 24 Nov 2025. Add it if a working source is found.
 
 ## Completed (2026-12-09 — by Claude Code)
 

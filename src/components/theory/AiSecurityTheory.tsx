@@ -14,7 +14,6 @@ const OWASP_VECTOR_URL = 'https://genai.owasp.org/llmrisk/llm082025-vector-and-e
 const SOULY_URL = 'https://doi.org/10.48550/arXiv.2510.07192';
 const TAY_BBC_URL = 'https://www.bbc.com/news/technology-35902104';
 const POISONED_RAG_URL = 'https://doi.org/10.48550/arXiv.2402.07867';
-const PROMPT_SECURITY_URL = 'https://prompt.security/blog/the-embedded-threat-in-your-llm-poisoning-rag-pipelines-via-vector-embeddings';
 
 const COSINE_EXAMPLE = `import numpy as np
 
@@ -26,8 +25,10 @@ query    = np.array([0.20, 0.80])
 trusted  = np.array([0.10, 0.70])
 poisoned = np.array([0.21, 0.79])
 
-print(round(cosine(query, trusted), 4))   # 0.9947
-print(round(cosine(query, poisoned), 4))  # 0.9999`;
+print(round(cosine(query, trusted), 4))
+# 0.9947
+print(round(cosine(query, poisoned), 4))
+# 0.9999`;
 
 function Cite({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -297,13 +298,13 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
               <>
                 {'В марте 2016 года Microsoft запустила в Twitter чат-бота Tay, который учился на разговорах с пользователями. Часть пользователей договорилась и стала кормить его расистскими и оскорбительными сообщениями. Бот начал писать такое же, и меньше чем через сутки его отключили. Microsoft извинилась и сказала, что команда не предусмотрела именно эту атаку: участники воспользовались конкретной уязвимостью, но какой, компания не раскрыла ('}
                 <Cite href={TAY_BBC_URL}>BBC 2016</Cite>
-                {'). Поэтому Tay нельзя считать чистым примером отравления обучающих данных. Вывод для разработчика все равно ясен: если система учится на сообщениях незнакомых людей, эти люди влияют на ее поведение.'}
+                {'). OWASP приводит Tay среди примеров отравления данных. Вывод для разработчика: если система учится на сообщениях незнакомых людей, эти люди влияют на ее поведение.'}
               </>
             ) : (
               <>
                 {'In March 2016 Microsoft launched Tay, a Twitter chatbot that learned from conversations with users. A group of users coordinated and began to feed it racist and abusive messages. The bot started to post the same kind of content and was switched off within 24 hours. Microsoft apologised and said the team had not foreseen this particular attack: the participants used a specific vulnerability, but the company did not say which one ('}
                 <Cite href={TAY_BBC_URL}>BBC 2016</Cite>
-                {'). So Tay is not a clean example of training data poisoning. The lesson for a developer is still clear: if a system learns from strangers\' messages, those strangers influence its behaviour.'}
+                {'). OWASP lists Tay among its data poisoning references. The lesson for a developer: if a system learns from strangers\' messages, those strangers influence its behaviour.'}
               </>
             )}
           </p>
@@ -420,17 +421,13 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
               <>
                 {'Насколько это работает, измерили авторы статьи PoisonedRAG. Они добавляли в базу с миллионами текстов по пять подложных на каждый выбранный вопрос, и в 90% случаев модель давала ответ, который задумал атакующий ('}
                 <Cite href={POISONED_RAG_URL}>Zou et al. 2025</Cite>
-                {'). Проверенные ими способы защиты оказались недостаточными. В ноябре 2025 года компания Prompt Security показала похожую атаку: подложный документ со скрытой инструкцией менял ответы системы, а веса модели и промпт оставались прежними ('}
-                <Cite href={PROMPT_SECURITY_URL}>Prompt Security 2025</Cite>
-                {'). Здесь отравление соединяется с косвенной инъекцией из главы 2: документ сначала выигрывает поиск, а затем отдает модели команду.'}
+                {'). Проверенные ими способы защиты оказались недостаточными. Если в подложном документе спрятана инструкция, отравление соединяется с косвенной инъекцией из главы 2: документ сначала выигрывает поиск, а затем отдает модели команду.'}
               </>
             ) : (
               <>
                 {'The authors of the PoisonedRAG paper measured how well this works. They added five planted texts per chosen question to a database of millions of texts, and in 90% of cases the model gave the answer the attacker had planned ('}
                 <Cite href={POISONED_RAG_URL}>Zou et al. 2025</Cite>
-                {'). The defenses they tested proved insufficient. In November 2025 the company Prompt Security showed a similar attack: a planted document with a hidden instruction changed the system\'s answers, while the model weights and the prompt stayed the same ('}
-                <Cite href={PROMPT_SECURITY_URL}>Prompt Security 2025</Cite>
-                {'). Here poisoning joins the indirect injection from Chapter 2: the document first wins the search and then gives the model a command.'}
+                {'). The defenses they tested proved insufficient. If the planted document hides an instruction, poisoning joins the indirect injection from Chapter 2: the document first wins the search and then gives the model a command.'}
               </>
             )}
           </p>
