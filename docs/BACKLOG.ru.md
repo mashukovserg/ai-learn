@@ -2,6 +2,15 @@
 
 > **Активный роадмап:** [`ROADMAP_3M.ru.md`](ROADMAP_3M.ru.md) (16.05.2026 → 15.08.2026) — агенты берут работу в первую очередь оттуда; здесь остаются детальные punch-list'ы и журнал работ.
 
+## Завершено (2026-12-14 — Claude Code)
+
+- [x] **`ai-security` — отравление данных: две полные главы вместо одного абзаца.** Владелец прислал два фрагмента (отравление обучающих данных; отравление эмбеддингов и корпуса) и попросил добавить их в подходящую комнату. Текст написан заново в голосе комнаты, не скопирован. (Claude Code)
+  1. Новая глава 4 «Отравление обучающих данных» и глава 5 «Отравление базы знаний и утечка через RAG»; прежняя врезка о краже данных через RAG перенесена в конец главы 5; защита теперь глава 6, в ней новый абзац о происхождении данных, проверке источников и журнале поиска.
+  2. Добавлены задания 10–14 (multiple-choice, 2 input, categorize, sorting); номера 1–9 не изменились.
+  3. Исправлено против присланного текста: пример с косинусом показывал 0,99705 / 0,99999, верные значения 0,9947 / 0,9999; Microsoft сообщила, что атака на Tay использовала конкретную уязвимость; пост Prompt Security датирован 24.11.2025, а не 2023 годом.
+  4. Источники: OWASP LLM04:2025 и LLM08:2025; Souly et al. 2025 (arXiv:2510.07192, аннотация); Zou et al. 2025, PoisonedRAG (arXiv:2402.07867, аннотация); BBC, 25.03.2016; Prompt Security, 24.11.2025 (только выдержка из поиска, страница закрыта от автоматического чтения).
+- [ ] `ai-security`, глава 5: цифра из присланного текста «около 80% запросов находили подложный документ» (Prompt Security) в комнату не вошла, потому что не проверена. Открыть пост вручную и добавить, если подтвердится.
+
 ## Завершено (2026-12-09 — Claude Code)
 
 - [x] **Сводная ветка `integrate/2026-12-cleanup`: 14 из 23 невлитых веток собраны поверх `origin/main` (`bcef763`).** Влиты: `docs/reference-datacamp`, `docs/vercel-git-integration`, `fix/dashboard-real-progress`, `content/pol-phil-citations` (несёт `codex/ai-political-philosophy`, `tools/anki-deck`, `design/typeface-ref-techpolicy`), `content/lazar-pascal-democracy-agi` (несёт `content/search-synthesis-links`), `content/hugging-face-incident-refs`, `content/input-term-tasks`, `content/llm-landscape-closed-api`, `content/llm-landscape-paragraphs-plus20`, `chore/remove-leaderboard`, `design/fork6-structure-picker`, `docs/karpathy-llm-output-formats`, `room/interpretability-reasoning`. Конфликты журналов (BACKLOG/PROGRESS) — обе стороны; глоссарий, REFERENCES, источники x-risk и задания 13–16 `ai-alignment-limits` — обе стороны (input-задания перенумерованы в 15–16). Комнат теперь 57. `check-all` зелёный после каждого слияния (2985 тестов).

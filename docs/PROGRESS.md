@@ -26,6 +26,7 @@ Last synced with codebase: **2026-05-16**
 ## Platform milestones
 | Date | Milestone |
 |------|-----------|
+| 2026-12-14 | `ai-security` gains two chapters on data poisoning: training data (Ch. 4) and the RAG knowledge base (Ch. 5); defense is now Ch. 6. Tasks 10–14 added, 14 total (by Claude Code) |
 | 2026-11-26 | Dashboard shows real progress: the "continue" block picks the learner's current path, next room and path-only progress (`src/lib/continuePlan.ts`, `last-room` key) instead of hardcoded "AI Foundations · 0/54"; "Next in this path" replaces the static recommendations. Room header covers removed (owner decision of 2026-09-05, never merged) — fixes the title squeezed to one word per line at ~800–1100 px. Difficulty labels localized (`DIFFICULTY_LABELS`). Gate green (2639). |
 | 2026-10-12 | `llm-landscape` chapter 3 "LLM Landscape Map" rebuilt for October 2026: seven model classes with examples checked against official provider pages (GPT-6, Claude 5.x, Gemini 3.x, DeepSeek V4, Kimi K3, GLM-5.3, Qwen3.8, Mistral Large 4, Gemma 4, Apple AFM 3), four-paragraph explanation, origin line that makes task 12 solvable; task 12 items and the market-player cards updated (by Claude Code) |
 | 2026-10-11 | `llm-landscape` chapters 1–2: every body paragraph ≈20% longer (owner request), each addition explains a term or gives an example — workload, routing, a statistical pattern, a weight, a GPU. Both locales; no task changes. (by Claude Code) |

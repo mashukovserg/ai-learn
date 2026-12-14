@@ -449,8 +449,8 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
     id: 'ai-security',
     title: { ru: 'LLM Security: Атаки на ИИ', en: 'LLM Security: Attacking AI' },
     description: {
-      ru: 'Изучите темную сторону ИИ: промпт-инъекции, джейлбрейки и способы защиты корпоративных систем от взлома.',
-      en: 'Explore the dark side of AI: prompt injections, jailbreaks, and methods to protect enterprise systems from hackers.',
+      ru: 'Изучите темную сторону ИИ: промпт-инъекции, джейлбрейки, отравление данных и способы защиты корпоративных систем от взлома.',
+      en: 'Explore the dark side of AI: prompt injections, jailbreaks, data poisoning, and methods to protect enterprise systems from hackers.',
     },
     difficulty: 'Advanced',
     time: { ru: '2 ч', en: '2h' },

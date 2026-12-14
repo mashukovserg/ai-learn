@@ -2,6 +2,15 @@
 
 > **Active roadmap:** [`ROADMAP_3M.md`](ROADMAP_3M.md) (2026-05-16 → 2026-08-15) — agents pick work from there first; this file keeps the detailed punch lists and the work log.
 
+## Completed (2026-12-14 — by Claude Code)
+
+- [x] **`ai-security` — data poisoning, two full chapters instead of one paragraph.** The owner pasted two passages (training data poisoning; embedding and corpus poisoning) and asked to add them to the relevant room. The text is rewritten in the room's voice, not copied. (by Claude Code)
+  1. New Chapter 4 "Training Data Poisoning" and Chapter 5 "Knowledge Base Poisoning and Leaks via RAG"; the old RAG exfiltration callout moved to the end of Chapter 5; defense is now Chapter 6, with a paragraph on data provenance, source checks and retrieval logs.
+  2. Tasks 10–14 appended (multiple-choice, 2 input, categorize, sorting); IDs 1–9 unchanged.
+  3. Corrected against the pasted text: the cosine example printed 0.99705 / 0.99999, the real values are 0.9947 / 0.9999; Microsoft did say that the Tay attack used a specific vulnerability; the Prompt Security post is dated 24 Nov 2025, not 2023.
+  4. Sources: OWASP LLM04:2025 and LLM08:2025; Souly et al. 2025 (arXiv:2510.07192, abstract); Zou et al. 2025, PoisonedRAG (arXiv:2402.07867, abstract); BBC, 25 Mar 2016; Prompt Security, 24 Nov 2025 (search excerpt only, the page blocks automated reading).
+- [ ] `ai-security` Chapter 5: the pasted figure "around 80% of tested queries retrieved the poisoned document" (Prompt Security) is not in the room because it was not verified. Open the post by hand, then add it if confirmed.
+
 ## Completed (2026-12-09 — by Claude Code)
 
 - [x] **Integration branch `integrate/2026-12-cleanup`: 14 of 23 unmerged branches combined on top of `origin/main` (`bcef763`).** Merged: `docs/reference-datacamp`, `docs/vercel-git-integration`, `fix/dashboard-real-progress`, `content/pol-phil-citations` (carries `codex/ai-political-philosophy`, `tools/anki-deck`, `design/typeface-ref-techpolicy`), `content/lazar-pascal-democracy-agi` (carries `content/search-synthesis-links`), `content/hugging-face-incident-refs`, `content/input-term-tasks`, `content/llm-landscape-closed-api`, `content/llm-landscape-paragraphs-plus20`, `chore/remove-leaderboard`, `design/fork6-structure-picker`, `docs/karpathy-llm-output-formats`, `room/interpretability-reasoning`. Log-file conflicts (BACKLOG/PROGRESS) kept both sides; glossary, REFERENCES, x-risk sources and `ai-alignment-limits` tasks 13–16 kept both sides (input tasks renumbered 15–16). Room count is now 57. `check-all` green after every merge (2985 tests).

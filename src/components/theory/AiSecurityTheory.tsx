@@ -9,6 +9,25 @@ const NCSC_URL = 'https://www.ncsc.gov.uk/report/impact-of-ai-on-cyber-threat';
 const TSAMADOS_NEWLANDS_URL = 'https://doi.org/10.2139/ssrn.6544258';
 const CREMER_URL = 'https://doi.org/10.1057/s41288-022-00266-6';
 const TSAMADOS_2023_URL = 'https://doi.org/10.48550/arXiv.2311.09224';
+const OWASP_POISONING_URL = 'https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/';
+const OWASP_VECTOR_URL = 'https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/';
+const SOULY_URL = 'https://doi.org/10.48550/arXiv.2510.07192';
+const TAY_BBC_URL = 'https://www.bbc.com/news/technology-35902104';
+const POISONED_RAG_URL = 'https://doi.org/10.48550/arXiv.2402.07867';
+const PROMPT_SECURITY_URL = 'https://prompt.security/blog/the-embedded-threat-in-your-llm-poisoning-rag-pipelines-via-vector-embeddings';
+
+const COSINE_EXAMPLE = `import numpy as np
+
+def cosine(a, b):
+    lengths = np.linalg.norm(a) * np.linalg.norm(b)
+    return np.dot(a, b) / lengths
+
+query    = np.array([0.20, 0.80])
+trusted  = np.array([0.10, 0.70])
+poisoned = np.array([0.21, 0.79])
+
+print(round(cosine(query, trusted), 4))   # 0.9947
+print(round(cosine(query, poisoned), 4))  # 0.9999`;
 
 function Cite({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -108,13 +127,13 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
           <p className="text-neutral-300 leading-relaxed">
             {lang === 'ru' ? (
               <>
-                {'Это связано с правилом из конца главы 5: атака должна обходиться злоумышленнику дороже, чем стоят данные, которые он хочет получить. ИИ снижает его сторону этого расчета: меньше часов на обучение, меньше ручной работы на каждую цель. Цамадос, Флориди и Таддео добавляют наблюдение, важное для всей комнаты: атаки на языковые модели используют естественный язык как канал атаки ('}
+                {'Это связано с правилом из конца главы 6: атака должна обходиться злоумышленнику дороже, чем стоят данные, которые он хочет получить. ИИ снижает его сторону этого расчета: меньше часов на обучение, меньше ручной работы на каждую цель. Цамадос, Флориди и Таддео добавляют наблюдение, важное для всей комнаты: атаки на языковые модели используют естественный язык как канал атаки ('}
                 <Cite href={TSAMADOS_2023_URL}>Цамадос и др. 2023</Cite>
                 {'). Промпт-инъекциям и джейлбрейкам из следующих глав не нужно программирование, поэтому попробовать их может любой, кто умеет сформулировать запрос.'}
               </>
             ) : (
               <>
-                {'This connects to the rule at the end of Chapter 5: an attack should cost the attacker more than the data they want is worth. AI lowers the attacker\'s side of that calculation: fewer hours of learning, less manual work per target. Tsamados, Floridi and Taddeo add an observation that matters for the whole room: attacks on language models use natural language as their vector of attack ('}
+                {'This connects to the rule at the end of Chapter 6: an attack should cost the attacker more than the data they want is worth. AI lowers the attacker\'s side of that calculation: fewer hours of learning, less manual work per target. Tsamados, Floridi and Taddeo add an observation that matters for the whole room: attacks on language models use natural language as their vector of attack ('}
                 <Cite href={TSAMADOS_2023_URL}>Tsamados et al. 2023</Cite>
                 {'). The prompt injections and jailbreaks in the next chapters need no programming, so anyone who can phrase a request can try them.'}
               </>
@@ -201,16 +220,285 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
         </div>
       </div>
 
-      {/* Chapter 4: Data Poisoning and Exfiltration */}
+      {/* Chapter 4: Training Data Poisoning */}
       <div className="bg-card-dark border border-border-card rounded-xl p-8 mb-8">
-        <h2 className="text-3xl font-bold mb-6 flex items-center gap-3 text-danger-400">
-          {lang === 'ru' ? 'Глава 4: Отравление данных и кража секретов' : 'Chapter 4: Data Poisoning and Exfiltration'}
+        <h2 className="text-3xl font-bold mb-6 text-danger-400">
+          {lang === 'ru' ? 'Глава 4: Отравление обучающих данных' : 'Chapter 4: Training Data Poisoning'}
         </h2>
         <div className="space-y-6">
           <p className="text-neutral-300 leading-relaxed">
-            {lang === 'ru'
-              ? 'Когда ИИ обучается на огромных массивах данных из интернета, хакеры могут использовать "Data Poisoning" (Отравление данных). Это внесение специально подготовленной информации в интернет в надежде, что она попадет в обучающую выборку будущей модели и создаст в ней "бэкдор" — скрытую уязвимость.'
-              : 'When AI is trained on massive datasets from the internet, hackers can use "Data Poisoning." This involves injecting specially prepared information into the internet in the hope that it will enter the training set of a future model and create a "backdoor" — a hidden vulnerability.'}
+            {lang === 'ru' ? (
+              <>
+                {'Представьте внутреннего ИИ-помощника компании. Он отвечает на вопросы о регламентах и берет сведения из папки, куда автоматически попадают черновики, старые инструкции и отчеты подрядчиков. Через несколько недель сотрудники замечают, что помощник неверно описывает одну из мер защиты. Модель никто не взламывал, вредоносных промптов никто не писал. Злоумышленник изменил то, что система читает. Такая атака называется '}
+                <strong className="text-heading">отравлением данных</strong>
+                {' (data poisoning): поведение ИИ меняют через его данные, а код и промпты остаются прежними ('}
+                <Cite href={OWASP_POISONING_URL}>OWASP 2025, LLM04</Cite>
+                {').'}
+              </>
+            ) : (
+              <>
+                {'Picture a company\'s internal AI assistant. It answers questions about procedures and takes its facts from a folder that automatically collects drafts, old manuals and contractors\' reports. A few weeks later, employees notice that the assistant describes one of the security controls incorrectly. Nobody hacked the model and nobody wrote a malicious prompt. The attacker changed what the system reads. This attack is called '}
+                <strong className="text-heading">data poisoning</strong>
+                {': the AI\'s behaviour is changed through its data, while the code and the prompts stay the same ('}
+                <Cite href={OWASP_POISONING_URL}>OWASP 2025, LLM04</Cite>
+                {').'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'У такой системы есть два места, куда можно подложить данные: обучающая выборка и база документов, в которой модель ищет ответ. Эта глава о первом месте, следующая — о втором. Во время обучения модель видит пример, предсказывает ответ, сравнивает его с правильным и немного сдвигает свои веса, чтобы в следующий раз ошибиться меньше. Откуда взялся пример, она не знает. Если в наборе много раз повторяется фраза «в продукте X есть скрытые дефекты», веса сдвигаются в эту сторону так же, как от честных примеров.'}
+              </>
+            ) : (
+              <>
+                {'Such a system has two places where data can be planted: the training set, and the document store where the model looks for answers. This chapter covers the first place, the next chapter covers the second. During training the model sees an example, predicts an answer, compares it with the correct one and shifts its weights slightly to make a smaller error next time. It does not know where the example came from. If the set repeats the phrase "product X has hidden flaws" many times, the weights shift in that direction just as they do for honest examples.'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Отравить можно разные этапы. Предобучение идет на огромных массивах текстов из открытых источников, и туда может попасть страница, которую опубликовал кто угодно. Дообучение (fine-tuning) использует небольшой набор под конкретную задачу, поэтому каждая подложенная запись в нем весит больше. Плохие данные бывают и без злого умысла: устаревшие сведения, опечатки, перекосы. Такие ошибки не направлены к одной цели. Отравление отличается тем, что атакующий заранее выбирает результат и подбирает под него примеры: слегка меняет определение, добавляет в правило тихое исключение, повторяет нужную формулировку.'}
+              </>
+            ) : (
+              <>
+                {'Different stages can be poisoned. Pre-training runs on huge collections of text from public sources, and a page that anyone published can end up there. Fine-tuning uses a small set for a specific task, so each planted record carries more weight. Bad data also appears without malice: outdated facts, typos, skewed samples. Such errors do not push toward one goal. Poisoning differs because the attacker picks the result in advance and fits the examples to it: slightly changes a definition, adds a quiet exception to a rule, repeats the needed wording.'}
+              </>
+            )}
+          </p>
+          <h3 className="text-xl font-bold text-heading">
+            {lang === 'ru' ? 'Сколько документов нужно атакующему' : 'How many documents an attacker needs'}
+          </h3>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Кажется, что в миллиардах текстов несколько подделок растворятся. В 2025 году исследователи Anthropic, Института безопасности ИИ Великобритании и Института Алана Тьюринга это проверили. Они обучили модели размером от 600 млн до 13 млрд параметров и подмешали в данные документы с '}
+                <strong className="text-heading">бэкдором</strong>
+                {' — скрытым поведением, которое включается по условному сигналу. Хватило 250 документов для моделей всех размеров, хотя самая большая видела в 20 с лишним раз больше чистых данных ('}
+                <Cite href={SOULY_URL}>Souly et al. 2025</Cite>
+                {'). Важным оказалось число подделок, а не их доля. У опыта есть границы: сигнал заставлял модель выдавать бессмысленный текст, а модели крупнее 13 млрд параметров не проверяли.'}
+              </>
+            ) : (
+              <>
+                {'It seems that a few fakes would dissolve in billions of texts. In 2025, researchers from Anthropic, the UK AI Security Institute and the Alan Turing Institute tested this. They trained models of 600 million to 13 billion parameters and mixed in documents with a '}
+                <strong className="text-heading">backdoor</strong>
+                {' — hidden behaviour that a secret signal switches on. 250 documents were enough for models of every size, although the largest saw over 20 times more clean data ('}
+                <Cite href={SOULY_URL}>Souly et al. 2025</Cite>
+                {'). What mattered was the number of fakes, not their share. The experiment has limits: the signal made the model output meaningless text, and models above 13 billion parameters were not tested.'}
+              </>
+            )}
+          </p>
+          <h3 className="text-xl font-bold text-heading">
+            {lang === 'ru' ? 'Случай Tay' : 'The Tay case'}
+          </h3>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'В марте 2016 года Microsoft запустила в Twitter чат-бота Tay, который учился на разговорах с пользователями. Часть пользователей договорилась и стала кормить его расистскими и оскорбительными сообщениями. Бот начал писать такое же, и меньше чем через сутки его отключили. Microsoft извинилась и сказала, что команда не предусмотрела именно эту атаку: участники воспользовались конкретной уязвимостью, но какой, компания не раскрыла ('}
+                <Cite href={TAY_BBC_URL}>BBC 2016</Cite>
+                {'). Поэтому Tay нельзя считать чистым примером отравления обучающих данных. Вывод для разработчика все равно ясен: если система учится на сообщениях незнакомых людей, эти люди влияют на ее поведение.'}
+              </>
+            ) : (
+              <>
+                {'In March 2016 Microsoft launched Tay, a Twitter chatbot that learned from conversations with users. A group of users coordinated and began to feed it racist and abusive messages. The bot started to post the same kind of content and was switched off within 24 hours. Microsoft apologised and said the team had not foreseen this particular attack: the participants used a specific vulnerability, but the company did not say which one ('}
+                <Cite href={TAY_BBC_URL}>BBC 2016</Cite>
+                {'). So Tay is not a clean example of training data poisoning. The lesson for a developer is still clear: if a system learns from strangers\' messages, those strangers influence its behaviour.'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Последствия трудно убрать. Модель хранит не файлы, а веса, которые изменились под влиянием всех примеров сразу. Если найти подделку и удалить ее из набора, веса останутся прежними. Обычно приходится заново обучать модель на очищенных данных или возвращаться к версии, сделанной до отравления. Заметить проблему тоже непросто: пока сигнал не прозвучал, модель с бэкдором отвечает как обычная и проходит тесты.'}
+              </>
+            ) : (
+              <>
+                {'The effect is hard to remove. The model stores weights, not files, and those weights changed under the influence of all the examples together. If you find the fake and delete it from the set, the weights stay as they were. Usually you have to retrain the model on cleaned data or return to a version made before the poisoning. The problem is also hard to notice: until the signal appears, a model with a backdoor answers like a normal one and passes the tests.'}
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+
+      {/* Chapter 5: Knowledge Base Poisoning and Leaks via RAG */}
+      <div className="bg-card-dark border border-border-card rounded-xl p-8 mb-8">
+        <h2 className="text-3xl font-bold mb-6 text-danger-400">
+          {lang === 'ru' ? 'Глава 5: Отравление базы знаний и утечка через RAG' : 'Chapter 5: Knowledge Base Poisoning and Leaks via RAG'}
+        </h2>
+        <div className="space-y-6">
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Многие помощники не учатся на документах компании, а ищут в них ответ перед тем, как написать его. Такая схема называется '}
+                <Term id="rag" lang={lang}>RAG</Term>
+                {'. Поиск идет по смыслу. Каждый документ превращают в '}
+                <Term id="embeddings" lang={lang}>эмбеддинг</Term>
+                {' — набор чисел, где близкие по смыслу тексты получают близкие числа. Эти наборы хранит векторная база. Вопрос пользователя тоже превращают в числа, база находит несколько самых близких документов (их называют top-k) и передает модели. Остальные документы модель не увидит.'}
+              </>
+            ) : (
+              <>
+                {'Many assistants do not learn from company documents. They search the documents before writing an answer. This design is called '}
+                <Term id="rag" lang={lang}>RAG</Term>
+                {'. The search works by meaning. Each document is turned into an '}
+                <Term id="embeddings" lang={lang}>embedding</Term>
+                {' — a set of numbers in which texts close in meaning get close numbers. A vector database stores these sets. The user\'s question is turned into numbers too; the database finds a few closest documents (called the top-k) and passes them to the model. The model will not see the other documents.'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Близость по смыслу ничего не говорит о правде. База не проверяет, кто написал документ и верен ли он. Поэтому атакующему не нужно трогать модель: достаточно, чтобы его текст оказался ближе к вероятному вопросу, чем настоящий. Посмотрим на упрощенном примере из двух чисел. Близость измеряет косинусное сходство: чем оно ближе к единице, тем ближе смысл.'}
+              </>
+            ) : (
+              <>
+                {'Closeness in meaning says nothing about truth. The database does not check who wrote a document or whether it is correct. So the attacker does not need to touch the model: it is enough for their text to sit closer to a likely question than the genuine one. Here is a simplified example with two numbers. Cosine similarity measures closeness: the nearer it is to one, the closer the meaning.'}
+              </>
+            )}
+          </p>
+          <div className="bg-deep border border-border-card rounded-xl p-5 overflow-x-auto">
+            <pre className="font-mono text-sm text-neutral-300 leading-relaxed">{COSINE_EXAMPLE}</pre>
+          </div>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Оба документа близки к вопросу, но подложный чуть ближе: 0,9999 против 0,9947. Если база отдает модели только один документ, она отдаст подложный. Настоящий документ при этом цел, его никто не менял и не удалял. Он занял второе место и до модели не дошел. Поэтому проверка «все ли наши документы на месте» такую атаку не покажет. В настоящих системах чисел сотни и тысячи, но правило то же.'}
+              </>
+            ) : (
+              <>
+                {'Both documents are close to the question, but the planted one is slightly closer: 0.9999 against 0.9947. If the database passes only one document to the model, it passes the planted one. The genuine document is intact; nobody changed or deleted it. It came second and did not reach the model. That is why the check "are all our documents in place?" will not reveal this attack. Real systems use hundreds or thousands of numbers, but the rule is the same.'}
+              </>
+            )}
+          </p>
+          <h3 className="text-xl font-bold text-heading">
+            {lang === 'ru' ? 'Как документ попадает наверх' : 'How a document gets to the top'}
+          </h3>
+          <ul className="list-disc pl-6 space-y-3">
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Набивка ключевыми словами</strong>
+                {' (keyword stuffing). В текст много раз вставляют фразы, которые люди обычно пишут в поиске.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Keyword stuffing.</strong>
+                {' The text repeats the phrases that people usually type into search.'}
+              </>
+            )}
+          </li>
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Семантическая мимикрия</strong>
+                {' (semantic mimicry). Подделка копирует тон и структуру доверенных документов: те же заголовки, те же обороты, тот же официальный стиль.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Semantic mimicry.</strong>
+                {' The fake copies the tone and structure of trusted documents: the same headings, the same turns of phrase, the same official style.'}
+              </>
+            )}
+          </li>
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Затопление корпуса</strong>
+                {' (corpus flooding). В базу загружают много слегка измененных копий одной мысли. Они занимают одну область векторного пространства, и растет вероятность, что хотя бы одна копия попадет в top-k. Несколько копий могут занять там все места.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Corpus flooding.</strong>
+                {' Many slightly changed copies of one idea are uploaded. They occupy one region of the vector space, so the chance grows that at least one copy enters the top-k. Several copies can take all the places there.'}
+              </>
+            )}
+          </li>
+          </ul>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Насколько это работает, измерили авторы статьи PoisonedRAG. Они добавляли в базу с миллионами текстов по пять подложных на каждый выбранный вопрос, и в 90% случаев модель давала ответ, который задумал атакующий ('}
+                <Cite href={POISONED_RAG_URL}>Zou et al. 2025</Cite>
+                {'). Проверенные ими способы защиты оказались недостаточными. В ноябре 2025 года компания Prompt Security показала похожую атаку: подложный документ со скрытой инструкцией менял ответы системы, а веса модели и промпт оставались прежними ('}
+                <Cite href={PROMPT_SECURITY_URL}>Prompt Security 2025</Cite>
+                {'). Здесь отравление соединяется с косвенной инъекцией из главы 2: документ сначала выигрывает поиск, а затем отдает модели команду.'}
+              </>
+            ) : (
+              <>
+                {'The authors of the PoisonedRAG paper measured how well this works. They added five planted texts per chosen question to a database of millions of texts, and in 90% of cases the model gave the answer the attacker had planned ('}
+                <Cite href={POISONED_RAG_URL}>Zou et al. 2025</Cite>
+                {'). The defenses they tested proved insufficient. In November 2025 the company Prompt Security showed a similar attack: a planted document with a hidden instruction changed the system\'s answers, while the model weights and the prompt stayed the same ('}
+                <Cite href={PROMPT_SECURITY_URL}>Prompt Security 2025</Cite>
+                {'). Here poisoning joins the indirect injection from Chapter 2: the document first wins the search and then gives the model a command.'}
+              </>
+            )}
+          </p>
+          <h3 className="text-xl font-bold text-heading">
+            {lang === 'ru' ? 'Три слоя отравления' : 'Three layers of poisoning'}
+          </h3>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Отравление различают по тому, какую часть системы оно меняет. От этого зависит и лечение.'}
+              </>
+            ) : (
+              <>
+                {'Poisoning is classified by the part of the system it changes. The remedy depends on it too.'}
+              </>
+            )}
+          </p>
+          <ul className="list-disc pl-6 space-y-3">
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Отравление обучающих данных</strong>
+                {' меняет веса модели. Искажение остается в ней и после удаления источника.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Training data poisoning</strong>
+                {' changes the model\'s weights. The distortion stays in the model even after the source is deleted.'}
+              </>
+            )}
+          </li>
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Отравление эмбеддингов</strong>
+                {' меняет то, как документы представлены в векторном пространстве: какой текст к какому вопросу оказывается близок. Базовая модель прежняя.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Embedding poisoning</strong>
+                {' changes how documents are represented in the vector space: which text ends up close to which question. The base model is unchanged.'}
+              </>
+            )}
+          </li>
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Затопление корпуса</strong>
+                {' меняет выдачу поиска: в одной области становится много документов атакующего. Базовая модель тоже прежняя.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Corpus flooding</strong>
+                {' changes the search results: one region fills with the attacker\'s documents. The base model is also unchanged.'}
+              </>
+            )}
+          </li>
+          </ul>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Во втором и третьем случаях атака действует сразу, как только документ попал в базу, и только на вопросы по его теме. Зато и убрать ее проще: если найти все подложные документы и удалить их вместе с эмбеддингами, поиск перестанет их выдавать. Переобучать модель не нужно.'}
+              </>
+            ) : (
+              <>
+                {'In the second and third cases the attack works as soon as the document enters the database, and only for questions on its topic. It is also easier to remove: if you find all the planted documents and delete them together with their embeddings, the search stops returning them. The model does not need retraining.'}
+              </>
+            )}
           </p>
           <div className="bg-danger-500/5 border border-danger-500/20 p-6 rounded-xl my-6">
              <h4 className="text-danger-400 font-bold mb-3 flex items-center gap-2">
@@ -230,10 +518,10 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
         </div>
       </div>
 
-      {/* Chapter 5: Defense Strategies — Building the Firewall */}
+      {/* Chapter 6: Defense Strategies — Building the Firewall */}
       <div className="bg-card-dark border border-border-card rounded-xl p-8 mb-8">
         <h2 className="text-3xl font-bold mb-6 flex items-center gap-3 text-heading">
-          {lang === 'ru' ? 'Глава 5: Стратегии защиты — Как построить ИИ-фаервол' : 'Chapter 5: Defense Strategies — Building an AI Firewall'}
+          {lang === 'ru' ? 'Глава 6: Стратегии защиты — Как построить ИИ-фаервол' : 'Chapter 6: Defense Strategies — Building an AI Firewall'}
         </h2>
         <div className="space-y-6">
           <p className="text-neutral-300 leading-relaxed">
@@ -265,6 +553,25 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
               </div>
             </motion.div>
           </div>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Против отравления эти меры помогают лишь отчасти: подложный документ может не содержать команды, а человек увидит уверенный и правдоподобный ответ. Поэтому проверять нужно то, что попадает в систему. OWASP советует принимать данные только из проверенных источников, записывать происхождение каждого документа, хранить версии наборов данных и ограничивать, кто может добавлять материалы в базу. Полезен и неизменяемый журнал поиска: по нему видно, какие документы попали в ответ ('}
+                <Cite href={OWASP_POISONING_URL}>LLM04</Cite>
+                {'; '}
+                <Cite href={OWASP_VECTOR_URL}>LLM08</Cite>
+                {').'}
+              </>
+            ) : (
+              <>
+                {'These measures help only partly against poisoning: a planted document may contain no command, and a person will see a confident, plausible answer. So you need to check what enters the system. OWASP advises accepting data only from verified sources, recording the origin of each document, keeping versions of datasets and limiting who can add material to the database. An immutable log of retrievals also helps: it shows which documents went into an answer ('}
+                <Cite href={OWASP_POISONING_URL}>LLM04</Cite>
+                {'; '}
+                <Cite href={OWASP_VECTOR_URL}>LLM08</Cite>
+                {').'}
+              </>
+            )}
+          </p>
           <p className="text-neutral-300 leading-relaxed">
             {lang === 'ru'
               ? 'Помните: в мире ИИ безопасность — это не состояние, а процесс. С каждым новым релизом модели хакеры находят новые способы обхода. Ваша задача — сделать атаку дороже и сложнее, чем ценность данных, которые злоумышленник пытается получить.'

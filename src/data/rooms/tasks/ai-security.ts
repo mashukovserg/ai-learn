@@ -205,5 +205,123 @@ export const aiSecurityTasks: LocalizedTask[] = [
         ru: 'Верно. Данных о технических возможностях моделей становится больше, а данных о реальных внедрениях мало: область молодая, индустрия закрытая, а исследования чаще изучают разработку программ. В живой операционной среде ошибка может обернуться утечкой данных или взломом системы, и этот случай изучен меньше всего.',
         en: 'Correct. Data on the technical abilities of models is growing, while data on real deployments is scarce: the field is young, the industry is closed, and studies look mostly at software development. In a live operational environment an error can mean a data breach or a compromised system, and this case is the least studied.'
       }
+    },
+    {
+      id: 10,
+      type: 'multiple-choice',
+      question: {
+        ru: 'Команда нашла в наборе для дообучения подложные записи и удалила их. Модель, уже обученная на этом наборе, продолжает отвечать с тем же искажением. Почему?',
+        en: 'A team found planted records in a fine-tuning set and deleted them. The model already trained on that set still answers with the same distortion. Why?'
+      },
+      options: [
+        { ru: 'Модель хранит копии удаленных записей и ищет в них ответ', en: 'The model keeps copies of the deleted records and searches them for answers' },
+        { ru: 'Искажение осталось в весах: удаление записей из набора их не меняет', en: 'The distortion stayed in the weights: deleting records from the set does not change them' },
+        { ru: 'Системный промпт нужно обновить, чтобы удаление вступило в силу', en: 'The system prompt must be updated for the deletion to take effect' }
+      ],
+      answer: { ru: 'Искажение осталось в весах: удаление записей из набора их не меняет', en: 'The distortion stayed in the weights: deleting records from the set does not change them' },
+      explanation: {
+        ru: 'Верно. Во время обучения каждый пример немного сдвинул веса. Чтобы убрать искажение, модель заново обучают на очищенных данных или возвращаются к версии до отравления.',
+        en: 'Correct. During training each example shifted the weights a little. To remove the distortion, the model is retrained on cleaned data or rolled back to a version made before the poisoning.'
+      }
+    },
+    {
+      id: 11,
+      type: 'input',
+      question: {
+        ru: 'Злоумышленник пишет поддельный регламент с теми же заголовками, оборотами и официальным стилем, что и у настоящих документов компании. Как называется этот прием отравления базы знаний? (термин по-русски или на английском)',
+        en: 'An attacker writes a fake procedure with the same headings, turns of phrase and official style as the company\'s genuine documents. What is this knowledge base poisoning technique called?'
+      },
+      answer: [
+        'семантическая мимикрия',
+        'семантической мимикрией',
+        'семантическую мимикрию',
+        'мимикрия',
+        'semantic mimicry',
+        'mimicry',
+      ],
+      hint: { ru: 'Два слова; второе — термин из биологии о подражании.', en: 'Two words; the second is a biology term for imitation.' },
+      explanation: {
+        ru: 'Верно. Семантическая мимикрия (semantic mimicry) копирует тон и структуру доверенных документов, чтобы подделка оказалась близко к ним по смыслу и не вызвала подозрений.',
+        en: 'Correct. Semantic mimicry copies the tone and structure of trusted documents, so the fake sits close to them in meaning and raises no suspicion.'
+      }
+    },
+    {
+      id: 12,
+      type: 'input',
+      question: {
+        ru: 'В векторную базу загрузили сорок слегка измененных копий одной мысли, и хотя бы одна из них теперь почти всегда попадает в top-k. Как называется этот прием? (термин по-русски или на английском)',
+        en: 'Forty slightly changed copies of one idea were uploaded to a vector database, and at least one of them now almost always enters the top-k. What is this technique called?'
+      },
+      answer: [
+        'затопление корпуса',
+        'затоплением корпуса',
+        'затопление',
+        'corpus flooding',
+        'flooding',
+      ],
+      hint: { ru: 'Два слова; второе — «корпуса».', en: 'Two words; the first is "corpus".' },
+      explanation: {
+        ru: 'Верно. Затопление корпуса (corpus flooding) наполняет одну область векторного пространства документами атакующего. Настоящий документ остается в базе, но проигрывает место в выдаче.',
+        en: 'Correct. Corpus flooding fills one region of the vector space with the attacker\'s documents. The genuine document stays in the database but loses its place in the results.'
+      }
+    },
+    {
+      id: 13,
+      type: 'categorize',
+      question: {
+        ru: 'Определите, какую часть системы меняет каждая атака.',
+        en: 'Decide which part of the system each attack changes.'
+      },
+      answer: '',
+      explanation: {
+        ru: 'Верно. Отравление обучающих данных остается в весах, и удаление источника его не убирает. Отравление эмбеддингов меняет близость текстов, затопление корпуса — выдачу поиска. В двух последних случаях базовая модель прежняя.',
+        en: 'Correct. Training data poisoning stays in the weights, and deleting the source does not remove it. Embedding poisoning changes how close texts are, corpus flooding changes the search results. In the last two cases the base model is unchanged.'
+      },
+      categorize: {
+        buckets: [
+          { ru: 'Веса модели', en: 'Model weights' },
+          { ru: 'Эмбеддинги', en: 'Embeddings' },
+          { ru: 'Выдача поиска', en: 'Search results' }
+        ],
+        items: [
+          { ru: 'В набор для дообучения добавили повторяющуюся ложную фразу', en: 'A repeated false phrase was added to the fine-tuning set' },
+          { ru: 'В данные предобучения попали документы с бэкдором', en: 'Documents with a backdoor entered the pre-training data' },
+          { ru: 'Изменили то, какой текст к какому вопросу оказывается близок', en: 'Which text ends up close to which question was changed' },
+          { ru: 'База наполнена почти одинаковыми копиями одной подделки', en: 'The database was filled with near-identical copies of one fake' }
+        ],
+        correctMapping: {
+          'A repeated false phrase was added to the fine-tuning set': 'Model weights',
+          'Documents with a backdoor entered the pre-training data': 'Model weights',
+          'Which text ends up close to which question was changed': 'Embeddings',
+          'The database was filled with near-identical copies of one fake': 'Search results',
+        }
+      }
+    },
+    {
+      id: 14,
+      type: 'sorting',
+      question: {
+        ru: 'Расположите шаги отравления базы знаний в RAG по порядку: от подготовки текста до ответа сотруднику.',
+        en: 'Arrange the steps of poisoning a RAG knowledge base in order: from preparing the text to the answer the employee gets.'
+      },
+      answer: '',
+      explanation: {
+        ru: 'Атакующий готовит текст, близкий к вероятному вопросу; база превращает его в эмбеддинг; вопрос сотрудника сравнивается с документами, и подделка опережает настоящий; модель получает ее в top-k и строит на ней ответ. Веса модели на этом пути не меняются.',
+        en: 'The attacker prepares a text close to a likely question; the database turns it into an embedding; the employee\'s question is compared with the documents and the fake outranks the genuine one; the model receives it in the top-k and builds the answer on it. The model weights never change along the way.'
+      },
+      initialItems: [
+        { ru: 'Поиск ставит подделку выше настоящего документа', en: 'The search ranks the fake above the genuine document' },
+        { ru: 'Злоумышленник пишет текст, близкий к вероятному вопросу', en: 'The attacker writes a text close to a likely question' },
+        { ru: 'Модель строит неверный ответ на подложном документе', en: 'The model builds a wrong answer on the planted document' },
+        { ru: 'Сотрудник задает вопрос, и его превращают в эмбеддинг', en: 'An employee asks a question, and it is turned into an embedding' },
+        { ru: 'Документ загружают в базу и превращают в эмбеддинг', en: 'The document is uploaded and turned into an embedding' }
+      ],
+      correctOrder: [
+        { ru: 'Злоумышленник пишет текст, близкий к вероятному вопросу', en: 'The attacker writes a text close to a likely question' },
+        { ru: 'Документ загружают в базу и превращают в эмбеддинг', en: 'The document is uploaded and turned into an embedding' },
+        { ru: 'Сотрудник задает вопрос, и его превращают в эмбеддинг', en: 'An employee asks a question, and it is turned into an embedding' },
+        { ru: 'Поиск ставит подделку выше настоящего документа', en: 'The search ranks the fake above the genuine document' },
+        { ru: 'Модель строит неверный ответ на подложном документе', en: 'The model builds a wrong answer on the planted document' }
+      ]
     }
   ];
