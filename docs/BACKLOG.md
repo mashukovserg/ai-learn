@@ -2,6 +2,10 @@
 
 > **Active roadmap:** [`ROADMAP_3M.md`](ROADMAP_3M.md) (2026-05-16 → 2026-08-15) — agents pick work from there first; this file keeps the detailed punch lists and the work log.
 
+## Completed (2026-12-14 — by Claude Code)
+
+- [x] **Fork 6, visible-markup picker** — `docs/markup-picker.html`: AC-303 in three doses of visible HTML (none; signature; full), both themes, 375 px. Checked: both tasks solve, no horizontal overflow at 375 px, screenshots of doses 2–3 (dark) and all three in light at 375 px. Owner pick pending. (by Claude Code)
+
 ## Completed (2026-12-09 — by Claude Code)
 
 - [x] **Fork 6, room page picker** — `docs/room-structure-picker.html`: AC-303 in four layouts (current; three columns; tasks in the reading flow; read/practice modes), both themes, 375 px; real chapter 1 text and tasks 1–12. Checked in the browser (no console errors; light theme and 375 px render). Owner pick pending, together with the Learning Paths page. (by Claude Code)

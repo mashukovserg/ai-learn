@@ -408,6 +408,14 @@ TOC with per-chapter counters). **D** two modes, "Read" and "Practice" (text onl
 one with steps, TryHackMe/Duolingo-style). The task-to-chapter mapping in B–C is a demo: tasks have no
 chapter field today, so C would need one on ~600 tasks.
 
+**Picker, third page — visible markup (built 2026-12-14).** The owner asked for plain HTML elements as a
+design signature. [`markup-picker.html`](markup-picker.html) shows AC-303 in three doses on one neutral
+layout: **1** no visible markup; **2** a signature — breadcrumbs as a path, chapter breaks as comments with
+word count and minutes, `</room>` at the end (recommended by the agent); **3** the full set, the page as source with
+opening and closing tags. All three use the same native elements (`<details>`, `<dl>`, `<progress>`,
+`<form>`, `<kbd>`). Rules for doses 2–3: no tag inside a heading, decorative tags are `aria-hidden`, the
+label grey needs its own token. Open question: humanities rooms, where markup may look foreign.
+
 **Current pick:** none yet — the shipped layout stays until a variant is chosen.
 
 ---

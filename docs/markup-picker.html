@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Learn · Fork 6: видимая разметка</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#0b0b0a;color:#e6e2da;line-height:1.5;-webkit-font-smoothing:antialiased;padding:28px 22px 60px}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+h1 .muted{color:#6b665e;font-weight:400}
+.lede{color:#8f8a82;font-size:13.5px;max-width:84ch;margin-bottom:10px}
+.lede b{color:#c9c4ba;font-weight:500}
+.lede a{color:#34d399;text-decoration:none;border-bottom:1px solid rgba(52,211,153,.35)}
+.crit{color:#8f8a82;font-size:13px;max-width:82ch;margin:0 0 22px 18px}
+.crit li{margin-bottom:3px}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.controls .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b665e;min-width:118px}
+button{font:inherit;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.opt{background:#161615;border:1px solid #2b2926;color:#c9c4ba;border-radius:9px;padding:7px 13px;font-size:13px}
+.opt:hover{border-color:#4a4640}
+.opt.on{border-color:#34d399;color:#fff;background:#16201b}
+.controls-gap{height:20px}
+.variant{margin-bottom:52px}
+.vhead{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+.vhead h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.vtag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2.5px 8px;border-radius:99px;border:1px solid #2b2926;color:#8f8a82}
+.vtag.cur{border-color:#7a4a1e;color:#e0a458}
+.vtag.rec{border-color:#2c5a41;color:#34d399}
+.vdesc{color:#8f8a82;font-size:13px;max-width:86ch;margin-bottom:6px}
+.tradeoff{font-size:12.5px;max-width:86ch;margin-bottom:14px}
+.tradeoff b{color:#a8b89d;font-weight:500}
+.tradeoff s{color:#b8938d;text-decoration:none;font-weight:500}
+.tradeoff span{color:#736e66}
+
+/* stage = the site's content area, real tokens from globals.css */
+.stage{border:1px solid #2b2926;border-radius:14px;padding:30px 28px 34px;container-type:inline-size;margin:0 auto;max-height:860px;overflow:auto}
+.stage.narrow{max-width:375px;padding:20px 16px 26px}
+.stage[data-page="dark"]{background:#121211;
+  --input:#1a1917;--card:#1c1b19;--card-dark:#171715;--deep:#0e0e0d;--muted:#2d2b28;
+  --b-card:#2b2926;--b-sub:#302e2b;--b-emph:#393733;
+  --t1:#e5e5e5;--t2:#a3a3a3;--t3:#737373;--t4:#525252;--heading:#d4d4d4;--body:#d4d4d4;
+  --acc:#34d399;--acc300:#6ee7b7;--acc950:#022c22;--acc-dim:rgba(16,185,129,.10);--acc-line:rgba(16,185,129,.35);
+  --hover:rgba(255,255,255,.03);--chip:rgba(255,255,255,.05);--track:#2d2b28}
+.stage[data-page="light"]{background:#fafafa;
+  --input:#ffffff;--card:#ffffff;--card-dark:#ffffff;--deep:#f2f2f2;--muted:#efefef;
+  --b-card:#e4e4e4;--b-sub:#dcdcdc;--b-emph:#cfcfcf;
+  --t1:#1a1a1a;--t2:#4d4d4d;--t3:#6f6f6f;--t4:#9e9e9e;--heading:#3f3f46;--body:#262626;
+  --acc:#047857;--acc300:#065f46;--acc950:#ecfdf5;--acc-dim:rgba(4,120,87,.08);--acc-line:rgba(4,120,87,.35);
+  --hover:rgba(0,0,0,.03);--chip:rgba(0,0,0,.045);--track:#e7e5e4}
+.stage svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.page{color:var(--t1);max-width:1120px;margin:0 auto}
+
+/* shared bits */
+.crumbs{font-size:12.5px;color:var(--t3);margin-bottom:14px}
+.crumbs b{color:var(--t2);font-weight:500}
+.rt{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px;color:var(--t1)}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--t3);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta .sep{color:var(--t4)}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:#fbbf24}
+.chh{font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--heading);margin:0 0 14px;line-height:1.3}
+.prose p{font-size:15.5px;line-height:1.75;color:var(--body);margin-bottom:16px}
+.prose .term{color:var(--acc);border-bottom:1px dashed var(--acc-line)}
+.folded{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--t4);margin:-4px 0 30px}
+.q{font-size:15px;font-weight:600;color:var(--t1);line-height:1.45;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.o{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:none;border:1px solid var(--b-sub);border-radius:6px;padding:9px 12px;font-size:14px;color:var(--t2);line-height:1.45}
+.o:hover{border-color:var(--b-emph);color:var(--t1)}
+.o .r{width:13px;height:13px;border:1.5px solid var(--t4);border-radius:50%;margin-top:3px;flex-shrink:0}
+.o.ok{border-color:var(--acc-line);color:var(--t1);background:var(--acc-dim)}
+.o.ok .r{border-color:var(--acc);background:var(--acc)}
+.o.bad{border-color:#7f3b36;color:var(--t2)}
+.fb{font-size:13.5px;color:var(--t2);margin-top:10px;line-height:1.55;display:none}
+.fb.show{display:block}
+.fb b{color:var(--acc);font-weight:600}
+.ttype{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.track{height:2px;background:var(--track);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc)}
+
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{border-bottom:1px solid #2b2926;padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6b665e;font-weight:500}
+td{color:#c9c4ba}
+td.y{color:#34d399}td.n{color:#e08a7f}td.p{color:#e0a458}
+.foot{color:#8f8a82;font-size:13px;max-width:86ch;margin-top:16px}
+
+/* ===== markup picker ===== */
+.stage[data-page="dark"]{--cm:#8a8a8a}
+.stage[data-page="light"]{--cm:#6b6b6b}
+.g{display:grid;grid-template-columns:minmax(0,68ch) 190px;gap:48px;justify-content:center;align-items:start}
+.side{position:sticky;top:0;font-size:13px}
+.side a{display:block;padding:5px 0 5px 10px;border-left:1px solid var(--b-sub);color:var(--t2);text-decoration:none;font-size:12.5px;line-height:1.4}
+.side a:first-of-type{border-left-color:var(--acc);color:var(--t1)}
+.nh{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cm);margin-bottom:8px}
+.cm,.tag{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;color:var(--cm);overflow-wrap:anywhere}
+.path{font-family:'IBM Plex Mono',monospace;font-size:12.5px;margin-bottom:14px;color:var(--cm);overflow-wrap:anywhere}
+.path a,.crumbs a{color:inherit;text-decoration:none}.path a:hover,.crumbs a:hover{color:var(--t1);text-decoration:underline;text-underline-offset:3px}
+.path b{color:var(--t1);font-weight:500}
+hr{border:0;border-top:1px solid var(--b-sub);margin:34px 0 26px}
+.cm.div{margin:38px 0 14px}
+.props{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;margin-bottom:30px}
+.props div{display:flex;gap:7px}.props dt{color:var(--cm)}.props dd{color:var(--t1)}
+progress{appearance:none;-webkit-appearance:none;width:100%;height:3px;border:0;background:var(--track);display:block}
+progress::-webkit-progress-bar{background:var(--track)}progress::-webkit-progress-value{background:var(--acc)}progress::-moz-progress-bar{background:var(--acc)}
+details{margin-top:12px;font-size:13.5px;color:var(--t2)}
+summary{cursor:pointer;color:var(--t2);width:max-content}summary:hover{color:var(--t1)}
+details p{margin-top:6px;line-height:1.55}
+.tsk{margin:0 0 30px}
+.tnum{font-size:12.5px;color:var(--cm);margin-bottom:6px}
+.inp{display:flex;gap:8px}
+.inp input{flex:1;min-width:0;font:inherit;font-size:14px;background:var(--input);border:1px solid var(--b-emph);border-radius:6px;padding:9px 12px;color:var(--t1)}
+.inp button{font-size:14px;font-weight:600;background:var(--acc300);color:var(--acc950);border:0;border-radius:6px;padding:9px 16px}
+.stage :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+kbd{font-family:'IBM Plex Mono',monospace;font-size:11.5px;border:1px solid var(--b-emph);border-bottom-width:2px;border-radius:4px;padding:1px 6px;color:var(--t1)}
+.kh{font-size:12.5px;color:var(--cm);margin-top:8px}
+.end{margin-top:34px;font-size:14px;color:var(--t2)}
+.full section>.body{border-left:1px solid var(--b-sub);padding-left:20px;margin:8px 0}
+.full .tag{margin:0}
+.full section{margin:30px 0}
+@container (max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.side{display:none}.full section>.body{padding-left:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Fork 6 · видимая разметка <span class="muted">— три дозировки</span></h1>
+<p class="lede">Третья страница пикера <b>Fork 6</b> (<a href="DESIGN_FORKS.md">DESIGN_FORKS.md</a>; первые две — <a href="structure-picker.html">пути</a> и <a href="room-structure-picker.html">страница комнаты</a>). Идея владельца: вложить в дизайн элементы простого HTML как фишку. Вопрос страницы один: <b>сколько разметки показывать</b>.</p>
+<p class="lede">Во всех трёх вариантах один каркас и одни и те же <b>настоящие</b> элементы браузера: <span class="mono">&lt;details&gt;</span> для подсказок, <span class="mono">&lt;dl&gt;</span> для свойств, <span class="mono">&lt;progress&gt;</span>, <span class="mono">&lt;form&gt;</span>, <span class="mono">&lt;kbd&gt;</span>. Различается только видимая подпись. Раскладка нейтральная и не предрешает выбор на странице комнаты.</p>
+<p class="lede">Контент настоящий: AC-303, абзацы глав 1 и 2, задания 1 и 4 (оба решаются). Число слов посчитано по русскому тексту главы, минуты — из расчёта 180 слов в минуту. Главы 3–5 свёрнуты, прогресс 3 из 12 демонстрационный.</p>
+<div class="controls" style="margin-top:20px"><span class="lbl">Тема сайта</span><button class="opt on" data-theme="dark">Тёмная (terminal)</button><button class="opt" data-theme="light">Светлая (saas)</button></div>
+<div class="controls"><span class="lbl">Ширина</span><button class="opt on" data-width="wide">Десктоп</button><button class="opt" data-width="narrow">Телефон, 375 px</button></div>
+<div class="controls-gap"></div>
+<section class="variant"><div class="vhead"><h2>1 · Без видимой разметки</h2><span class="vtag">точка отсчёта</span></div>
+<p class="vdesc">Обычные крошки, линии между главами, подписи словами. HTML работает внутри, но не показан.</p>
+<p class="tradeoff"><b>Плюс:</b> ничто не отвлекает, понятно любому читателю. <s>Минус:</s> нет своей приметы — так выглядит любая аккуратная документация.</p>
+<div class="stage" data-page="dark"><div class="page" id="v0"></div></div></section>
+<section class="variant"><div class="vhead"><h2>2 · Подпись: комментарии и путь</h2><span class="vtag rec">рекомендация</span></div>
+<p class="vdesc">Три места: крошки становятся путём, линия между главами — комментарием с объёмом главы, комната закрывается тегом <span class="mono">&lt;/room&gt;</span>. Задания подписаны словами.</p>
+<p class="tradeoff"><b>Плюс:</b> комментарий несёт пользу — номер главы, слова, минуты; примета узнаётся, но встречается раз в экран-два. <s>Минус:</s> в гуманитарных комнатах (история, философия) комментарий может выглядеть чужим.</p>
+<div class="stage" data-page="dark"><div class="page" id="v1"></div></div></section>
+<section class="variant"><div class="vhead"><h2>3 · Полный набор: страница как исходник</h2><span class="vtag">максимум</span></div>
+<p class="vdesc">Открывающие и закрывающие теги у свойств, глав, заданий и оглавления. Содержимое стоит с отступом, как в редакторе кода.</p>
+<p class="tradeoff"><b>Плюс:</b> сильный характер, ни с чем не спутать. <s>Минус:</s> теги повторяют то, что и так видно по заголовкам; отступ сужает текст, на телефоне это заметно; новичку без опыта в коде тяжелее.</p>
+<div class="stage" data-page="dark"><div class="page full" id="v2"></div></div></section>
+<section class="variant"><div class="vhead"><h2>Сравнение</h2></div><table>
+<thead><tr><th>Вопрос</th><th>1 · без разметки</th><th>2 · подпись</th><th>3 · полный набор</th></tr></thead><tbody>
+<tr><td>Видимых меток на этой странице</td><td id="n0"></td><td id="n1"></td><td id="n2"></td></tr>
+<tr><td>Метка сообщает новое</td><td class="p">—</td><td class="y">слова и минуты главы</td><td class="p">только часть меток</td></tr>
+<tr><td>Своя примета</td><td class="n">нет</td><td class="y">да</td><td class="y">да, громкая</td></tr>
+<tr><td>Ширина текста</td><td class="y">полная</td><td class="y">полная</td><td class="p">минус отступ</td></tr>
+<tr><td>Гуманитарные комнаты</td><td class="y">подходит</td><td class="p">на грани</td><td class="n">спорит с темой</td></tr>
+<tr><td>Один акцент на экран</td><td class="y">да</td><td class="y">да, метки серые</td><td class="y">да, метки серые</td></tr></tbody></table>
+<p class="foot">Правила для любого варианта с разметкой: метка не стоит внутри заголовка; декоративные теги скрыты от программ чтения с экрана (<span class="mono">aria-hidden</span>); серый тон меток — новый, чуть светлее <span class="mono">neutral-500</span>, чтобы мелкий текст читался, и для сайта ему понадобится токен в <span class="mono">globals.css</span>.</p></section>
+</div>
+<script>
+const CH=[['У кода больше нет автора, который помнит',416],['Что должен нести пул-реквест от агента',486],['Рубрика ревью — что проверяет человек, чего не проверит CI',411],['Передача работы — сессия закрывается, запись остаётся',413],['Кто меняет правила — общий файл как командный договор',434]];
+const P=[["Пока код писали люди, у каждой странной строки был тот, кого можно спросить. Он мог уйти в отпуск или уволиться, но обычно помнил, почему сделал так. Когда код пишет <span class=\"term\">агент</span>, этот человек исчезает дважды. Сессия агента закрывается и не помнит ничего — у неё нет вчера. А человек, который её вёл, часто не может объяснить diff, потому что читал не diff, а рассказ агента о нём. Объём кода растёт, а память о том, зачем он такой, падает.", "Насколько ненадёжно ощущение «всё в порядке», показал эксперимент METR летом 2025 года. 16 опытных разработчиков открытых проектов решали 246 задач в своих же репозиториях; половину — с ИИ-инструментами, половину — без, по жребию. До начала они ожидали ускорения на 24%; после — были уверены, что стали быстрее на 20%. Замер показал, что с ИИ они были медленнее на 19%. Разрыв между ощущением и результатом — сорок процентных пунктов. Команда, которая опирается на «мне кажется, стало лучше», опирается на самый ненадёжный из имеющихся приборов."],["Ревьюер открывает изменение и видит diff: сорок файлов, шестьсот строк, зелёные проверки. Чего он не видит — намерения. Что просили сделать? Почему тронут файл конфигурации? Кто-нибудь запускал это руками или «зелёное» означает только, что тесты, которые агент сам же написал, проходят? Без ответов ревью начинается с допроса автора, а автор отвечает по памяти о разговоре с агентом. Чтобы допрос не повторялся на каждом изменении, ответы записывают заранее — в шаблон пул-реквеста, который платформа подставляет в описание каждого нового изменения.", "Про размер изменения давно есть измерения, и агенты их не отменили. Исследование SmartBear на команде Cisco показало: в диапазоне 200–400 строк ревьюеры находят 70–90% дефектов, а дальше доля резко падает; скорость выше 500 строк в час и сессия дольше 60 минут тоже роняют результат. Руководство Google по ревью называет 100 строк обычно разумным размером, 1000 — обычно слишком большим, и прямо разрешает ревьюеру отклонить изменение только за размер. Агент легко выдаёт 1500 строк за вечер. Значит, резать — работа автора до открытия пул-реквеста, а не ревьюера после; как разрезать одну пачку правок на отдельные коммиты, показано в AC-105."],[],[],[]];
+const esc=s=>s.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const tag=s=>`<div class="tag" aria-hidden="true">${esc(s)}</div>`;
+const words=w=>w+' '+(w%100>10&&w%100<20?'слов':w%10===1?'слово':w%10>1&&w%10<5?'слова':'слов');
+const mins=w=>Math.round(w/180);
+const TITLE='AC-303: Командные протоколы Agent Coding';
+const Q1={
+  q:'Чем командный протокол отличается от «мы так обычно делаем»?',
+  o:['Протокол записан и продолжает действовать, когда автора договорённости нет рядом, а сессия агента уже закрыта',
+     'Протокол хранится в голове тимлида, который отвечает на вопросы',
+     'Протокол — это набор настроек агента, одинаковый у всех'],
+  ok:0,
+  ex:'Устная договорённость держится, пока её автор в комнате. С агентами появляется второй отсутствующий автор — сессия, у которой к вечеру нет памяти. Протокол — то, что переживает обоих.',
+};
+const dl=`<dl class="props"><div><dt>сложность</dt><dd>средний</dd></div><div><dt>время</dt><dd>35 мин</dd></div><div><dt>задания</dt><dd>3 из 12</dd></div></dl>`;
+const t1=v=>`<form class="tsk" data-a="0">${v<2?'<div class="tnum">Задание 1 · один ответ</div>':''}<div class="q">${Q1.q}</div><div class="opts">${Q1.o.map((o,i)=>`<button type="button" class="o" data-i="${i}"><span class="r"></span><span>${o}</span></button>`).join('')}</div><div class="fb" role="status"></div></form>`;
+const t4=v=>`<form class="tsk" data-a="400">${v<2?'<div class="tnum">Задание 4 · впишите ответ</div>':''}<div class="q">По исследованию Cisco и SmartBear, после какого размера изменения (в строках кода) доля найденных на ревью дефектов резко падает?</div><div class="inp"><input aria-label="Ответ, число" inputmode="numeric" placeholder="число"><button>Проверить</button></div><p class="kh"><kbd>Enter</kbd> — проверить</p><div class="fb" role="status"></div><details><summary>Подсказка</summary><p>Верхняя граница диапазона, который в теории назван рабочим для одного ревью.</p></details></form>`;
+function render(v){
+ const crumbs=v?`<nav class="path" aria-label="Путь"><a href="#" >~</a>/<a href="#">rooms</a>/<b>agentic-team-protocols</b></nav>`:`<nav class="crumbs"><a href="#">Комнаты</a> / <a href="#">Агентная разработка</a> / <b>AC-303</b></nav>`;
+ const chap=CH.map(([t,w],i)=>{
+  const inner=`<h3 class="chh">Глава ${i+1}: ${t}</h3>`+(P[i].length?`<div class="prose">${P[i].map(p=>`<p>${p}</p>`).join('')}</div>`:'<div class="folded" style="margin-bottom:0">… текст главы свёрнут в макете</div>');
+  if(v===2)return `<section>${tag(`<section id="ch-${i+1}" words="${w}">`)}<div class="body">${inner}</div>${tag('</section>')}</section>`;
+  return (v===1?`<div class="cm div">&lt;!-- глава ${i+1} из 5 · ${words(w)} · ${mins(w)} мин --&gt;</div>`:(i?'<hr>':''))+inner;}).join('');
+ const wrapT=(n,ty,h)=>v===2?`<section>${tag(`<form task="${n}" type="${ty}">`)}<div class="body">${h}</div>${tag('</form>')}</section>`:h;
+ const tasks=(v===1?'<div class="cm div">&lt;!-- задания · 2 из 12 показаны в макете --&gt;</div>':v===0?'<hr>':'')+'<h3 class="chh">Задания</h3>'+wrapT(1,'multiple-choice',t1(v))+wrapT(4,'input',t4(v));
+ const end=`<div class="end">${v?tag('</room>'):'<hr>'}<p style="margin:8px 0 10px">Решено 3 из 12 · дальше по пути — AC-203: Агентная UI-доставка</p><progress value="3" max="12" aria-label="Прогресс комнаты"></progress></div>`;
+ const toc=CH.map(([t])=>`<a href="#">${t}</a>`).join('');
+ document.getElementById('v'+v).innerHTML=`<div class="g"><div>${crumbs}<div class="rt">${TITLE}</div>${v===2?tag('<dl>'):''}${dl.replace('class="props"',v===2?'class="props" style="margin:4px 0 4px 20px"':'class="props"')}${v===2?tag('</dl>'):''}${chap}${tasks}${end}</div><aside class="side">${v===2?tag('<nav>'):'<div class="nh">На этой странице</div>'}${toc}${v===2?tag('</nav>'):''}</aside></div>`;
+ document.getElementById('n'+v).textContent=document.querySelectorAll(`#v${v} .cm,#v${v} .tag,#v${v} .path`).length;
+}
+[0,1,2].forEach(render);
+document.querySelectorAll('.stage a').forEach(a=>a.onclick=()=>false);
+document.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const f=b.closest('form'),ok=b.dataset.i===f.dataset.a;f.querySelectorAll('.o').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');say(f,ok,Q1.ex)});
+function say(f,ok,ex){const d=f.querySelector('.fb');d.innerHTML=ok?'<b>Верно.</b> '+ex:'Пока нет. Попробуйте ещё раз.';d.classList.add('show')}
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input');if(i)say(f,/^400( строк)?$/i.test(i.value.trim()),'В диапазоне 200–400 строк ревьюеры находили 70–90% дефектов; дальше внимание расходится, и это не зависит от того, кто написал код — человек или агент.')});
+document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-theme]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.stage').forEach(s => s.dataset.page = b.dataset.theme);
+});
+document.querySelectorAll('[data-width]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-width]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.stage').forEach(s => s.classList.toggle('narrow', b.dataset.width === 'narrow'));
+});
+</script>
+</body>
+</html>
