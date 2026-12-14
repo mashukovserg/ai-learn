@@ -530,4 +530,71 @@ export const mcpToolEcosystemsTasks: LocalizedTask[] = [
       passingScore: 70,
     },
   },
+  {
+    id: 16,
+    type: 'categorize',
+    question: {
+      ru: 'Какое свойство защищенного канала нарушено в каждом случае?',
+      en: 'Which property of a protected channel is broken in each case?',
+    },
+    answer: '',
+    explanation: {
+      ru: 'Верно. Чтение чужого сообщения нарушает конфиденциальность, незаметная правка — целостность, подмена собеседника — подлинность. TLS и SSH защищают от всех трех угроз на пути данных.',
+      en: 'Correct. Reading someone else\'s message breaks confidentiality, an unnoticed edit breaks integrity, an impostor at the other end breaks authenticity. TLS and SSH protect the data in transit from all three.',
+    },
+    categorize: {
+      buckets: [
+        { ru: 'Конфиденциальность', en: 'Confidentiality' },
+        { ru: 'Целостность', en: 'Integrity' },
+        { ru: 'Подлинность', en: 'Authenticity' },
+      ],
+      items: [
+        { ru: 'Сосед по Wi-Fi увидел токен в запросе', en: 'Someone on the same Wi-Fi saw the token in a request' },
+        { ru: 'По дороге изменили имя файла в вызове инструмента', en: 'The file name in a tool call was changed on the way' },
+        { ru: 'Клиент подключился к поддельной копии сервера', en: 'The client connected to a fake copy of the server' },
+        { ru: 'Оператор сети прочитал ответ с данными клиентов', en: 'A network operator read a response with customer data' },
+      ],
+      correctMapping: {
+        'Someone on the same Wi-Fi saw the token in a request': 'Confidentiality',
+        'The file name in a tool call was changed on the way': 'Integrity',
+        'The client connected to a fake copy of the server': 'Authenticity',
+        'A network operator read a response with customer data': 'Confidentiality',
+      },
+    },
+  },
+  {
+    id: 17,
+    type: 'input',
+    question: {
+      ru: 'Какой протокол добавляют к HTTP, чтобы получился HTTPS? (аббревиатура или полное название)',
+      en: 'Which protocol is added to HTTP to make HTTPS? (abbreviation or full name)',
+    },
+    answer: ['tls', 'transport layer security', 'ssl/tls', 'tls/ssl'],
+    hint: {
+      ru: 'Три буквы; первая — от слова Transport.',
+      en: 'Three letters; the first stands for Transport.',
+    },
+    explanation: {
+      ru: 'Верно. TLS (Transport Layer Security) встает между сетью и прикладным протоколом и дает конфиденциальность, целостность и подлинность. Сам HTTP при этом не меняется.',
+      en: 'Correct. TLS (Transport Layer Security) sits between the network and the application protocol and gives confidentiality, integrity and authenticity. HTTP itself does not change.',
+    },
+  },
+  {
+    id: 18,
+    type: 'multiple-choice',
+    question: {
+      ru: 'MCP-сервер работает на удаленной машине по обычному HTTP и слушает там только 127.0.0.1. Нужен он одному разработчику. Как подключиться безопасно и не открывать сервер в интернет?',
+      en: 'An MCP server runs on a remote machine over plain HTTP and listens only on 127.0.0.1 there. One developer needs it. How can they connect safely without exposing the server to the internet?',
+    },
+    options: [
+      { ru: 'Перевести сервер на адрес 0.0.0.0 и подключаться по http://', en: 'Switch the server to 0.0.0.0 and connect over http://' },
+      { ru: 'Пробросить порт через SSH и подключаться к локальному адресу', en: 'Forward the port over SSH and connect to the local address' },
+      { ru: 'Подключаться по TELNET, он создан для удаленного доступа', en: 'Connect over TELNET, since it was made for remote access' },
+    ],
+    answer: { ru: 'Пробросить порт через SSH и подключаться к локальному адресу', en: 'Forward the port over SSH and connect to the local address' },
+    explanation: {
+      ru: 'Верно. SSH шифрует трафик между машинами, а сервер остается недоступным снаружи. Адрес 0.0.0.0 открыл бы его сети, а TELNET передает все открытым текстом.',
+      en: 'Correct. SSH encrypts the traffic between the machines, and the server stays unreachable from outside. The address 0.0.0.0 would open it to the network, and TELNET sends everything as open text.',
+    },
+  },
 ];

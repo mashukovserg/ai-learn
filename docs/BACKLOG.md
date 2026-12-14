@@ -4,6 +4,10 @@
 
 ## Completed (2026-12-14 — by Claude Code)
 
+- [x] **`mcp-tool-ecosystems` Chapter 4 — securing the HTTP transport (TLS, SSH, VPN).** The owner pasted the introduction of a TryHackMe room on secure network protocols. The project has no networking room; Chapter 4 recommended HTTP for remote servers without a word on protecting the channel. Rewritten for MCP, not copied. (by Claude Code)
+  1. New subsection "What changes when a request leaves the machine": confidentiality, integrity, authenticity; TLS and HTTPS; SSH port forwarding in a `<Terminal>`; VPN; 127.0.0.1 and the Origin header; what TLS does not protect. Tasks 16–18 (categorize, input, multiple-choice).
+  2. Sources read: RFC 8446 §1, RFC 4251 §1, MCP specification 2026-07-28 (Streamable HTTP; authorization security considerations).
+  3. Verified: worktree dev server — RU desktop screenshot viewed; tasks 16–18 accepted in EN. `check-all` green (3017). The only React error is the known `TaskTimeline` hydration mismatch (Owner queue). Light theme not checked.
 - [x] **`ai-security` — data poisoning, two full chapters instead of one paragraph.** The owner pasted two passages (training data poisoning; embedding and corpus poisoning) and asked to add them to the relevant room. The text is rewritten in the room's voice, not copied. (by Claude Code)
   1. New Chapter 4 "Training Data Poisoning" and Chapter 5 "Knowledge Base Poisoning and Leaks via RAG"; the old RAG exfiltration callout moved to the end of Chapter 5; defense is now Chapter 6, with a paragraph on data provenance, source checks and retrieval logs.
   2. Tasks 10–14 appended (multiple-choice, 2 input, categorize, sorting); IDs 1–9 unchanged.

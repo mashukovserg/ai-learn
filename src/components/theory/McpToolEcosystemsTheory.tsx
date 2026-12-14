@@ -4,6 +4,19 @@ import React from 'react';
 import Term from '@/components/Term';
 import Terminal from '@/components/Terminal';
 
+const TLS_URL = 'https://www.rfc-editor.org/rfc/rfc8446#section-1';
+const SSH_URL = 'https://www.rfc-editor.org/rfc/rfc4251#section-1';
+const MCP_HTTP_URL = 'https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http';
+const MCP_AUTH_URL = 'https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations';
+
+function Cite({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-accent-200 underline underline-offset-4">
+      {children}
+    </a>
+  );
+}
+
 export default function McpToolEcosystemsTheory({ lang }: { lang: string }) {
   return (
     <div className="space-y-8">
@@ -220,6 +233,149 @@ export default function McpToolEcosystemsTheory({ lang }: { lang: string }) {
                 files — stdio. For an enterprise server serving multiple users — HTTP. The key point:
                 the protocol is the same (JSON-RPC 2.0), only the message delivery mechanism changes.
                 This lets you switch transports without changing server logic.
+              </>
+            )}
+          </p>
+          <h3 className="text-xl font-bold text-heading">
+            {lang === 'ru' ? 'Что меняется, когда запрос уходит в сеть' : 'What changes when a request leaves the machine'}
+          </h3>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'При stdio сообщения не покидают компьютер. При HTTP они идут через чужие устройства: точку Wi-Fi в кафе, роутер, сети операторов. Обычный HTTP передает их открытым текстом, как почтовую открытку. Прочитать ее может каждый, через чьи руки она проходит. В запросе к MCP-серверу едут токен доступа, аргументы инструмента и данные компании, поэтому открытка здесь не годится.'}
+              </>
+            ) : (
+              <>
+                {'With stdio, messages never leave the computer. With HTTP, they pass through other people\'s devices: a café Wi-Fi point, a router, the networks of operators. Plain HTTP sends them as open text, like a postcard. Everyone whose hands it passes through can read it. A request to an MCP server carries an access token, tool arguments and company data, so a postcard will not do.'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Защищенный канал дает три свойства. Каждое отвечает на свою угрозу.'}
+              </>
+            ) : (
+              <>
+                {'A protected channel gives three properties. Each one answers its own threat.'}
+              </>
+            )}
+          </p>
+          <ul className="list-disc pl-6 space-y-3">
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Конфиденциальность</strong>
+                {' (confidentiality): посторонний не прочитает сообщение. Без нее тот, кто следит за сетью, увидит токен и сможет действовать от вашего имени.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Confidentiality:</strong>
+                {' an outsider cannot read the message. Without it, someone watching the network sees the token and can act in your name.'}
+              </>
+            )}
+          </li>
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Целостность</strong>
+                {' (integrity): сообщение нельзя незаметно изменить по дороге. Без нее вызов «перевести 100 фунтов» может дойти до сервера как «перевести 800 фунтов».'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Integrity:</strong>
+                {' the message cannot be changed unnoticed on the way. Without it, the call "transfer 100 pounds" can reach the server as "transfer 800 pounds".'}
+              </>
+            )}
+          </li>
+          <li className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                <strong className="text-heading">Подлинность</strong>
+                {' (authenticity): на другом конце тот сервер, к которому вы обращались. Без нее клиент может отдать токен подставному серверу.'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">Authenticity:</strong>
+                {' the server at the other end is the one you addressed. Without it, the client may hand the token to an impostor server.'}
+              </>
+            )}
+          </li>
+          </ul>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Все три свойства дает '}
+                <strong className="text-heading">TLS</strong>
+                {' (Transport Layer Security). Он встает между сетью и прикладным протоколом, а сам протокол не меняется ('}
+                <Cite href={TLS_URL}>RFC 8446</Cite>
+                {'). Так HTTP превращается в HTTPS, а почтовые SMTP, POP3 и IMAP — в SMTPS, POP3S и IMAPS; буква S означает Secure. Подлинность сервера клиент проверяет по сертификату. Для MCP это значит: адрес удаленного сервера должен начинаться с https://. Спецификация требует HTTPS для сервера авторизации, который выдает токены ('}
+                <Cite href={MCP_AUTH_URL}>MCP 2026-07-28</Cite>
+                {').'}
+              </>
+            ) : (
+              <>
+                <strong className="text-heading">TLS</strong>
+                {' (Transport Layer Security) gives all three. It sits between the network and the application protocol, and the protocol itself does not change ('}
+                <Cite href={TLS_URL}>RFC 8446</Cite>
+                {'). This is how HTTP becomes HTTPS, and the mail protocols SMTP, POP3 and IMAP become SMTPS, POP3S and IMAPS; the S stands for Secure. The client checks the server\'s authenticity by its certificate. For MCP this means that the address of a remote server should start with https://. The specification requires HTTPS for the authorization server that issues tokens ('}
+                <Cite href={MCP_AUTH_URL}>MCP 2026-07-28</Cite>
+                {').'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Иногда сервер MCP стоит на удаленной машине, но открывать его в интернет незачем. Тогда помогает '}
+                <strong className="text-heading">SSH</strong>
+                {' (Secure Shell). Его создали для удаленного входа вместо TELNET, который передавал пароли открытым текстом. SSH тоже проверяет сервер, шифрует данные и следит за их целостностью ('}
+                <Cite href={SSH_URL}>RFC 4251</Cite>
+                {'). Кроме входа он умеет пробрасывать порт: запрос на локальный адрес уходит по зашифрованному туннелю на удаленную машину.'}
+              </>
+            ) : (
+              <>
+                {'Sometimes the MCP server runs on a remote machine, but there is no reason to expose it to the internet. Then '}
+                <strong className="text-heading">SSH</strong>
+                {' (Secure Shell) helps. It was created for remote login in place of TELNET, which sent passwords as open text. SSH also verifies the server, encrypts the data and guards its integrity ('}
+                <Cite href={SSH_URL}>RFC 4251</Cite>
+                {'). Besides login, it can forward a port: a request to a local address travels through an encrypted tunnel to the remote machine.'}
+              </>
+            )}
+          </p>
+          <Terminal
+            title="dev · ssh"
+            lines={[
+              { cmd: 'ssh -N -L 8080:127.0.0.1:8080 dev@tools.example.com' },
+            ]}
+          />
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Пока команда работает, клиент подключается к http://127.0.0.1:8080/mcp, а ответы приходят с удаленной машины. Открытый HTTP остается только внутри двух компьютеров, по сети идет зашифрованный туннель. Если таких сервисов много, компании ставят '}
+                <strong className="text-heading">VPN</strong>
+                {': он строит защищенную сеть поверх незащищенной и пропускает через нее трафик сотрудников.'}
+              </>
+            ) : (
+              <>
+                {'While the command runs, the client connects to http://127.0.0.1:8080/mcp and the answers come from the remote machine. Plain HTTP stays inside the two computers; an encrypted tunnel crosses the network. When there are many such services, companies use a '}
+                <strong className="text-heading">VPN</strong>
+                {': it builds a protected network over an unprotected one and carries employees\' traffic through it.'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Локальный HTTP-сервер тоже требует внимания. Если он слушает адрес 0.0.0.0, к нему может обратиться любой компьютер в той же сети. Спецификация советует привязывать его к 127.0.0.1 и требует проверять заголовок Origin, чтобы чужой сайт не смог вызвать ваши инструменты через браузер ('}
+                <Cite href={MCP_HTTP_URL}>MCP 2026-07-28</Cite>
+                {'). У шифрования есть граница: TLS защищает дорогу, но не содержание. Вредоносный сервер с настоящим сертификатом останется вредоносным. Поэтому следующая глава говорит о правах и согласии пользователя.'}
+              </>
+            ) : (
+              <>
+                {'A local HTTP server needs attention too. If it listens on 0.0.0.0, any computer on the same network may reach it. The specification advises binding it to 127.0.0.1 and requires checking the Origin header, so that a foreign website cannot call your tools through the browser ('}
+                <Cite href={MCP_HTTP_URL}>MCP 2026-07-28</Cite>
+                {'). Encryption has a limit: TLS protects the road, not the content. A malicious server with a genuine certificate is still malicious. That is why the next chapter is about permissions and user consent.'}
               </>
             )}
           </p>
