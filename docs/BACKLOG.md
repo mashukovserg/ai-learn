@@ -4,6 +4,7 @@
 
 ## Completed (2026-12-24 — by Claude Code)
 
+- [x] **Black room stacks on the learning map fixed; two room icons replaced.** The dev server had been started from another checkout, so Tailwind scanned the wrong folder and the new utility classes were missing. `globals.css` now names its source folder: `@import "tailwindcss" source("../../")`. Icons: `ai-history` Terminal → History, `ai-career-trajectories` Brain → Briefcase (the room catalog uses the same field). (by Claude Code)
 - [x] **GitHub design templates logged in `REFERENCES.md`** at the owner's request: `VoltAgent/awesome-design-md` (134 `DESIGN.md` files), the `google-labs-code/design.md` format, `bergside/awesome-design-skills`, `markmead/hyperui`. Licence, activity and file list checked through the GitHub API. No code changed. (by Claude Code)
 - [x] **Learning map on the dashboard and path pages.** The owner sent two TryHackMe "My Learning" screenshots and asked for something new inspired by them. (by Claude Code)
   1. `src/components/learning/`: a room is an isometric SVG stack, one plate per task, solved plates lit from the bottom. No image assets. A map/list switch (saved in `learning-view`) works on both pages. The list view has progress rings.

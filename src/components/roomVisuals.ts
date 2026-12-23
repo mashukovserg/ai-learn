@@ -6,6 +6,7 @@ import {
   BookOpen,
   Bot,
   Brain,
+  Briefcase,
   ClipboardCheck,
   Cpu,
   Database,
@@ -33,6 +34,7 @@ import {
   Flame,
   GitBranch,
   HardDrive,
+  History,
   Landmark,
   Layers,
   Network,
@@ -78,6 +80,8 @@ export const ICON_MAP: Record<string, RoomIconComponent> = {
   Network,
   Workflow,
   Gauge,
+  History,
+  Briefcase,
 };
 
 export function getRoomIcon(iconName?: string): RoomIconComponent {

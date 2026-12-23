@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Explicit source: without it Tailwind scans the folder the server was started from. */
+@import "tailwindcss" source("../../");
 
 @theme {
   /* Surface backgrounds (darkest → lightest).

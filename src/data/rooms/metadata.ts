@@ -38,7 +38,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
     time: { ru: '25 мин', en: '25m' },
     category: { ru: 'Основы', en: 'Foundations' },
     pathIds: ['beginner', 'ideas-history'],
-    icon: 'Terminal',
+    icon: 'History',
   },
   {
     id: 'chatgpt-moment',
@@ -157,7 +157,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
     time: { ru: '35 мин', en: '35m' },
     category: { ru: 'Основы', en: 'Foundations' },
     pathIds: ['beginner'],
-    icon: 'Brain',
+    icon: 'Briefcase',
   },
   {
     id: 'native-multimodality',

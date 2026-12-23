@@ -1,44 +1,9 @@
 "use client";
 
-import React, { use, useEffect, useMemo, useState } from 'react';
+import React, { createElement, use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  BookOpen,
-  Bot,
-  Brain,
-  ChevronRight,
-  ClipboardCheck,
-  Cpu,
-  Database,
-  Eye,
-  FileCode,
-  GitBranch,
-  Flame,
-  Globe,
-  HardDrive,
-  Image as ImageIcon,
-  Landmark,
-  Layers,
-  Library,
-  MessageSquare,
-  Network,
-  Palette,
-  RefreshCw,
-  Rocket,
-  Gauge,
-  Scale,
-  Search,
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-  TrendingUp,
-  Users,
-  Waves,
-  Workflow,
-  Wrench,
-} from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
+import { getRoomIcon } from '@/components/roomVisuals';
 import { DIFFICULTY_LABELS, ROOM_TASKS, ROOMS_METADATA } from '@/data/rooms';
 import { getRoomProgress } from '@/hooks/useProgress';
 import { toLang } from '@/types/lang';
@@ -61,43 +26,6 @@ const AI_PHILOSOPHY_ROOM_IDS = new Set<string>([
   'scaling-hypothesis',
   'ai-singularity',
 ]);
-
-const ICON_MAP: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>> = {
-  Bot,
-  Brain,
-  Terminal,
-  Waves,
-  Rocket,
-  Sparkles,
-  MessageSquare,
-  Eye,
-  ClipboardCheck,
-  Image: ImageIcon,
-  TrendingUp,
-  Shield,
-  Cpu,
-  FileCode,
-  Users,
-  ShieldCheck,
-  Palette,
-  Search,
-  Database,
-  ShieldAlert,
-  Scale,
-  Globe,
-  Wrench,
-  RefreshCw,
-  GitBranch,
-  Workflow,
-  BookOpen,
-  Library,
-  Landmark,
-  Layers,
-  Network,
-  Flame,
-  HardDrive,
-  Gauge,
-};
 
 function createInitialRoomSnapshots(): Record<string, RoomProgressSnapshot> {
   const snapshots: Record<string, RoomProgressSnapshot> = {};
@@ -379,7 +307,6 @@ export default function RoomsPage(props: {
           const description = room.description[lang];
           const time = room.time[lang];
           const difficultyLabel = DIFFICULTY_LABELS[room.difficulty][lang].toUpperCase();
-          const Icon = (room.icon && ICON_MAP[room.icon]) || Terminal;
           const categoryTone = getCategoryTone(room.category.en);
 
             return (
@@ -396,7 +323,7 @@ export default function RoomsPage(props: {
               >
                 <div className="mb-3 flex items-center justify-between gap-2.5">
                   <div className={`flex h-[34px] w-[34px] items-center justify-center rounded-lg border ${categoryTone}`}>
-                    <Icon size={17} strokeWidth={2} />
+                    {createElement(getRoomIcon(room.icon), { size: 17, strokeWidth: 2 })}
                   </div>
                   <span className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-neutral-500">
                     {room.category[lang]}
