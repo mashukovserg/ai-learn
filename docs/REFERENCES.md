@@ -126,3 +126,21 @@
 - **Что не брать:** 3D-иллюстрации роботов (рисунок на каждую комнату в двух темах дорого поддерживать) и «сундук с сюрпризом» (награда без учебного смысла).
 
 ---
+
+## GitHub: шаблоны дизайна — `awesome-design-md` и соседи (24.12.2026)
+
+- **Главная ссылка:** https://github.com/VoltAgent/awesome-design-md (лицензия MIT, ~145 тыс. звёзд, обновлён 21.12.2026).
+- **Что это:** 134 файла `DESIGN.md`, по одному на известный сайт. В файле — цвета, шрифты, отступы, компоненты и правила «делать / не делать», снятые с публичной страницы. Файл читает агент, который пишет интерфейс.
+- **Что взять:**
+  - **Файлы сайтов, близких к нашему направлению «тёмное, но тихое техническое» (развилка 6):** [`linear.app`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/linear.app/DESIGN.md), [`supabase`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/supabase/DESIGN.md), [`vercel`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/vercel/DESIGN.md), [`resend`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/resend/DESIGN.md). Для терминального стиля — [`opencode.ai`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/opencode.ai/DESIGN.md), для страниц чтения — [`mintlify`](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/mintlify/DESIGN.md).
+  - **Сам формат.** Спецификация — https://github.com/google-labs-code/design.md (Apache-2.0): токены в YAML плюс объяснение словами. Команда `lint` проверяет ссылки на токены и контраст по WCAG. Наши правила сейчас разбросаны по `globals.css`, `AGENTS.md` и `DESIGN_FORKS.md`; один `DESIGN.md` мог бы собрать их, когда развилки закроются.
+- **Что не брать:**
+  - **Чужой стиль целиком.** Это описания чужих брендов. Берём приём (плотность, ритм, роли цветов), а цвета остаются нашими токенами из `globals.css`.
+  - **Числа без проверки.** Это сторонний анализ, а не официальные дизайн-системы. Нужное значение сверять с самим сайтом.
+  - **Обещанные превью.** README называет `preview.html` и `preview-dark.html`, но 24.12.2026 в репозитории их нет. Учебных платформ (Duolingo, Coursera, Khan Academy, Brilliant) в подборке тоже нет.
+- **Соседние репозитории:**
+  - https://github.com/bergside/awesome-design-skills (MIT) — 67 стилей с картинками-примерами, каждый в виде `SKILL.md` + `DESIGN.md`. Удобно, чтобы быстро сравнить направления глазами. Многие стили декоративные (claymorphism, brutalism) и нам не подходят.
+  - https://github.com/markmead/hyperui (MIT) — готовые компоненты на Tailwind CSS v4, то есть на нашей версии. Пакет ставить не нужно: копируется разметка. Цвета при переносе заменить на наши токены.
+- **Где записано:** только здесь. В код ничего не перенесено, `DESIGN.md` в проекте не создан.
+
+---

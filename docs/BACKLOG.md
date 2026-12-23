@@ -4,6 +4,7 @@
 
 ## Completed (2026-12-24 — by Claude Code)
 
+- [x] **GitHub design templates logged in `REFERENCES.md`** at the owner's request: `VoltAgent/awesome-design-md` (134 `DESIGN.md` files), the `google-labs-code/design.md` format, `bergside/awesome-design-skills`, `markmead/hyperui`. Licence, activity and file list checked through the GitHub API. No code changed. (by Claude Code)
 - [x] **Learning map on the dashboard and path pages.** The owner sent two TryHackMe "My Learning" screenshots and asked for something new inspired by them. (by Claude Code)
   1. `src/components/learning/`: a room is an isometric SVG stack, one plate per task, solved plates lit from the bottom. No image assets. A map/list switch (saved in `learning-view`) works on both pages. The list view has progress rings.
   2. Dashboard: "My learning" replaces `DashboardContinue`; tabs "Current path" and "Started rooms"; a stage picker.
