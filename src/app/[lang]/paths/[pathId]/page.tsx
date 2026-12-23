@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronLeft, Play } from 'lucide-react';
-import { getRoomsByPath, PATHS_METADATA } from '@/data/rooms';
+import { ChevronLeft } from 'lucide-react';
+import PathRoute from '@/components/learning/PathRoute';
+import { PATHS_METADATA } from '@/data/rooms';
+import { getDictionary } from '@/dictionaries/get-dictionary';
 import { toLang } from '@/types/lang';
 
 /**
@@ -28,7 +30,7 @@ export default async function PathPage(props: {
     notFound();
   }
 
-  const rooms = getRoomsByPath(pathId);
+  const dict = await getDictionary(lang);
 
   return (
     <div className="max-w-4xl mx-auto">
@@ -40,40 +42,14 @@ export default async function PathPage(props: {
         {lang === 'ru' ? 'Назад ко всем путям' : 'Back to All Paths'}
       </Link>
 
-      <div className="mb-12">
+      <div className="mb-8">
         <h1 className="text-2xl font-semibold mb-3 text-neutral-200">{pathMeta.title[lang]}</h1>
         <p className="text-neutral-500 text-sm max-w-2xl leading-relaxed">
           {(pathMeta.intro ?? pathMeta.description)[lang]}
         </p>
       </div>
 
-      <div className="space-y-3 relative">
-        <div className="absolute left-[27px] top-8 bottom-8 w-px bg-muted" />
-
-        {rooms.map((room) => (
-          <div key={room.id} className="flex gap-6 items-start relative">
-            <div className="mt-1 w-14 h-14 rounded-lg flex items-center justify-center shrink-0 z-10 bg-accent-500/10 border border-accent-500/30 text-accent-300">
-              <Play size={24} fill="currentColor" />
-            </div>
-
-            <div className="flex-1 bg-input border rounded-lg p-5 transition-colors border-accent-500/35">
-              <div className="mb-1.5">
-                <h3 className="font-semibold text-neutral-200 mb-1">{room.title[lang]}</h3>
-                <p className="text-neutral-500 text-sm">{room.description[lang]}</p>
-              </div>
-
-              <div className="mt-4">
-                <Link
-                  href={`/${lang}/rooms/${room.id}`}
-                  className="px-4 py-1.5 rounded-md text-sm font-medium transition-colors bg-accent-300 text-accent-950 hover:bg-accent-200"
-                >
-                  {lang === 'ru' ? 'Начать' : 'Start'}
-                </Link>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <PathRoute pathId={pathId} lang={lang} labels={dict.learning} />
     </div>
   );
 }

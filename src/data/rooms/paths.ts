@@ -36,6 +36,13 @@ export const PATHS_METADATA: PathMetadata[] = [
       'ai-regulation-eu',
       'ai-research',
     ],
+    stages: [
+      { title: { ru: 'Общая картина', en: 'The big picture' }, startsAt: 'llm-landscape' },
+      { title: { ru: 'Открытые модели и дообучение', en: 'Open models and tuning' }, startsAt: 'local-models-101' },
+      { title: { ru: 'Как рассуждают модели', en: 'How models reason' }, startsAt: 'reasoning-models' },
+      { title: { ru: 'Поиск и источники', en: 'Search and sources' }, startsAt: 'embeddings-101' },
+      { title: { ru: 'Право и исследования', en: 'Law and research' }, startsAt: 'ai-regulation-ru' },
+    ],
   },
   {
     id: 'ideas-history',
@@ -64,6 +71,11 @@ export const PATHS_METADATA: PathMetadata[] = [
       'ai-political-philosophy',
       'llm-interpretability',
     ],
+    stages: [
+      { title: { ru: 'От истоков до ChatGPT и после', en: 'From the origins to ChatGPT and after' }, startsAt: 'ai-history' },
+      { title: { ru: 'Куда ведёт масштабирование', en: 'Where scaling leads' }, startsAt: 'scaling-hypothesis' },
+      { title: { ru: 'Риски, контроль и общество', en: 'Risk, control and society' }, startsAt: 'ai-existential-risk' },
+    ],
   },
   {
     id: 'intermediate',
@@ -82,6 +94,10 @@ export const PATHS_METADATA: PathMetadata[] = [
       'fine-tuning-101',
       'embeddings-101',
       'local-rag-docs',
+    ],
+    stages: [
+      { title: { ru: 'Модели и дообучение', en: 'Models and tuning' }, startsAt: 'local-models-101' },
+      { title: { ru: 'Эмбеддинги и поиск', en: 'Embeddings and search' }, startsAt: 'embeddings-101' },
     ],
   },
   {
@@ -107,6 +123,10 @@ export const PATHS_METADATA: PathMetadata[] = [
       'ai-literature-review',
       'mcp-tool-ecosystems',
       'agentic-swarm-management',
+    ],
+    stages: [
+      { title: { ru: 'Агенты-исследователи', en: 'Agents that do research' }, startsAt: 'ai-agents' },
+      { title: { ru: 'Инструменты и координация', en: 'Tools and coordination' }, startsAt: 'mcp-tool-ecosystems' },
     ],
   },
   {
@@ -141,6 +161,13 @@ export const PATHS_METADATA: PathMetadata[] = [
       'agentic-ui-delivery',           // AC-203
       'mcp-tool-ecosystems',
       'claude-code-pro-workflow',      // Advanced
+    ],
+    stages: [
+      { title: { ru: 'Основы', en: 'Foundations' }, startsAt: 'agent-coding-foundations' },
+      { title: { ru: 'Агент в работе', en: 'The agent at work' }, startsAt: 'claude-code-agentic-loop' },
+      { title: { ru: 'Проверки и релиз', en: 'Checks and release' }, startsAt: 'agentic-testing-loop' },
+      { title: { ru: 'Автономия в границах', en: 'Autonomy within limits' }, startsAt: 'agentic-guardrails' },
+      { title: { ru: 'Углублённая практика', en: 'Advanced practice' }, startsAt: 'agentic-ui-delivery' },
     ],
   },
 ];

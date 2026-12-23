@@ -15,7 +15,6 @@ describe('planContinue', () => {
     expect(plan.next?.id).toBe(firstRooms[0].id);
     expect(plan.completedCount).toBe(0);
     expect(plan.started).toBe(false);
-    expect(plan.upcoming.map(r => r.id)).toEqual(firstRooms.slice(1, 4).map(r => r.id));
   });
 
   it('counts progress against the path, not against every room', () => {
@@ -31,7 +30,6 @@ describe('planContinue', () => {
     const plan = planContinue(statuses({ [room.id]: 'in-progress' }), room.id)!;
     expect(plan.path.id).toBe('agent-coding');
     expect(plan.next?.id).toBe(room.id);
-    expect(plan.upcoming.every(r => agent.indexOf(r) > 2)).toBe(true);
   });
 
   it('skips completed rooms and moves on once the last room is done', () => {
@@ -58,9 +56,8 @@ describe('planContinue', () => {
   it('returns next = null when every room of the only candidate path is done', () => {
     const all = Object.fromEntries(firstRooms.map(r => [r.id, 'completed' as RoomStatus]));
     const onlyFirst = PATHS_METADATA.filter(p => p.id === firstUnlocked.id);
-    const plan = planContinue(statuses(all), null, 3, onlyFirst)!;
+    const plan = planContinue(statuses(all), null, onlyFirst)!;
     expect(plan.next).toBeNull();
-    expect(plan.upcoming).toEqual([]);
     expect(plan.completedCount).toBe(firstRooms.length);
   });
 });

@@ -2,6 +2,16 @@
 
 > **Active roadmap:** [`ROADMAP_3M.md`](ROADMAP_3M.md) (2026-05-16 → 2026-08-15) — agents pick work from there first; this file keeps the detailed punch lists and the work log.
 
+## Completed (2026-12-24 — by Claude Code)
+
+- [x] **Learning map on the dashboard and path pages.** The owner sent two TryHackMe "My Learning" screenshots and asked for something new inspired by them. (by Claude Code)
+  1. `src/components/learning/`: a room is an isometric SVG stack, one plate per task, solved plates lit from the bottom. No image assets. A map/list switch (saved in `learning-view`) works on both pages. The list view has progress rings.
+  2. Dashboard: "My learning" replaces `DashboardContinue`; tabs "Current path" and "Started rooms"; a stage picker.
+  3. `PathMetadata.stages` splits every path into named stages; a Vitest guard checks that the stages cover every room once.
+  4. `useAllProgress` reads `/api/progress` when signed in. The old dashboard read localStorage only, so progress made on another device did not show.
+  5. Verified in the browser: RU and EN, dark and light, 1280 px and 375 px, hover, map/list, tabs, stage picker; signed-in state against a stub API, not the real backend. `check-all` green.
+- [ ] TryHackMe's "Saved" tab is not built: it needs a bookmark button on room pages and storage for it.
+
 ## Completed (2026-12-14 — by Claude Code)
 
 - [x] **`mcp-tool-ecosystems` Chapter 4 — securing the HTTP transport (TLS, SSH, VPN).** The owner pasted the introduction of a TryHackMe room on secure network protocols. The project has no networking room; Chapter 4 recommended HTTP for remote servers without a word on protecting the channel. Rewritten for MCP, not copied. (by Claude Code)

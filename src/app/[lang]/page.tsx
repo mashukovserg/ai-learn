@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getDictionary } from "@/dictionaries/get-dictionary";
-import DashboardContinue from '@/components/DashboardContinue';
+import MyLearning from '@/components/learning/MyLearning';
 import WelcomeLine from '@/components/WelcomeLine';
 import { toLang } from '@/types/lang';
 
@@ -17,21 +17,7 @@ export default async function Home(props: {
       {/* Welcome — compact */}
       <WelcomeLine welcomeText={d.welcome} />
 
-      <DashboardContinue
-        lang={lang}
-        labels={{
-          currentPath: d.currentPath,
-          startHere: d.startHere,
-          next: d.next,
-          pathProgress: d.pathProgress,
-          continue: d.continue,
-          start: d.start,
-          pathDone: d.pathDone,
-          pickNextPath: d.pickNextPath,
-          upcoming: d.upcoming,
-          viewAll: d.viewAll,
-        }}
-      />
+      <MyLearning lang={lang} labels={dict.learning} />
 
       {/* All paths — compact */}
       <Link

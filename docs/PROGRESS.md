@@ -19,13 +19,14 @@ Last synced with codebase: **2026-05-16**
 - **Profile page (`/${lang}/settings`):** Done (language preference, per-room progress reset, embedded Skills Matrix).
 - **Rooms list page:** Shows real progress status (Completed / In Progress / Not Started), supports thematic focus filtering (presets `Agent Coding`, `AI Philosophy`, plus all room categories), and renders the Fork 5 "quiet card" — category-tinted icon tile, mono meta row with the solved-task count, and a bottom-edge progress bar (no gradient cover, no `%` ring).
 - **Rooms list page:** On desktop, difficulty/focus/status controls now live in a dedicated side filter rail with a compact result summary, while mobile keeps a stacked filter flow above the catalog.
-- **Dashboard:** Shows the learner's current path, next room and progress within that path (`src/lib/continuePlan.ts`), then the next rooms of the path. Welcome line shows actual username when logged in.
+- **Dashboard:** "My learning" shows the current path stage by stage (`src/lib/continuePlan.ts` picks the path and the next room) as a map of task stacks or a list, plus a tab with the started rooms. Path pages use the same views (`src/components/learning/`). Welcome line shows actual username when logged in.
 - **Deployment:** Live on Vercel at [ai-learning-platform-murex.vercel.app](https://ai-learning-platform-murex.vercel.app).
 - **UI consistency:** Green accent styling is now consistent across primary flows (Dashboard, Paths, Rooms, active sidebar routes).
 
 ## Platform milestones
 | Date | Milestone |
 |------|-----------|
+| 2026-12-24 | Learning map: the dashboard and path pages draw each room as a stack of plates, one plate per task; paths are split into named stages (by Claude Code) |
 | 2026-12-14 | `mcp-tool-ecosystems` Chapter 4 explains how to protect the HTTP transport: TLS, SSH port forwarding, VPN. Tasks 16–18 added, 18 total (by Claude Code) |
 | 2026-12-14 | `ai-security` gains two chapters on data poisoning: training data (Ch. 4) and the RAG knowledge base (Ch. 5); defense is now Ch. 6. Tasks 10–14 added, 14 total (by Claude Code) |
 | 2026-11-26 | Dashboard shows real progress: the "continue" block picks the learner's current path, next room and path-only progress (`src/lib/continuePlan.ts`, `last-room` key) instead of hardcoded "AI Foundations · 0/54"; "Next in this path" replaces the static recommendations. Room header covers removed (owner decision of 2026-09-05, never merged) — fixes the title squeezed to one word per line at ~800–1100 px. Difficulty labels localized (`DIFFICULTY_LABELS`). Gate green (2639). |

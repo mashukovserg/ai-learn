@@ -30,6 +30,13 @@ import {
   TrendingUp,
   Users,
   Waves,
+  Flame,
+  GitBranch,
+  HardDrive,
+  Landmark,
+  Layers,
+  Network,
+  Workflow,
   Wrench,
 } from 'lucide-react';
 
@@ -63,6 +70,13 @@ export const ICON_MAP: Record<string, RoomIconComponent> = {
   Microscope,
   Library,
   BookOpen,
+  Flame,
+  GitBranch,
+  HardDrive,
+  Landmark,
+  Layers,
+  Network,
+  Workflow,
   Gauge,
 };
 

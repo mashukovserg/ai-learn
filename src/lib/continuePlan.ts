@@ -10,8 +10,6 @@ export interface ContinuePlan {
   completedCount: number;
   /** The room the CTA opens; null once every room of the path is completed. */
   next: LocalizedRoomMetadata | null;
-  /** Up to `upcomingLimit` unfinished rooms after `next`, in path order. */
-  upcoming: LocalizedRoomMetadata[];
   /** True when the learner has touched at least one room of this path. */
   started: boolean;
 }
@@ -30,7 +28,6 @@ export interface ContinuePlan {
 export function planContinue(
   getStatus: (roomId: string) => RoomStatus,
   lastRoomId: string | null,
-  upcomingLimit = 3,
   paths: PathMetadata[] = PATHS_METADATA,
 ): ContinuePlan | null {
   const unlocked = paths.filter(p => p.unlocked);
@@ -63,19 +60,12 @@ export function planContinue(
       : chosen.statuses.findIndex(s => s !== 'completed');
 
   const next = nextIdx === -1 ? null : chosen.rooms[nextIdx];
-  const upcoming =
-    nextIdx === -1
-      ? []
-      : chosen.rooms
-          .filter((_, i) => i > nextIdx && chosen.statuses[i] !== 'completed')
-          .slice(0, upcomingLimit);
 
   return {
     path: chosen.path,
     rooms: chosen.rooms,
     completedCount: chosen.completedCount,
     next,
-    upcoming,
     started: chosen.started,
   };
 }

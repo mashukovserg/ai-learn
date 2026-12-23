@@ -6,7 +6,7 @@ AI learning platform with interactive theory + tasks, built with Next.js App Rou
 
 ## What is implemented
 - RU/EN locale routing via `proxy.ts` (`/ru` default redirect for non-localized paths).
-- Dashboard (`/[lang]`) with recommended rooms, real progress bar from localStorage.
+- Dashboard (`/[lang]`) with "My learning": a map of the current path by stages, a list view, and the started rooms.
 - Learning paths pages:
   - `/${lang}/paths`
   - `/${lang}/paths/beginner`
@@ -83,7 +83,7 @@ AI learning platform with interactive theory + tasks, built with Next.js App Rou
 - `src/components/Term.tsx` — hover tooltip component that renders glossary definitions inline.
 - `src/hooks/useProgress.ts` for progress persistence (API when logged in, localStorage fallback).
 - `src/hooks/useAuth.tsx` for auth context (login/signup/logout, user profile from `/me`).
-- `src/components/RoomStatusBadge.tsx` + `DashboardProgress.tsx` for live progress display.
+- `src/components/learning/` + `src/hooks/useAllProgress.ts` for the learning map (dashboard and path pages).
 - `src/dictionaries/{en,ru}.json` + `src/dictionaries/get-dictionary.ts` for localized UI strings.
 - `next.config.ts` proxies `/api/*` requests to the backend at `http://localhost:8000`.
 

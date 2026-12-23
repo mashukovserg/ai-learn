@@ -396,7 +396,14 @@ headers, mono meta + progress on the right, one "continue" line as the only acce
 `/paths/[id]`), **D** compact two-column grid of quiet cards. A criteria table scores each against
 the five properties above. The room-page variants remain the next page to add.
 
-**Current pick:** none yet — the shipped layout stays until a variant is chosen.
+**Dashboard and path page — provisional pick: learning map (2026-12-24).** The owner sent TryHackMe's
+"My Learning" (isometric map + classic list) as inspiration. Shipped: rooms as stacks of plates, one
+plate per task, on one flat surface with a single accent; a list view for the quiet option. The
+hypotheses in the table above (one "continue" line; vertical stage list) stay as alternatives, and
+the previous dashboard is in git: `git show a8c8181:src/components/DashboardContinue.tsx`. Plate
+colours are the `--color-plate-*` tokens in `globals.css`.
+
+**Current pick for the other pages:** none yet — the shipped layout stays until a variant is chosen.
 
 ---
 

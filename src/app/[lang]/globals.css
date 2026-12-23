@@ -67,6 +67,13 @@
      things (<Term> links, buttons, progress). Flipped for light UI below. */
   --color-heading: #d4d4d4;
 
+  /* Solved plates of the learning map (TaskStack): three faces of one accent.
+     Separate roles because the light ramp repeats a shade (400 = 600), which
+     would merge the faces. */
+  --color-plate-top: var(--color-accent-400);
+  --color-plate-left: var(--color-accent-600);
+  --color-plate-right: var(--color-accent-500);
+
   /* Borders */
   --color-border-card: #2b2926;
   --color-border-subtle: #302e2b;
@@ -206,6 +213,10 @@ li {
   --color-accent-500: #059669;
   --color-accent-600: #047857;
   --color-accent-950: #ecfdf5;
+
+  --color-plate-top: var(--color-accent-500);
+  --color-plate-left: var(--color-accent-200);
+  --color-plate-right: var(--color-accent-300);
 
   /* Theory headings on light UI (Fork 3) */
   --color-heading: #3f3f46;

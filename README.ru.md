@@ -84,7 +84,7 @@
 - `src/components/Term.tsx` — hover-компонент, показывающий определение термина прямо в тексте.
 - `src/hooks/useProgress.ts` — сохранение прогресса (API при авторизации, localStorage для гостей).
 - `src/hooks/useAuth.tsx` — контекст авторизации (login/signup/logout, профиль из `/me`).
-- `src/components/RoomStatusBadge.tsx` + `DashboardProgress.tsx` — отображение прогресса.
+- `src/components/learning/` + `src/hooks/useAllProgress.ts` — карта обучения (дашборд и страницы путей).
 - `src/dictionaries/{en,ru}.json` + `src/dictionaries/get-dictionary.ts` — локализованные строки UI.
 - `next.config.ts` проксирует запросы `/api/*` на бэкенд `http://localhost:8000`.
 

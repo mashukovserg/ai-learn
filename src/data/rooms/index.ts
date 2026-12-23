@@ -3,6 +3,7 @@ export type {
   TaskCountByType,
   LocalizedRoomMetadata,
   PathMetadata,
+  PathStage,
   LocalizedTask,
 } from './types';
 
@@ -39,6 +40,23 @@ export function getRoomsByPath(pathId: string): LocalizedRoomMetadata[] {
   const unordered = members.filter(r => !order.includes(r.id));
 
   return [...ordered, ...unordered];
+}
+
+export interface ResolvedStage {
+  title: LocalizedString;
+  rooms: LocalizedRoomMetadata[];
+}
+
+/** Stages of a path with their rooms. Every room of the path lands in exactly one stage. */
+export function getPathStages(pathId: string): ResolvedStage[] {
+  const rooms = getRoomsByPath(pathId);
+  const stages = PATHS_METADATA.find(p => p.id === pathId)?.stages ?? [];
+  const starts = stages.map(s => rooms.findIndex(r => r.id === s.startsAt));
+
+  return stages.map((stage, i) => ({
+    title: stage.title,
+    rooms: rooms.slice(starts[i], starts[i + 1] ?? rooms.length),
+  }));
 }
 
 /**

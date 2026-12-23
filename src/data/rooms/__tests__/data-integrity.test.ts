@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOMS_METADATA, PATHS_METADATA, ROOM_TASKS, getRoomsByPath, getNextRoomInPath } from '../index';
+import { ROOMS_METADATA, PATHS_METADATA, ROOM_TASKS, getPathStages, getRoomsByPath, getNextRoomInPath } from '../index';
 import type { LocalizedRoomMetadata, LocalizedString } from '../types';
 
 // A LocalizedString field is "valid" only when both EN and RU are non-empty.
@@ -207,6 +207,20 @@ describe('path room ordering', () => {
     '%s: roomIds has no duplicates',
     (_pathId, path) => {
       expect(new Set(path.roomIds).size).toBe(path.roomIds.length);
+    }
+  );
+});
+
+/** The learning map draws a path stage by stage, so a bad `startsAt` would hide rooms. */
+describe('path stages', () => {
+  it.each(PATHS_METADATA.map(p => [p.id] as const))(
+    '%s: stages cover every room once, in path order, and none is empty',
+    (pathId) => {
+      const stages = getPathStages(pathId);
+      expect(stages.every(s => s.rooms.length > 0)).toBe(true);
+      expect(stages.flatMap(s => s.rooms.map(r => r.id))).toEqual(
+        getRoomsByPath(pathId).map(r => r.id)
+      );
     }
   );
 });

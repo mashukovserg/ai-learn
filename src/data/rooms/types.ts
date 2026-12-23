@@ -21,6 +21,13 @@ export interface LocalizedRoomMetadata {
   taskCountByType?: TaskCountByType;
 }
 
+/** A named stretch of a path. It runs from `startsAt` to the next stage's start. */
+export interface PathStage {
+  title: LocalizedString;
+  /** Room id from the path's `roomIds`; the first stage starts at the first room. */
+  startsAt: string;
+}
+
 export interface PathMetadata {
   id: string;
   title: LocalizedString;
@@ -44,6 +51,8 @@ export interface PathMetadata {
    * src/data/rooms/__tests__/data-integrity.test.ts ("path room ordering").
    */
   roomIds: string[];
+  /** Ordered stages of the path, shown on the learning map and the path page. */
+  stages: PathStage[];
 }
 
 export interface LocalizedTask {
