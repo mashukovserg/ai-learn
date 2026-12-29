@@ -323,5 +323,47 @@ export const aiSecurityTasks: LocalizedTask[] = [
         { ru: 'Поиск ставит подделку выше настоящего документа', en: 'The search ranks the fake above the genuine document' },
         { ru: 'Модель строит неверный ответ на подложном документе', en: 'The model builds a wrong answer on the planted document' }
       ]
+    },
+    {
+      id: 15,
+      type: 'input',
+      question: {
+        ru: 'Злоумышленник скопировал код закрытой модели, но запустить ее у себя и получать ее ответы не может. Какой части модели ему не хватает — той, что появилась в результате обучения? (одно слово)',
+        en: 'An attacker copied the code of a closed model but cannot run it and get its answers. Which part of the model is missing, the part that training produced? (one word)'
+      },
+      answer: [
+        'веса',
+        'весов',
+        'веса модели',
+        'весов модели',
+        'weights',
+        'the weights',
+        'model weights',
+        'the model weights',
+      ],
+      hint: { ru: 'Миллиарды чисел, в которых записано то, чему модель научилась.', en: 'The billions of numbers that hold what the model has learned.' },
+      explanation: {
+        ru: 'Верно. Код описывает устройство модели и ее запуск, а выученное хранится в весах. Без них вору пришлось бы самому собирать данные и оплачивать обучение.',
+        en: 'Correct. Code describes how the model is built and run, while what it learned is stored in the weights. Without them the thief would have to collect the data and pay for the training.'
+      }
+    },
+    {
+      id: 16,
+      type: 'multiple-choice',
+      question: {
+        ru: 'Коллега пишет в чате: «У Google украли веса Gemini 4 Hydrogen». Что из этого подтверждает сообщение Google от 29 декабря 2026 года?',
+        en: 'A colleague writes in a chat: "The weights of Gemini 4 Hydrogen were stolen from Google." What does Google\'s statement of 29 December 2026 confirm?'
+      },
+      options: [
+        { ru: 'Похищены и код, и веса модели', en: 'Both the code and the weights of the model were stolen' },
+        { ru: 'Скопирован код модели; о весах в сообщении ничего не сказано', en: 'The model\'s code was copied; the statement says nothing about weights' },
+        { ru: 'Скопирован код; Google заверила, что веса не пострадали', en: 'The code was copied; Google gave an assurance that the weights are safe' },
+        { ru: 'Похищены данные клиентов, но не сама модель', en: 'Customer data was stolen, but not the model itself' }
+      ],
+      answer: { ru: 'Скопирован код модели; о весах в сообщении ничего не сказано', en: 'The model\'s code was copied; the statement says nothing about weights' },
+      explanation: {
+        ru: 'Верно. Google сообщила о копировании кода и не упомянула веса. Молчание ничего не доказывает: из него не следует ни что веса украдены, ни что они в безопасности.',
+        en: 'Correct. Google reported that code was copied and did not mention weights. Silence proves nothing: it does not follow that the weights were stolen, or that they are safe.'
+      }
     }
   ];

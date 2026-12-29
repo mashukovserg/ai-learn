@@ -15,6 +15,10 @@ const SOULY_URL = 'https://doi.org/10.48550/arXiv.2510.07192';
 const TAY_BBC_URL = 'https://www.bbc.com/news/technology-35902104';
 const POISONED_RAG_URL = 'https://doi.org/10.48550/arXiv.2402.07867';
 
+const GOOGLE_INCIDENT_URL = 'https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/';
+const REUTERS_GEMINI_URL = 'https://www.aol.com/articles/google-says-attacker-stole-code-142131000.html';
+const RAND_WEIGHTS_URL = 'https://www.rand.org/pubs/research_reports/RRA2849-1.html';
+
 const COSINE_EXAMPLE = `import numpy as np
 
 def cosine(a, b):
@@ -128,13 +132,13 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
           <p className="text-neutral-300 leading-relaxed">
             {lang === 'ru' ? (
               <>
-                {'Это связано с правилом из конца главы 6: атака должна обходиться злоумышленнику дороже, чем стоят данные, которые он хочет получить. ИИ снижает его сторону этого расчета: меньше часов на обучение, меньше ручной работы на каждую цель. Цамадос, Флориди и Таддео добавляют наблюдение, важное для всей комнаты: атаки на языковые модели используют естественный язык как канал атаки ('}
+                {'Это связано с правилом из конца главы 7: атака должна обходиться злоумышленнику дороже, чем стоят данные, которые он хочет получить. ИИ снижает его сторону этого расчета: меньше часов на обучение, меньше ручной работы на каждую цель. Цамадос, Флориди и Таддео добавляют наблюдение, важное для всей комнаты: атаки на языковые модели используют естественный язык как канал атаки ('}
                 <Cite href={TSAMADOS_2023_URL}>Цамадос и др. 2023</Cite>
                 {'). Промпт-инъекциям и джейлбрейкам из следующих глав не нужно программирование, поэтому попробовать их может любой, кто умеет сформулировать запрос.'}
               </>
             ) : (
               <>
-                {'This connects to the rule at the end of Chapter 6: an attack should cost the attacker more than the data they want is worth. AI lowers the attacker\'s side of that calculation: fewer hours of learning, less manual work per target. Tsamados, Floridi and Taddeo add an observation that matters for the whole room: attacks on language models use natural language as their vector of attack ('}
+                {'This connects to the rule at the end of Chapter 7: an attack should cost the attacker more than the data they want is worth. AI lowers the attacker\'s side of that calculation: fewer hours of learning, less manual work per target. Tsamados, Floridi and Taddeo add an observation that matters for the whole room: attacks on language models use natural language as their vector of attack ('}
                 <Cite href={TSAMADOS_2023_URL}>Tsamados et al. 2023</Cite>
                 {'). The prompt injections and jailbreaks in the next chapters need no programming, so anyone who can phrase a request can try them.'}
               </>
@@ -515,10 +519,96 @@ export default function AiSecurityTheory({ lang }: { lang: string }) {
         </div>
       </div>
 
-      {/* Chapter 6: Defense Strategies — Building the Firewall */}
+      {/* Chapter 6: Stealing the Model Itself */}
+      <div className="bg-card-dark border border-border-card rounded-xl p-8 mb-8">
+        <h2 className="text-3xl font-bold mb-6 text-danger-400">
+          {lang === 'ru' ? 'Глава 6: Кража самой модели' : 'Chapter 6: Stealing the Model Itself'}
+        </h2>
+        <div className="space-y-6">
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'В прошлых главах атакующий обманывал модель или портил ее данные. Но модель можно и украсть. Для компании, которая ее обучила, она существует как набор файлов на серверах, а файлы можно скопировать. Что именно получит вор, зависит от того, какие файлы он унес.'}
+              </>
+            ) : (
+              <>
+                {'In the previous chapters the attacker deceived the model or spoiled its data. But a model can also be stolen. For the company that trained it, the model exists as a set of files on servers, and files can be copied. What the thief gets depends on which files were taken.'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Файлы бывают двух видов. Код описывает, как устроена модель и как ее запускают. Веса — это миллиарды чисел, которые получились в результате обучения; в них записано то, чему модель научилась. Код без весов показывает конструкцию, но ответов модели не даст. Чтобы получить свои веса, вору пришлось бы самому собрать данные и оплатить обучение. С весами этот путь уже пройден: модель можно запустить у себя, где нет ни фильтров, ни лимитов, ни журнала запросов поставщика, и дообучить на чем угодно. У моделей с '}
+                <Term id="open-weights" lang={lang}>открытыми весами</Term>
+                {' это разрешено с самого начала, а закрытую модель от такого использования отделяет только защита файлов.'}
+              </>
+            ) : (
+              <>
+                {'There are two kinds of files. Code describes how the model is built and how it is run. Weights are the billions of numbers that training produced; they hold what the model has learned. Code without weights shows the design, but it will not give the model’s answers. To get weights of their own, the thief would have to collect the data and pay for the training. With stolen weights that work is already done: the model can be run on the thief’s own machines, without the provider’s filters, limits or request log, and fine-tuned on anything. For models with '}
+                <Term id="open-weights" lang={lang}>open weights</Term>
+                {' this is allowed from the start; for a closed model, only the protection of the files stands in the way.'}
+              </>
+            )}
+          </p>
+          <h3 className="text-xl font-bold pt-2 text-heading">
+            {lang === 'ru' ? 'Случай Google, декабрь 2026 года' : 'The Google case, December 2026'}
+          </h3>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'29 декабря 2026 года Google сообщила, что 24 и 25 декабря неизвестный проник в отдельную облачную среду для тестирования и скопировал код двух моделей: Gemini 4 Hydrogen и Gemini 4 Carbon. Он использовал уязвимость, связанную с учетными данными сотрудника. По словам компании, нет признаков того, что он изменил модели, добрался до данных клиентов и обучающих данных или до других моделей. Доступ заблокирован, расследование идет вместе с правоохранительными органами ('}
+                <Cite href={GOOGLE_INCIDENT_URL}>Google 2026</Cite>
+                {').'}
+              </>
+            ) : (
+              <>
+                {'On 29 December 2026 Google reported that on 24 and 25 December an unknown person had entered a separate cloud testing environment and copied code from two models, Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker used a vulnerability involving an employee credential. The company says there are no signs that the attacker changed the models or reached customer data, training data or other models. Access has been blocked, and Google is investigating with law enforcement ('}
+                <Cite href={GOOGLE_INCIDENT_URL}>Google 2026</Cite>
+                {').'}
+              </>
+            )}
+          </p>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Главный вопрос остался без ответа: Google пишет о коде и ни разу не упоминает веса. Хуан Андрес Герреро-Сааде из SentinelOne объяснил Reuters, почему это важно: если речь о программах для запуска модели, поводов для тревоги немного, а если о весах, это проблема совсем другого уровня. Айзек Эванс, глава компании Semgrep, назвал случай первой публично известной кражей кода у ведущей ИИ-компании ('}
+                <Cite href={REUTERS_GEMINI_URL}>Reuters 2026</Cite>
+                {'). Слово «публично» здесь существенно: о кражах, которые не заметили или не раскрыли, мы не знаем. Сведения в этом абзаце — на 29 декабря 2026 года, расследование может их изменить.'}
+              </>
+            ) : (
+              <>
+                {'The main question is still open: Google writes about code and never mentions weights. Juan Andres Guerrero-Saade of SentinelOne told Reuters why this matters: if the stolen files are the software that runs the model, there is little cause for alarm; if they are the weights, the problem is of a different order. Isaac Evans, head of the company Semgrep, called it the first publicly known theft of code from a leading AI company ('}
+                <Cite href={REUTERS_GEMINI_URL}>Reuters 2026</Cite>
+                {'). The word “publicly” matters: we do not know about thefts that were not noticed or not disclosed. This paragraph reflects what was known on 29 December 2026; the investigation may change it.'}
+              </>
+            )}
+          </p>
+          <h3 className="text-xl font-bold pt-2 text-heading">
+            {lang === 'ru' ? 'Как защищают веса' : 'How weights are protected'}
+          </h3>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru' ? (
+              <>
+                {'Обратите внимание на способ входа. По описанию Google, модель никто не уговаривал: ни промпт-инъекции, ни джейлбрейка в этой истории нет. Есть учетные данные сотрудника и тестовая среда, то есть обычный взлом. Фильтр промптов от него не спасает. Исследователи RAND в 2024 году насчитали 38 разных путей, которыми можно украсть веса, и пришли к выводу, что одной-двумя мерами их не закрыть. Среди их советов: держать все копии весов в немногих системах с контролем доступа и наблюдением, сократить число людей с доступом к ним, учитывать угрозу со стороны своих сотрудников и защищать веса даже во время работы модели ('}
+                <Cite href={RAND_WEIGHTS_URL}>Nevo et al. 2024</Cite>
+                {'). Отсюда практический вывод: тестовая среда, в которой лежит настоящая модель, требует такой же защиты, как рабочая.'}
+              </>
+            ) : (
+              <>
+                {'Look at the way in. By Google’s account nobody persuaded the model: there is no prompt injection and no jailbreak in this story. There is an employee credential and a testing environment, which makes it an ordinary break-in. A prompt filter does not stop that. In 2024 RAND researchers counted 38 distinct ways to steal weights and concluded that one or two measures cannot close them all. Their advice includes keeping every copy of the weights in a small number of access-controlled, monitored systems, reducing the number of people with access, planning for insider threats, and protecting the weights even while the model is running ('}
+                <Cite href={RAND_WEIGHTS_URL}>Nevo et al. 2024</Cite>
+                {'). The practical conclusion: a testing environment that holds a real model needs the same protection as production.'}
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+
+      {/* Chapter 7: Defense Strategies — Building the Firewall */}
       <div className="bg-card-dark border border-border-card rounded-xl p-8 mb-8">
         <h2 className="text-3xl font-bold mb-6 flex items-center gap-3 text-heading">
-          {lang === 'ru' ? 'Глава 6: Стратегии защиты — Как построить ИИ-фаервол' : 'Chapter 6: Defense Strategies — Building an AI Firewall'}
+          {lang === 'ru' ? 'Глава 7: Стратегии защиты — Как построить ИИ-фаервол' : 'Chapter 7: Defense Strategies — Building an AI Firewall'}
         </h2>
         <div className="space-y-6">
           <p className="text-neutral-300 leading-relaxed">
