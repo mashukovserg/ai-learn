@@ -40,12 +40,20 @@ There are already 57 rooms, but we do not measure whether people finish them. He
 There are no numeric targets yet: without the first goal there is nothing to base them on. New rooms are still
 added when the owner asks, but the number of rooms is not a goal in itself.
 
-## 3. Questions for the owner
+## 3. Forks: waiting for the owner's answer
 
-- Who is the main reader now: a newcomer to AI, or someone who already works with coding agents? Two of the five
-  paths are made for the second.
-- Should the project earn money, or is it an open learning project? The documents do not say.
-- Do we need the "Compete" page if there are no leaderboards?
+Logged 2027-01-01. The owner will answer later. Until then the "For now" column applies.
+
+| # | Question | Options | What it affects | For now |
+|---|---|---|---|---|
+| 1 | Who is the main reader? | a) a newcomer to AI; b) someone who already works with coding agents; c) both, with separate entry points | order of paths on the home page, tone of theory, topics of new rooms | the newcomer, as in section 1 |
+| 2 | Should the project earn money? | a) an open learning project; b) a paid part; c) decide after the first user data | sign-up, analytics, certificates | open project, nothing is paid |
+| 3 | Do we need the "Compete" page? | a) remove it; b) keep the placeholder; c) a weekly challenge without a ranking | menu, roadmap M3-4 | the placeholder stays |
+| 4 | Is the order of goals in section 2 right? | a) yes; b) another order; c) other goals | what to do first | the order is treated as a proposal |
+| 5 | Where do we store data on how people learn? | a) our own PostgreSQL; b) an external analytics service | goal 1, privacy | analytics is not started |
+| 6 | Which design set do we take? | a choice in `design-picker.html`, 12 blocks | the look of the whole site | the values in `DESIGN_FORKS.md` apply |
+
+When the owner answers, move the decision with its date to section 1 or 2 and delete the row here.
 
 ## Sources
 
