@@ -5,6 +5,7 @@ import { Calendar } from 'lucide-react';
 import { Reorder, motion } from 'framer-motion';
 import TaskWrapper, { TaskImage } from './TaskWrapper';
 import { useLang } from '@/hooks/useLang';
+import { seededShuffle } from '@/lib/seededShuffle';
 
 interface TimelineEvent {
   label: string;
@@ -22,15 +23,6 @@ interface TaskTimelineProps {
   initialCompleted?: boolean;
 }
 
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 export default function TaskTimeline({
   id,
   question,
@@ -44,7 +36,7 @@ export default function TaskTimeline({
   const lang = useLang();
   const correctEvents = correctOrder.map(label => events.find(e => e.label === label)!);
   const [orderedLabels, setOrderedLabels] = useState<string[]>(
-    initialCompleted ? correctOrder : () => shuffle(correctOrder)
+    initialCompleted ? correctOrder : () => seededShuffle(correctOrder)
   );
   const [status, setStatus] = useState<'idle' | 'correct' | 'incorrect'>(
     initialCompleted ? 'correct' : 'idle'
