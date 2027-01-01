@@ -5,6 +5,7 @@ import Link from 'next/link';
 import MiniReferenceWindow from '@/components/MiniReferenceWindow';
 import Term from '@/components/Term';
 import Screenshot from '@/components/Screenshot';
+import Terminal from '@/components/Terminal';
 
 const TOOLS_SURVEY_URL = 'https://doi.org/10.1007/s10462-024-10902-3';
 
@@ -299,6 +300,80 @@ export default function AiLiteratureReviewTheory({ lang }: { lang: string }) {
 
       <div className="bg-card-dark border border-border-card rounded-xl p-8 mb-8">
         <h2 className="text-2xl font-bold mb-4 text-heading">
+          {ru ? 'Что лежит на GitHub: инструменты по стадиям' : 'What Is on GitHub: Tools by Stage'}
+        </h2>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
+            ? 'Обзор, на который опирались две предыдущие главы, вышел в 2024 году. С тех пор многое появилось в открытом доступе: код можно скачать, прочитать и запустить у себя. Раньше готовый инструмент почти всегда покрывал одну стадию. Теперь есть и наборы инструкций для агента, которые ведут его от вопроса до черновика статьи. Ниже то, что мы нашли на GitHub в начале января 2027 года.'
+            : 'The survey behind the two previous chapters came out in 2024. Since then a lot has appeared in the open: you can download the code, read it and run it yourself. A ready-made tool used to cover one stage. Now there are also sets of instructions that lead an agent from the question to a draft paper. Below is what we found on GitHub in early January 2027.'}
+        </p>
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full min-w-[34rem] text-sm text-neutral-400">
+            <thead>
+              <tr className="border-b border-border-emphasis text-left text-neutral-500">
+                <th className="py-2 pr-4 font-medium">{ru ? 'Стадия' : 'Stage'}</th>
+                <th className="py-2 pr-4 font-medium">{ru ? 'Проект' : 'Project'}</th>
+                <th className="py-2 font-medium">{ru ? 'Что делает и чего не делает' : 'What it does and does not do'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-border-card align-top">
+                <td className="py-2 pr-4">{ru ? 'Поиск' : 'Search'}</td>
+                <td className="py-2 pr-4"><a href="https://github.com/blazickjp/arxiv-mcp-server" target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-accent-200 underline underline-offset-4">arxiv-mcp-server</a><br /><span className="text-xs text-neutral-500">Apache-2.0</span></td>
+                <td className="py-2">{ru ? 'Даёт агенту поиск по arXiv и текст статей. Других баз в нём нет.' : 'Gives an agent arXiv search and the text of papers. It covers no other database.'}</td>
+              </tr>
+              <tr className="border-b border-border-card align-top">
+                <td className="py-2 pr-4">{ru ? 'Скрининг' : 'Screening'}</td>
+                <td className="py-2 pr-4"><a href="https://github.com/asreview/asreview" target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-accent-200 underline underline-offset-4">ASReview LAB</a><br /><span className="text-xs text-neutral-500">Apache-2.0</span></td>
+                <td className="py-2">{ru ? 'Переставляет очередь чтения, решает человек. Третья версия сама скрывает дубликаты.' : 'Reorders the reading queue, and a human decides. Version 3 hides duplicates by itself.'}</td>
+              </tr>
+              <tr className="border-b border-border-card align-top">
+                <td className="py-2 pr-4">{ru ? 'Скрининг' : 'Screening'}</td>
+                <td className="py-2 pr-4"><a href="https://github.com/ChaokunHong/MetaScreener" target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-accent-200 underline underline-offset-4">MetaScreener</a><br /><span className="text-xs text-neutral-500">Apache-2.0</span></td>
+                <td className="py-2">{ru ? 'Несколько языковых моделей голосуют по каждой аннотации. Уверенные решения принимает сам, спорные отдаёт человеку.' : 'Several language models vote on each abstract. It takes the confident decisions itself and sends disputed ones to a human.'}</td>
+              </tr>
+              <tr className="border-b border-border-card align-top">
+                <td className="py-2 pr-4">{ru ? 'Чтение' : 'Reading'}</td>
+                <td className="py-2 pr-4"><a href="https://github.com/Future-House/paper-qa" target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-accent-200 underline underline-offset-4">PaperQA2</a><br /><span className="text-xs text-neutral-500">Apache-2.0</span></td>
+                <td className="py-2">{ru ? 'Отвечает на вопросы по папке с вашими PDF и даёт ссылки на источник. Проверяет, не отозвана ли статья.' : 'Answers questions about a folder of your PDFs and cites the source. Checks whether a paper has been retracted.'}</td>
+              </tr>
+              <tr className="border-b border-border-card align-top">
+                <td className="py-2 pr-4">{ru ? 'Чтение' : 'Reading'}</td>
+                <td className="py-2 pr-4"><a href="https://github.com/54yyyu/zotero-mcp" target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-accent-200 underline underline-offset-4">zotero-mcp</a><br /><span className="text-xs text-neutral-500">MIT</span></td>
+                <td className="py-2">{ru ? 'Открывает агенту вашу библиотеку Zotero. Без неё бесполезен.' : 'Opens your Zotero library to an agent. Useless without one.'}</td>
+              </tr>
+              <tr className="border-b border-border-card align-top">
+                <td className="py-2 pr-4">{ru ? 'Весь путь' : 'Whole path'}</td>
+                <td className="py-2 pr-4"><a href="https://github.com/Imbad0202/academic-research-skills" target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-accent-200 underline underline-offset-4">Academic Research Skills</a><br /><span className="text-xs text-neutral-500">CC BY-NC 4.0</span></td>
+                <td className="py-2">{ru ? 'Инструкции для Claude Code: поиск, скрининг, текст, проверка ссылок. На каждой стадии ждёт решения человека.' : 'Instructions for Claude Code: search, screening, writing, citation checks. Waits for a human decision at every stage.'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
+            ? 'Главное новое — скрининг языковой моделью. ASReview учится на ваших решениях и меняет порядок чтения. MetaScreener читает ваши критерии, написанные обычными словами, и выносит решение сам. Это быстрее, но и ответственности у программы больше. Исследование 2025 года сравнило 18 языковых моделей с двумя рецензентами на трёх медицинских обзорах. Модели могли снять с одного рецензента от 33 до 93 % нагрузки. Разброс огромный, и авторы объясняют его в том числе формулировкой критериев: чем точнее они записаны до начала, тем лучше работает модель.'
+            : 'The main novelty is screening by a language model. ASReview learns from your decisions and changes the reading order. MetaScreener reads your criteria, written in plain words, and makes the decision itself. That is faster, but it also gives the program more responsibility. A 2025 study compared 18 language models with two reviewers on three medical reviews. The models could take 33 to 93% of the workload off one reviewer. The spread is huge, and the authors explain it partly by the wording of the criteria: the more precisely they are written beforehand, the better the model works.'}
+        </p>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
+            ? 'Как выбирать? Первое, что бросается в глаза на GitHub, — звёзды, но они показывают популярность, а не пригодность. У Academic Research Skills их больше 62 тысяч, у ASReview около 1,1 тысячи. При этом проверку на данных готового обзора легко повторить именно для ASReview. Авторы открытого каталога инструментов взяли обзор, где из 4544 записей нужными были 38. Программа подняла все 38 наверх, и хватило прочитать 248 записей. Это один набор данных, и в вашей теме результат может быть хуже.'
+            : 'How do you choose? The first thing you notice on GitHub is the stars, but they show popularity, not fitness. Academic Research Skills has more than 62 thousand of them, ASReview about 1.1 thousand. Yet it is ASReview whose work is easy to re-check on the data of a finished review. The authors of an open tool catalogue took a review where 38 of 4,544 records were relevant. The program moved all 38 to the top, and reading 248 records was enough. That is one dataset, and your topic may give a worse result.'}
+        </p>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
+            ? 'Поэтому смотрите на четыре вещи. Какую стадию закрывает проект. Когда код меняли в последний раз. Что разрешает лицензия: например, CC BY-NC запрещает коммерческое использование. И что авторы пишут об ограничениях. Academic Research Skills прямо предупреждает, что точность его рецензий не измерена, а решения о скрининге должна проверить ваша команда. Такое признание говорит о проекте больше, чем число звёзд.'
+            : 'So look at four things. Which stage the project covers. When the code last changed. What the licence allows: CC BY-NC, for example, forbids commercial use. And what the authors say about limits. Academic Research Skills states plainly that the accuracy of its reviews has not been measured and that your team must verify the screening decisions. Such an admission tells you more about a project than its star count.'}
+        </p>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
+            ? 'И последнее: агент читает чужие тексты. В статью можно вставить фразу, которая прикажет ему сделать что-то другое, и об этом предупреждают сами авторы arxiv-mcp-server. Не давайте такому агенту лишних прав: для обзора ему хватит поиска и одной папки.'
+            : 'One last point: the agent reads other people’s texts. A paper can contain a phrase that orders it to do something else, and the authors of arxiv-mcp-server warn about this themselves. Do not give such an agent extra rights: for a review, search and a single folder are enough.'}
+        </p>
+      </div>
+
+      <div className="bg-card-dark border border-border-card rounded-xl p-8 mb-8">
+        <h2 className="text-2xl font-bold mb-4 text-heading">
           {ru ? 'Проверка ссылок: как ловить «призраков»' : 'Verifying Citations: Catching Ghosts'}
         </h2>
         <p className="text-neutral-300 leading-relaxed mb-4">
@@ -308,8 +383,33 @@ export default function AiLiteratureReviewTheory({ lang }: { lang: string }) {
         </p>
         <p className="text-neutral-300 leading-relaxed mb-4">
           {ru
+            ? 'Это уже не редкость. Исследование в Nature от 23 декабря 2026 года проверило ссылки в 5,5 млн статей из arXiv, bioRxiv, SSRN и PubMed Central. По оценке авторов, только за 2025 год в них попало больше 100 тысяч ссылок на работы, которых нет. Рецензенты и редакторы отсеивают лишь часть. А выдуманные работы часто приписаны настоящим учёным, поэтому знакомая фамилия в списке ничего не доказывает.'
+            : 'This is no longer rare. A study in Nature of 23 December 2026 checked the references in 5.5 million papers from arXiv, bioRxiv, SSRN and PubMed Central. The authors estimate that in 2025 alone more than 100 thousand references to works that do not exist got into them. Reviewers and editors filter out only some. And the invented works are often credited to real scholars, so a familiar surname in the list proves nothing.'}
+        </p>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
             ? 'Проверка — это конкретная последовательность, а не общее «доверие». Разрешите DOI и убедитесь, что он ведёт к заявленной работе. Подтвердите, что статья действительно существует в этом издании и за этот год. Проверьте, что перечисленные авторы её и вправду написали. И, наконец, откройте текст и убедитесь, что цитируемое утверждение в нём реально есть, а не приписано модели.'
             : 'Verification is a concrete sequence, not a general feeling of «trust». Resolve the DOI and confirm it points to the claimed work. Confirm the article actually exists in that venue and that year. Check that the listed authors really wrote it. And finally, open the text and confirm the quoted claim is genuinely there, not something the model attributed to it.'}
+        </p>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
+            ? 'Есть и более хитрый случай: DOI настоящий, статья тоже настоящая, но друг другу они не соответствуют. Если проверять только то, открывается ли ссылка, вы этого не заметите. Поэтому сравнивают поля: название, автора, год. Данные о большинстве научных DOI хранит открытый реестр Crossref, и спросить его можно одной командой. Допустим, модель дала ссылку: Vaswani, «Attention Is All You Need», 2017, DOI 10.1038/nature14539.'
+            : 'There is a trickier case: the DOI is real, the paper is real too, but they do not match each other. If you only check whether the link opens, you will miss it. So you compare the fields: title, author, year. The data on most scholarly DOIs sits in an open registry called Crossref, and one command is enough to ask it. Suppose the model gave you this reference: Vaswani, "Attention Is All You Need", 2017, DOI 10.1038/nature14539.'}
+        </p>
+        <Terminal
+          title="crossref · zsh"
+          lines={[
+            { cmd: 'curl -s https://api.crossref.org/works/10.1038/nature14539 \\' },
+            { out: "    | jq -r '.message | .title[0], .author[0].family, .issued.\"date-parts\"[0][0]'" },
+            { out: 'Deep learning', tone: 'warn' },
+            { out: 'LeCun', tone: 'warn' },
+            { out: '2015', tone: 'warn' },
+          ]}
+        />
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
+            ? 'Ссылка откроется, но под этим DOI лежит другая статья: «Deep learning», ЛеКун, 2015 год. Все три поля не совпали, значит, ссылку нельзя переносить в список. Многие программы для проверки ищут не по DOI, а по похожему названию. Тогда они могут подтвердить чужую статью с почти таким же заголовком, так что последнее слово за человеком.'
+            : 'The link will open, but a different paper sits under this DOI: "Deep learning", LeCun, 2015. All three fields differ, so the reference must not go into the list. Many checking programs search by a similar title rather than by DOI. They can then confirm someone else’s paper with almost the same heading, so a human has the last word.'}
         </p>
         <p className="text-neutral-300 leading-relaxed mb-4">
           {ru
@@ -446,6 +546,11 @@ export default function AiLiteratureReviewTheory({ lang }: { lang: string }) {
         </p>
         <p className="text-neutral-300 leading-relaxed mb-4">
           {ru
+            ? 'В 2025 году это правило записали сами организации, которые задают стандарт обзоров: Cochrane, Campbell Collaboration, JBI и Collaboration for Environmental Evidence. ИИ использовать можно, если вы покажете, что он не портит строгость обзора. Отвечает за результат автор. Если ИИ выносил или подсказывал решения, об этом пишут в отчёте: название инструмента, версия, даты, для чего он понадобился, на каких стадиях работал и почему ему можно доверять. Такую запись проще вести сразу, в журнале аудита.'
+            : 'In 2025 the organisations that set the standard for reviews wrote this rule down themselves: Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence. You may use AI if you show that it does not harm the rigour of the review. The author answers for the result. If AI made or suggested judgments, the report says so: the name of the tool, its version, the dates, what it was for, which stages it touched and why it can be trusted. It is easier to keep this record from the start, in the audit trail.'}
+        </p>
+        <p className="text-neutral-300 leading-relaxed mb-4">
+          {ru
             ? 'Сведём это с остальной комнатой. Инструменты ускоряют руки: поиск, сортировку очереди, извлечение полей, оформление отчёта. Ни один из них не берёт на себя то, ради чего обзор делается, — решение, что считать доказательством и где проходит граница вопроса. Отсюда рабочее правило: инструмент выбирают под стадию, а ответственность за результат не делится между человеком и системой. Она остаётся целиком у того, чьё имя стоит под обзором.'
             : 'Let us tie this back to the rest of the room. Tools speed up the hands: searching, sorting the queue, extracting fields, formatting the report. None of them takes on what the review exists for — deciding what counts as evidence and where the boundary of the question runs. Hence a working rule: pick the tool for the stage, and do not split responsibility for the result between the human and the system. It stays entirely with whoever’s name is on the review.'}
         </p>
@@ -460,6 +565,8 @@ export default function AiLiteratureReviewTheory({ lang }: { lang: string }) {
           <li>{ru ? 'ИИ в обзорах сегодня — прежде всего скрининг через active learning: модель сортирует очередь чтения, человек принимает каждое решение.' : 'AI in reviews today means, above all, screening via active learning: the model sorts the reading queue, the human makes every decision.'}</li>
           <li>{ru ? 'Выбирайте инструмент под стадию, а не по общему рейтингу: ASReview вне биомедицины, Covidence/EPPI-Reviewer/Rayyan — для биомедицинских обзоров.' : 'Pick the tool for the stage, not by an overall ranking: ASReview outside biomedicine, Covidence/EPPI-Reviewer/Rayyan for biomedical reviews.'}</li>
           <li>{ru ? 'LLM-поисковики хороши для разведки поля, но не заменяют протокол: они не ведут учёт отсева и не строят воронку PRISMA.' : 'LLM search engines are good for scouting a field but do not replace the protocol: they keep no record of exclusions and build no PRISMA funnel.'}</li>
+          <li>{ru ? 'Открытый проект выбирайте по стадии, дате последних изменений, лицензии и честно описанным ограничениям, а не по числу звёзд.' : 'Choose an open project by stage, date of the last change, licence and honestly stated limits, not by star count.'}</li>
+          <li>{ru ? 'Если ИИ участвовал в решениях, укажите в отчёте инструмент, версию, даты, цель и стадии.' : 'If AI took part in decisions, name the tool, version, dates, purpose and stages in the report.'}</li>
           <li>{ru ? 'Оценивайте скрининг метриками, взвешенными в пользу полноты (F2, WSS): пропущенная статья дороже лишней.' : 'Evaluate screening with recall-weighted metrics (F2, WSS): a missed paper costs more than an extra one.'}</li>
           <li>{ru ? 'Ни одна ссылка не попадает в список литературы, пока человек не подтвердил, что работа существует и говорит именно то, что вы утверждаете.' : 'No citation enters the bibliography until a human has confirmed the work exists and says exactly what you claim it says.'}</li>
         </ul>
@@ -530,6 +637,66 @@ export default function AiLiteratureReviewTheory({ lang }: { lang: string }) {
                 className="text-accent-400 border-b border-accent-500/40 hover:text-accent-300"
               >
                 doi.org/10.1007/s10462-024-10902-3
+              </a>
+            </li>
+            <li>
+              Delgado-Chaves, F. M., et al. (2025).{' '}
+              {ru
+                ? '«Transforming literature screening: The emerging role of large language models in systematic reviews» — сравнение 18 языковых моделей с рецензентами.'
+                : '"Transforming literature screening: The emerging role of large language models in systematic reviews" — 18 language models compared with human reviewers.'}{' '}
+              <em>PNAS 122(2)</em>.{' '}
+              <a
+                href="https://doi.org/10.1073/pnas.2411962122"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-400 border-b border-accent-500/40 hover:text-accent-300"
+              >
+                doi.org/10.1073/pnas.2411962122
+              </a>
+            </li>
+            <li>
+              Flemyng, E., et al. (2025).{' '}
+              {ru
+                ? 'Общая позиция Cochrane, Campbell Collaboration, JBI и CEE об использовании ИИ в обзорах.'
+                : 'The joint position of Cochrane, the Campbell Collaboration, JBI and CEE on using AI in evidence synthesis.'}{' '}
+              <em>JBI Evidence Synthesis 23(11)</em>.{' '}
+              <a
+                href="https://doi.org/10.11124/JBIES-25-00480"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-400 border-b border-accent-500/40 hover:text-accent-300"
+              >
+                doi.org/10.11124/JBIES-25-00480
+              </a>
+            </li>
+            <li>
+              Nature (2026).{' '}
+              {ru
+                ? '«Large language model use distorts the scientific record with hallucinated citations» — оценка числа выдуманных ссылок; прочитана аннотация, полный текст по подписке.'
+                : '"Large language model use distorts the scientific record with hallucinated citations" — an estimate of the number of invented references; we read the abstract, the full text is behind a subscription.'}{' '}
+              <em>Nature</em>.{' '}
+              <a
+                href="https://doi.org/10.1038/s41586-026-11457-9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-400 border-b border-accent-500/40 hover:text-accent-300"
+              >
+                doi.org/10.1038/s41586-026-11457-9
+              </a>
+            </li>
+            <li>
+              Awesome AI Literature Review.{' '}
+              {ru
+                ? 'Открытый каталог инструментов с указанием слабых сторон; оттуда взят опыт с ASReview.'
+                : 'An open catalogue of tools that also lists their weak sides; the ASReview run comes from it.'}{' '}
+              <em>GitHub</em>.{' '}
+              <a
+                href="https://github.com/brycewang-stanford/lit-review-agent-tools"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-400 border-b border-accent-500/40 hover:text-accent-300"
+              >
+                github.com/brycewang-stanford/lit-review-agent-tools
               </a>
             </li>
           </ul>
