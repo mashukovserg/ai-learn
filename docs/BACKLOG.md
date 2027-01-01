@@ -8,6 +8,16 @@
 - [ ] **Hydration mismatch on rooms with a reorder task** — seen in dev on `agentic-cli-tools`: the server and the client render the items in a different order. Likely cause: `Math.random()` in the initial state of `TaskTimeline`. Not caused by the design pass. (logged 2027-01-01)
 - [ ] **Design follow-ups:** palette switcher; page structure (Fork 6) in the Omarchy direction. (logged 2027-01-01)
 
+## Completed (2026-12-29 — by Claude Code)
+
+- [x] **`ai-security` — new Chapter 6 "Stealing the Model Itself", built on the Gemini 4 code theft.** The owner pasted a news item and asked to add it where relevant. (by Claude Code)
+  1. The chapter explains code vs weights, the Google case (24–25 Dec 2026, Gemini 4 Hydrogen and Carbon, employee credential, testing environment) and how weights are protected. Defense is now Chapter 7; the cross-reference in Chapter 1 is updated.
+  2. Tasks 15 (input: weights) and 16 (multiple-choice: what Google's statement confirms) appended; IDs 1–14 unchanged.
+  3. `llm-landscape`, "Closed API vs Open-weight": "The file never leaves their servers" replaced with a statement of what the company does, plus a pointer to the new chapter.
+  4. Sources read: [Google, 29 Dec 2026](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/); Reuters (Satter, Vicens), 29 Dec 2026, in the AOL reprint, because reuters.com could not be opened; the landing page of Nevo et al. 2024, RAND RR-A2849-1 (the full report was not read). The "first publicly known" claim is attributed to Isaac Evans (Semgrep).
+  5. Verified: worktree dev server — RU desktop screenshot viewed, tasks 15 and 16 accepted in RU, EN chapter text and the RU `llm-landscape` sentence rendered. `check-all` green (3025). Not checked: tasks in EN, mobile width, light theme.
+- [ ] `ai-security` Chapter 6: update the Google case when Google says whether the weights were taken (facts are as of 2026-12-29).
+
 ## Completed (2026-12-14 — by Claude Code)
 
 - [x] **`mcp-tool-ecosystems` Chapter 4 — securing the HTTP transport (TLS, SSH, VPN).** The owner pasted the introduction of a TryHackMe room on secure network protocols. The project has no networking room; Chapter 4 recommended HTTP for remote servers without a word on protecting the channel. Rewritten for MCP, not copied. (by Claude Code)

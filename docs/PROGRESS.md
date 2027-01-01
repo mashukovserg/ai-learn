@@ -27,6 +27,7 @@ Last synced with codebase: **2026-05-16**
 | Date | Milestone |
 |------|-----------|
 | 2027-01-01 | Omarchy design direction, first pass: square corners, JetBrains Mono interface, Tokyo Night palette and terminal, one green accent. See `DESIGN_FORKS.md`. |
+| 2026-12-29 | `ai-security` gains Chapter 6 on stealing the model itself: code vs weights, the Gemini 4 code theft, how weights are protected; defense is now Ch. 7. Tasks 15–16 added, 16 total (by Claude Code) |
 | 2026-12-14 | `mcp-tool-ecosystems` Chapter 4 explains how to protect the HTTP transport: TLS, SSH port forwarding, VPN. Tasks 16–18 added, 18 total (by Claude Code) |
 | 2026-12-14 | `ai-security` gains two chapters on data poisoning: training data (Ch. 4) and the RAG knowledge base (Ch. 5); defense is now Ch. 6. Tasks 10–14 added, 14 total (by Claude Code) |
 | 2026-11-26 | Dashboard shows real progress: the "continue" block picks the learner's current path, next room and path-only progress (`src/lib/continuePlan.ts`, `last-room` key) instead of hardcoded "AI Foundations · 0/54"; "Next in this path" replaces the static recommendations. Room header covers removed (owner decision of 2026-09-05, never merged) — fixes the title squeezed to one word per line at ~800–1100 px. Difficulty labels localized (`DIFFICULTY_LABELS`). Gate green (2639). |
