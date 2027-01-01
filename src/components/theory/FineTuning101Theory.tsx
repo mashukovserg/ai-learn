@@ -398,57 +398,90 @@ export default function FineTuning101Theory({ lang }: { lang: string }) {
         <div className="space-y-6">
           <p className="text-neutral-300 leading-relaxed">
             {lang === 'ru'
-              ? 'Не у всех есть A100. Провайдеры предлагают файн-тюнинг как сервис — вы загружаете данные, а они обучают модель на своей инфраструктуре.'
-              : 'Not everyone has an A100. Providers offer fine-tuning as a service — you upload data, they train the model on their infrastructure.'}
+              ? 'В главе 5 вы обучали модель сами, и для этого нужна видеокарта. Есть путь без неё: файн-тюнинг как сервис. Вы загружаете файл с примерами, компания обучает модель на своих серверах, а вы платите за обработанные данные и за работу готовой модели.'
+              : 'In chapter 5 you trained the model yourself, and that takes a graphics card. There is a way without one: fine-tuning as a service. You upload a file with examples, the company trains the model on its servers, and you pay for the processed data and for running the finished model.'}
           </p>
 
-          <div className="bg-black/40 rounded-xl p-5 font-mono text-xs text-neutral-400 overflow-x-auto">
-            <div className="text-accent-500 mb-2"># OpenAI Fine-Tuning API</div>
-            <div className="text-info-400">from</div> openai <div className="inline text-info-400">import</div> OpenAI<br />
-            <div className="mt-1">client = OpenAI()</div>
-            <div className="mt-2 text-neutral-600"># 1. {lang === 'ru' ? 'Загрузка данных (формат JSONL)' : 'Upload data (JSONL format)'}</div>
-            <div>file = client.files.create(file=open(<span className="text-success-400">&quot;data.jsonl&quot;</span>, <span className="text-success-400">&quot;rb&quot;</span>), purpose=<span className="text-success-400">&quot;fine-tune&quot;</span>)</div>
-            <div className="mt-2 text-neutral-600"># 2. {lang === 'ru' ? 'Запуск обучения' : 'Start training'}</div>
-            <div>job = client.fine_tuning.jobs.create(training_file=file.id, model=<span className="text-success-400">&quot;gpt-4o-mini&quot;</span>)</div>
-            <div className="mt-2 text-neutral-600"># 3. {lang === 'ru' ? 'Использование' : 'Usage'}</div>
-            <div>client.chat.completions.create(model=<span className="text-success-400">&quot;ft:gpt-4o-mini:my-org::abc123&quot;</span>, ...)</div>
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru'
+              ? 'Порядок действий почти везде одинаков. Сначала вы готовите данные в формате JSONL. Это текстовый файл, где каждая строка — отдельный JSON-объект, то есть один учебный пример. Для чата в примере лежит поле messages: список реплик с ролями system, user и assistant. Затем вы загружаете файл, запускаете обучение и ждёте. В конце получаете имя новой модели и обращаетесь к ней так же, как к обычной.'
+              : 'The steps are almost the same everywhere. First you prepare the data in the JSONL format. It is a text file where each line is a separate JSON object, that is, one training example. For chat, the example holds a messages field: a list of turns with the roles system, user and assistant. Then you upload the file, start the training and wait. At the end you get the name of a new model and call it the same way as an ordinary one.'}
+          </p>
+
+          <div className="bg-deep border border-border-card rounded-xl p-5 font-mono text-xs text-neutral-400 overflow-x-auto">
+            <div className="text-neutral-500"># {lang === 'ru' ? 'Пример для Together AI, Python' : 'Example for Together AI, Python'}</div>
+            <div>from together import Together</div>
+            <div className="mt-1">client = Together()</div>
+            <div className="mt-2 text-neutral-500"># 1. {lang === 'ru' ? 'Загрузить данные в формате JSONL' : 'Upload the data in JSONL format'}</div>
+            <div>train_file = client.files.upload(file=<span className="text-success-400">&quot;data.jsonl&quot;</span>, purpose=<span className="text-success-400">&quot;fine-tune&quot;</span>)</div>
+            <div className="mt-2 text-neutral-500"># 2. {lang === 'ru' ? 'Запустить обучение: по умолчанию это LoRA' : 'Start the training: LoRA by default'}</div>
+            <div>job = client.fine_tuning.create(training_file=train_file.id, model=<span className="text-success-400">&quot;Qwen/Qwen3.5-9B&quot;</span>)</div>
+            <div className="mt-2 text-neutral-500"># 3. {lang === 'ru' ? 'Узнать, готова ли модель' : 'Check whether the model is ready'}</div>
+            <div>client.fine_tuning.retrieve(id=job.id)</div>
           </div>
 
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru'
+              ? 'Обратите внимание на второй шаг: сервис сам обучает через LoRA из главы 3. Вы получаете тот же маленький адаптер, только считает его чужая видеокарта. Взамен вы отдаёте свои данные компании, поэтому до загрузки проверьте, можно ли их передавать.'
+              : 'Look at the second step: the service itself trains with LoRA from chapter 3. You get the same small adapter, only someone else’s graphics card computes it. In exchange you hand your data to the company, so before the upload check whether you are allowed to share it.'}
+          </p>
+
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru'
+              ? 'У сервиса есть и другая слабость: компания может его закрыть. Так поступила OpenAI. В мае 2026 года она запретила запускать обучение организациям, которые раньше этого не делали. Для остальных последним днём назвали 6 января 2027 года, но закрыли всё раньше, 15 декабря 2026 года. Уже обученные модели отвечают, пока компания не отключит базовую модель, на которой они построены.'
+              : 'The service has another weakness: the company can close it. OpenAI did exactly that. In May 2026 it stopped organisations that had never run a training job from starting one. For the rest the announced cutoff was January 6, 2027, but everything closed earlier, on December 15, 2026. Models that were already trained keep answering until the company shuts down the base model they are built on.'}
+          </p>
+
+          <p className="text-neutral-300 leading-relaxed">
+            {lang === 'ru'
+              ? 'Отсюда практическое правило: храните у себя учебный файл и набор проверочных примеров. С ними вы повторите обучение на другой платформе. Если модель нужна вам на годы, выбирайте открытую: её веса и ваш адаптер можно скачать, и чужое решение их не отключит.'
+              : 'Hence a practical rule: keep the training file and a set of test examples on your side. With them you can repeat the training on another platform. If you need the model for years, choose an open one: its weights and your adapter can be downloaded, and nobody else’s decision will switch them off.'}
+          </p>
+
           <div className="bg-card border border-border-emphasis rounded-xl p-5">
-            <h4 className="text-heading font-bold mb-3 uppercase tracking-widest text-xs">{lang === 'ru' ? 'Платформы' : 'Platforms'}</h4>
+            <h4 className="text-heading font-bold mb-3 text-sm">{lang === 'ru' ? 'Платформы, по состоянию на 1 января 2027 года' : 'Platforms, as of January 1, 2027'}</h4>
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-neutral-400">
                 <thead>
                   <tr className="border-b border-border-emphasis">
                     <th className="text-left py-2 pr-4 text-neutral-500 font-medium">{lang === 'ru' ? 'Платформа' : 'Platform'}</th>
                     <th className="text-left py-2 pr-4 text-neutral-500 font-medium">{lang === 'ru' ? 'Модели' : 'Models'}</th>
-                    <th className="text-left py-2 text-neutral-500 font-medium">{lang === 'ru' ? 'Особенности' : 'Features'}</th>
+                    <th className="text-left py-2 text-neutral-500 font-medium">{lang === 'ru' ? 'Состояние' : 'Status'}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-border-card">
-                    <td className="py-2 pr-4 text-neutral-300">OpenAI</td>
-                    <td className="py-2 pr-4">GPT-4o mini, GPT-4o</td>
-                    <td className="py-2">{lang === 'ru' ? 'Просто, дорого, закрытые модели' : 'Simple, expensive, closed models'}</td>
-                  </tr>
-                  <tr className="border-b border-border-card">
                     <td className="py-2 pr-4 text-neutral-300">Together AI</td>
-                    <td className="py-2 pr-4">Llama, Mistral</td>
-                    <td className="py-2">{lang === 'ru' ? 'Открытые модели, хорошие цены' : 'Open models, good pricing'}</td>
+                    <td className="py-2 pr-4">{lang === 'ru' ? 'Открытые, например Qwen' : 'Open ones, such as Qwen'}</td>
+                    <td className="py-2">{lang === 'ru' ? 'Работает; LoRA или полный файн-тюнинг' : 'Available; LoRA or full fine-tuning'}</td>
                   </tr>
                   <tr className="border-b border-border-card">
-                    <td className="py-2 pr-4 text-neutral-300">HF AutoTrain</td>
-                    <td className="py-2 pr-4">{lang === 'ru' ? 'Любая с HF' : 'Any from HF'}</td>
-                    <td className="py-2">{lang === 'ru' ? 'No-code интерфейс' : 'No-code interface'}</td>
+                    <td className="py-2 pr-4 text-neutral-300">Google Cloud</td>
+                    <td className="py-2 pr-4">{lang === 'ru' ? 'Gemini и открытые, например Llama' : 'Gemini and open ones, such as Llama'}</td>
+                    <td className="py-2">{lang === 'ru' ? 'Работает' : 'Available'}</td>
+                  </tr>
+                  <tr className="border-b border-border-card">
+                    <td className="py-2 pr-4 text-neutral-300">OpenAI</td>
+                    <td className="py-2 pr-4">{lang === 'ru' ? 'GPT' : 'GPT'}</td>
+                    <td className="py-2">{lang === 'ru' ? 'Закрыто 15 декабря 2026 года' : 'Closed on December 15, 2026'}</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4 text-neutral-300">Google Vertex AI</td>
-                    <td className="py-2 pr-4">Gemini</td>
-                    <td className="py-2">{lang === 'ru' ? 'Интеграция с GCP' : 'GCP integration'}</td>
+                    <td className="py-2 pr-4 text-neutral-300">HF AutoTrain</td>
+                    <td className="py-2 pr-4">{lang === 'ru' ? 'Открытые с Hugging Face' : 'Open ones from Hugging Face'}</td>
+                    <td className="py-2">{lang === 'ru' ? 'Больше не поддерживается; авторы советуют Axolotl или TRL' : 'No longer maintained; its authors recommend Axolotl or TRL'}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            <p className="text-neutral-500 text-xs mt-4 leading-relaxed">
+              {lang === 'ru' ? 'Источники: ' : 'Sources: '}
+              <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noreferrer" className="text-accent-400 hover:underline">OpenAI, Deprecations</a>;{' '}
+              <a href="https://docs.together.ai/docs/fine-tuning/quickstart" target="_blank" rel="noreferrer" className="text-accent-400 hover:underline">Together AI, Fine-tuning quickstart</a>;{' '}
+              <a href="https://docs.together.ai/docs/fine-tuning/data-preparation" target="_blank" rel="noreferrer" className="text-accent-400 hover:underline">Together AI, Data preparation</a>;{' '}
+              <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning/supervised-tuning" target="_blank" rel="noreferrer" className="text-accent-400 hover:underline">Google Cloud, Gemini tuning</a>;{' '}
+              <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning/open-model-tuning" target="_blank" rel="noreferrer" className="text-accent-400 hover:underline">Google Cloud, open models</a>;{' '}
+              <a href="https://github.com/huggingface/autotrain-advanced" target="_blank" rel="noreferrer" className="text-accent-400 hover:underline">Hugging Face, AutoTrain</a>.
+            </p>
           </div>
         </div>
       </div>

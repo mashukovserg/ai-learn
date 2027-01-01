@@ -178,9 +178,9 @@ const SOURCES: { authors: string; title: string; venue: string; note: LocalizedT
   },
   {
     authors: 'OpenAI.',
-    title: 'Model optimization (fine-tuning guide)',
+    title: 'Model optimization',
     venue: 'developers.openai.com',
-    note: { ru: 'дообучение через API: SFT, DPO и reinforcement fine-tuning', en: 'fine-tuning through the API: SFT, DPO and reinforcement fine-tuning' },
+    note: { ru: 'чем заменить дообучение после закрытия API', en: 'what to use instead of fine-tuning after the API closed' },
     href: OPENAI_FT_URL,
     label: 'developers.openai.com/api/docs/guides/model-optimization',
   },
@@ -188,7 +188,7 @@ const SOURCES: { authors: string; title: string; venue: string; note: LocalizedT
     authors: 'OpenAI.',
     title: 'Deprecations — Update to OpenAI’s self-serve fine-tuning',
     venue: 'developers.openai.com',
-    note: { ru: 'график сворачивания дообучения: 7 мая 2026, 2 июля 2026, 6 января 2027', en: 'the fine-tuning wind-down schedule: May 7, 2026, July 2, 2026, Jan 6, 2027' },
+    note: { ru: 'закрытие дообучения: 7 мая, 2 июля и 15 декабря 2026', en: 'the fine-tuning shutdown: May 7, July 2 and Dec 15, 2026' },
     href: OPENAI_DEPRECATIONS_URL,
     label: 'developers.openai.com/api/docs/deprecations',
   },
@@ -949,15 +949,16 @@ export default function TransferLearningTheory({ lang }: { lang: string }) {
             {ru ? (
               <>
                 У этого пути есть ограничение, которого нет у открытых весов: доступность решает провайдер. OpenAI долго
-                предлагала дообучение через API (<Cite href={OPENAI_FT_URL}>OpenAI, Model optimization</Cite>), а в мае
-                2026 года начала сворачивать платформу. Ниже — уведомление об этом в документации компании.
+                предлагала дообучение через API, в мае 2026 года начала его сворачивать, а 15 декабря закрыла совсем (
+                <Cite href={OPENAI_FT_URL}>OpenAI, Model optimization</Cite>). Ниже — уведомление, каким оно было в
+                сентябре, с более поздним сроком.
               </>
             ) : (
               <>
                 This route has a limit that open weights do not: the provider decides whether it is available. OpenAI
-                offered fine-tuning through its API for a long time (<Cite href={OPENAI_FT_URL}>OpenAI, Model
-                optimization</Cite>), and in May 2026 it began winding the platform down. Below is the notice about it in
-                the company&apos;s documentation.
+                offered fine-tuning through its API for a long time, began winding it down in May 2026 and closed it
+                completely on December 15 (<Cite href={OPENAI_FT_URL}>OpenAI, Model optimization</Cite>). Below is the
+                notice as it stood in September, with a later cutoff.
               </>
             )}
           </p>
@@ -975,23 +976,26 @@ export default function TransferLearningTheory({ lang }: { lang: string }) {
           <p className="text-neutral-300 leading-relaxed">
             {ru ? (
               <>
-                Таблица читается как график закрытия двери (<Cite href={OPENAI_DEPRECATIONS_URL}>OpenAI, Deprecations</Cite>).
-                С 7 мая 2026 года дообучение недоступно организациям, которые им раньше не пользовались; с 2 июля — тем,
-                кто 60 дней не обращался к своим дообученным моделям; с 6 января 2027 года новые задачи не смогут создавать
-                и активные клиенты. Уже дообученные модели продолжат отвечать, пока не выведут из эксплуатации их базовую
-                модель. Отсюда два вывода. «Невозможно» — слишком сильно: дообучение закрытых моделей существует. Но и
-                рассчитывать на него долгосрочно можно только в пределах решений провайдера; если адаптация — часть вашего
-                продукта на годы, открытые веса дают контроль, которого API не даёт.
+                Таблица на снимке читается как график закрытия двери. С 7 мая 2026 года дообучение недоступно организациям,
+                которые им раньше не пользовались; с 2 июля — тем, кто 60 дней не обращался к своим дообученным моделям.
+                Последним сроком для активных клиентов здесь названо 6 января 2027 года. На деле API закрылся раньше,
+                15 декабря 2026 года (<Cite href={OPENAI_DEPRECATIONS_URL}>OpenAI, Deprecations</Cite>). Уже дообученные
+                модели продолжают отвечать, пока не выведут из эксплуатации их базовую модель. Отсюда два вывода.
+                «Невозможно» — слишком сильно: дообучение закрытых моделей существует, например у Google. Но и рассчитывать
+                на него долгосрочно можно только в пределах решений провайдера, и даже объявленный срок может сдвинуться;
+                если адаптация — часть вашего продукта на годы, открытые веса дают контроль, которого API не даёт.
               </>
             ) : (
               <>
-                The table reads as a schedule for closing a door (<Cite href={OPENAI_DEPRECATIONS_URL}>OpenAI,
-                Deprecations</Cite>). From May 7, 2026, fine-tuning is unavailable to organisations that had not used it
-                before; from July 2, to those that had not called their fine-tuned models for 60 days; from January 6, 2027,
-                even active customers will not be able to create new jobs. Models already fine-tuned keep answering until
-                their base model is retired. Two conclusions follow. &quot;Impossible&quot; is too strong: fine-tuning of
-                closed models exists. But you can rely on it long-term only within the provider&apos;s decisions; if
-                adaptation is part of your product for years, open weights give a control that an API does not.
+                The table in the capture reads as a schedule for closing a door. From May 7, 2026, fine-tuning is
+                unavailable to organisations that had not used it before; from July 2, to those that had not called their
+                fine-tuned models for 60 days. For active customers the last date given here is January 6, 2027. In fact
+                the API closed earlier, on December 15, 2026 (<Cite href={OPENAI_DEPRECATIONS_URL}>OpenAI,
+                Deprecations</Cite>). Models already fine-tuned keep answering until their base model is retired. Two
+                conclusions follow. &quot;Impossible&quot; is too strong: fine-tuning of closed models exists, for example
+                at Google. But you can rely on it long-term only within the provider&apos;s decisions, and even an announced
+                date can move; if adaptation is part of your product for years, open weights give a control that an API
+                does not.
               </>
             )}
           </p>
