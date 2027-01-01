@@ -4,6 +4,8 @@ AI learning platform with interactive theory + tasks, built with Next.js App Rou
 
 **Live demo:** [ai-learning-platform-murex.vercel.app](https://ai-learning-platform-murex.vercel.app)
 
+**Project goals:** [`docs/GOALS.md`](docs/GOALS.md) ([RU](docs/GOALS.ru.md))
+
 ## What is implemented
 - RU/EN locale routing via `proxy.ts` (`/ru` default redirect for non-localized paths).
 - Dashboard (`/[lang]`) with recommended rooms, real progress bar from localStorage.
