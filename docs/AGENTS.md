@@ -173,7 +173,7 @@ This is enforced by `src/__tests__/design-tokens.test.ts` (part of `check-all`):
 
 ### Terminal component — a core design element (use it)
 
-`src/components/Terminal.tsx` is a first-class part of the visual language, not a one-off. It renders a terminal window styled after **GNOME Terminal on Ubuntu**: the signature aubergine background (`#300A24`), the **Tango** ANSI palette, and **Ubuntu Mono** (loaded via `next/font` in `layout.tsx`, exposed as the `--font-term` token → `font-term` utility). The emerald-vs-aubergine tension is being resolved on the *heading* side, not the terminal side (fork history in `DESIGN_FORKS.md`, Forks 1 & 3). It stays intentionally dark in **both** themes — its `--color-term-*` tokens in `@theme` are deliberately **not** overridden in the `[data-theme="saas"]` block, so a terminal looks like a terminal on light UI too. Reach for it whenever a chapter shows a real command or interactive session — it is the preferred way to render such content, and terminals should recur across the platform rather than appear in one or two rooms.
+`src/components/Terminal.tsx` is a first-class part of the visual language, not a one-off. It renders a terminal window styled after **Omarchy** (the owner's main design reference since 2027-01-01): the **Tokyo Night** palette and **JetBrains Mono** (loaded via `next/font` in `layout.tsx`, exposed as the `--font-term` token → `font-term` utility), in a square frame without window buttons. Fork history is in `DESIGN_FORKS.md`. It stays intentionally dark in **both** themes — its `--color-term-*` tokens in `@theme` are deliberately **not** overridden in the `[data-theme="saas"]` block, so a terminal looks like a terminal on light UI too. Reach for it whenever a chapter shows a real command or interactive session — it is the preferred way to render such content, and terminals should recur across the platform rather than appear in one or two rooms.
 
 - **Import + use** (lang-agnostic — resolve bilingual strings at the call site):
   ```tsx
@@ -184,13 +184,13 @@ This is enforced by `src/__tests__/design-tokens.test.ts` (part of `check-all`):
     { out: '✓ ready', tone: 'ok' },
   ]} />
   ```
-  Output tones map to the Tango palette: `'dim'` (default) · `'ok'` green · `'bad'` red · `'dir'` blue · `'link'` cyan · `'warn'` yellow — the same colors Ubuntu's `LS_COLORS` uses, so `ls`-style output can be rendered faithfully.
+  Output tones map to the Tokyo Night palette: `'dim'` (default) · `'ok'` green · `'bad'` red · `'dir'` blue · `'link'` cyan · `'warn'` yellow.
   Line kinds: `{ cmd, comment?, prompt? }` (a prompt line, default prompt `$`) and `{ out, tone? }` (an output line).
 - **Use it for:** CLI command sequences, agent/tool-call sessions (`● tool ▸ …`), REPL interactions, install→run→verify flows, red→green test loops, API-call sessions.
 - **Do NOT use it for:** static JSON/YAML/schema/config display or math notation — those stay as plain code blocks (`bg-deep` + `<pre>`). The terminal means *a session* (command → output); misusing it as a decorative frame for static data cheapens the element.
 - **Solvability:** never let a terminal hand a learner a task's answer (e.g. don't show the exact ordering a `sorting` task asks them to produce). Terminals illustrate; they don't spoil.
 - Prefer this component over hand-rolling terminal markup, and over converting a real command block to a bespoke `<pre>`. If it exists, reuse it.
-- **The terminal's visual style is an open fork, not a settled choice** — the project is still searching for its optimal design. The Ubuntu look above is *what is wired up today*. Alternatives (neutral black-gray, Tango-on-black, Solarized, Dracula) are kept paste-ready in [`DESIGN_FORKS.md`](DESIGN_FORKS.md). The whole look is token-driven, so switching is a one-block swap in `globals.css` — never a component or per-room edit. If you change the pick, update `DESIGN_FORKS.md` in the same task and do not delete the losing option.
+- **The terminal's visual style is an open fork, not a settled choice** — the project is still searching for its optimal design. The Omarchy look above is *what is wired up today*. Alternatives (Ubuntu aubergine, neutral black-gray, Tango-on-black, Solarized, Dracula) are kept paste-ready in [`DESIGN_FORKS.md`](DESIGN_FORKS.md). The whole look is token-driven, so switching is a one-block swap in `globals.css` — never a component or per-room edit. If you change the pick, update `DESIGN_FORKS.md` in the same task and do not delete the losing option.
 
 ### Design forks — do not silently collapse them (Mandatory)
 

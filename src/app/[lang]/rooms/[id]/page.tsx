@@ -119,7 +119,8 @@ export default function DynamicRoomPage(props: { params: Promise<{ lang: string,
               <HelpCircle className="text-accent-500" size={20} />
               {lang === 'ru' ? 'Задания комнаты' : 'Room Tasks'}
             </h3>
-            <div className="space-y-2">
+            {/* Questions and answer options are reading text: proportional face in a narrow column. */}
+            <div className="space-y-2 [font-family:var(--font-reading)]">
               {tasks.map((task) => (
                 // resetNonce in the key remounts the card so a task solved in
                 // this session drops its internal answer state on reset.
@@ -141,9 +142,9 @@ export default function DynamicRoomPage(props: { params: Promise<{ lang: string,
                 {Math.round(progressPercent)}%
               </span>
             </div>
-            <div className="h-1.5 bg-deep rounded-full overflow-hidden border border-border-card">
+            <div className="h-1.5 bg-deep rounded-md overflow-hidden border border-border-card">
               <motion.div
-                className="h-full bg-accent-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+                className="h-full bg-accent-500"
                 initial={{ width: 0 }}
                 animate={{ width: `${progressPercent}%` }}
               />
@@ -191,7 +192,7 @@ export default function DynamicRoomPage(props: { params: Promise<{ lang: string,
         <button
           type="button"
           onClick={() => tasksPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-accent-300 text-accent-950 pl-4 pr-4.5 py-2.5 text-sm font-semibold shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] hover:bg-accent-200 transition-colors"
+          className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-md bg-accent-300 text-accent-950 pl-4 pr-4.5 py-2.5 text-sm font-semibold shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] hover:bg-accent-200 transition-colors"
         >
           <ListChecks size={16} />
           {lang === 'ru' ? 'Задания' : 'Tasks'}

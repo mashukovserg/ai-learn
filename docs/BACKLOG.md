@@ -11,6 +11,12 @@
   4. Left out for lack of a primary source: "Omarchy 4 was built almost entirely by agents" and a third-party audit.
 - [ ] **`ai-operating-systems`: recheck the dated facts** — Omarchy ships several releases a month, the agent workspace page dates from December 2025, and the MXC MicroVM backend was experimental in October 2026. (logged 2027-01-01)
 
+## Completed (2027-01-01, design — by Claude Code)
+
+- [x] **Omarchy design direction, first pass (owner's request).** Square corners, JetBrains Mono interface, Tokyo Night surfaces and terminal, one green accent, flat fills. Mostly tokens in `globals.css`; glows and gradients removed from components. Previous presets are kept in `DESIGN_FORKS.md`. (by Claude Code)
+- [ ] **Hydration mismatch on rooms with a reorder task** — seen in dev on `agentic-cli-tools`: the server and the client render the items in a different order. Likely cause: `Math.random()` in the initial state of `TaskTimeline`. Not caused by the design pass. (logged 2027-01-01)
+- [ ] **Design follow-ups:** palette switcher; page structure (Fork 6) in the Omarchy direction. (logged 2027-01-01)
+
 ## Completed (2026-12-14 — by Claude Code)
 
 - [x] **`mcp-tool-ecosystems` Chapter 4 — securing the HTTP transport (TLS, SSH, VPN).** The owner pasted the introduction of a TryHackMe room on secure network protocols. The project has no networking room; Chapter 4 recommended HTTP for remote servers without a word on protecting the channel. Rewritten for MCP, not copied. (by Claude Code)

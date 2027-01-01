@@ -28,7 +28,7 @@ export default function MiniReferenceWindow({
         <div className="inline-flex items-center px-2 py-1 rounded-md bg-black/25 border border-white/10 text-xs font-semibold text-neutral-200 uppercase tracking-wider mb-3">
           {label}
         </div>
-        <div className="h-1.5 w-16 rounded-full mb-4" style={{ backgroundColor: accent }} />
+        <div className="h-1.5 w-16 rounded-md mb-4" style={{ backgroundColor: accent }} />
 
         <p className="text-sm text-neutral-300 leading-relaxed">{content}</p>
 

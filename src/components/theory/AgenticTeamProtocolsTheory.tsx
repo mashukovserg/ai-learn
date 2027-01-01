@@ -813,7 +813,7 @@ export default function AgenticTeamProtocolsTheory({ lang }: { lang: string }) {
             ? 'Все числа и названные документы в этой комнате опираются на источники ниже; ссылки проверены 03.09.2026. Шаблон пул-реквеста, порядок рубрики и четыре части записки о передаче — обобщение командной практики, а не выдержка из одного стандарта: подстраивайте их под свой репозиторий, сохраняя проверяемость.'
             : 'Every number and named document in this room rests on the sources below; the links were checked on 2026-09-03. The pull-request template, the rubric order, and the four parts of the handoff note are a generalisation of team practice rather than an extract from a single standard — adapt them to your repository while keeping them checkable.'}
         </p>
-        <div className="bg-deep border border-border-subtle rounded-[1.35rem] p-5">
+        <div className="bg-deep border border-border-subtle rounded-2xl p-5">
           <ul className="text-sm text-neutral-400 space-y-3">
             {SOURCES.map((source) => (
               <li key={source.href}>

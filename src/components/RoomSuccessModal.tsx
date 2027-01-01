@@ -52,7 +52,7 @@ export default function RoomSuccessModal({
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
           >
             <motion.div
-              className="relative bg-card-dark border border-border-emphasis rounded-2xl p-8 w-full max-w-md pointer-events-auto shadow-2xl"
+              className="relative bg-card-dark border border-border-emphasis rounded-2xl p-8 w-full max-w-md pointer-events-auto"
               initial={{ opacity: 0, scale: 0.92, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 24 }}
@@ -69,7 +69,7 @@ export default function RoomSuccessModal({
 
               {/* Icon */}
               <div className="flex justify-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-accent-500/10 border border-accent-500/20 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-md bg-accent-500/10 border border-accent-500/20 flex items-center justify-center">
                   <CheckCircle size={32} className="text-accent-400" />
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function RoomSuccessModal({
                     {lang === 'ru' ? 'Заданий' : 'Tasks'}
                   </p>
                 </div>
-                <div className="w-px bg-[#262626]" />
+                <div className="w-px bg-border-card" />
                 <div className="text-center">
                   <p className="text-2xl font-bold text-accent-400">+{pointsEarned}</p>
                   <p className="text-xs text-neutral-500 uppercase tracking-wider mt-1">
