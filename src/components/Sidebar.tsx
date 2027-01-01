@@ -40,7 +40,7 @@ export default function Sidebar({
     <aside
       className={`h-screen bg-card border-r border-border-card flex flex-col fixed inset-y-0 left-0 z-50 w-[240px] transition-transform duration-300 ease-out md:sticky md:top-0 md:z-auto md:translate-x-0 md:transition-[width] ${
         mobileOpen ? 'translate-x-0' : '-translate-x-full'
-      } ${collapsed ? 'md:w-[64px]' : 'md:w-[208px]'}`}
+      } ${collapsed ? 'md:w-[64px]' : 'md:w-[232px]'}`}
     >
       <div className={`${collapsed ? 'px-3 py-4' : 'px-4 py-4'} flex items-center ${collapsed ? 'justify-center' : 'justify-between'}`}>
         <h1 className={`text-lg font-semibold text-neutral-200 flex items-center ${collapsed ? 'justify-center' : 'gap-2.5'} tracking-tight`}>
@@ -88,14 +88,14 @@ export default function Sidebar({
               key={item.label}
               href={item.href}
               onClick={onNavigate}
-              className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'} px-3 py-2.5 rounded-lg transition-colors mb-1 text-sm ${
+              className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'} px-3 py-2 rounded-lg transition-colors text-[13px] ${
                 isActive
-                  ? 'bg-accent-500/10 text-accent-200 border border-accent-500/20'
-                  : 'text-neutral-500 hover:text-neutral-200 hover:bg-base border border-transparent'
+                  ? 'bg-white/10 text-neutral-100'
+                  : 'text-neutral-500 hover:text-neutral-200 hover:bg-white/5'
               }`}
               title={item.label}
             >
-              <item.icon size={18} />
+              <item.icon size={16} className={isActive ? 'text-accent-400' : ''} />
               {!collapsed && <span className="font-medium">{item.label}</span>}
             </Link>
           );

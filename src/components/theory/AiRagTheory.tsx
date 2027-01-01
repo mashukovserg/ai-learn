@@ -112,21 +112,21 @@ export default function AiRagTheory({ lang }: { lang: string }) {
             <h4 className="text-heading font-bold mb-6 uppercase tracking-widest">{lang === 'ru' ? 'Как работает индексация?' : 'How Indexing Works?'}</h4>
             <div className="space-y-4">
               <div className="flex gap-4 items-start">
-                <div className="w-12 h-12 rounded-full bg-accent-500/10 flex items-center justify-center shrink-0 border border-accent-500/20 text-accent-500 font-bold">1</div>
+                <div className="w-12 h-12 rounded-md bg-accent-500/10 flex items-center justify-center shrink-0 border border-accent-500/20 text-accent-500 font-bold">1</div>
                 <div>
                   <p className="text-white font-semibold mb-1">{lang === 'ru' ? 'Загрузка документов' : 'Document Ingestion'}</p>
                   <p className="text-neutral-500 text-sm">{lang === 'ru' ? 'Вы подаете PDF, Word или текстовые файлы в систему.' : 'You feed PDF, Word, or text files into the system.'}</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="w-12 h-12 rounded-full bg-info-500/10 flex items-center justify-center shrink-0 border border-info-500/20 text-info-500 font-bold">2</div>
+                <div className="w-12 h-12 rounded-md bg-info-500/10 flex items-center justify-center shrink-0 border border-info-500/20 text-info-500 font-bold">2</div>
                 <div>
                   <p className="text-white font-semibold mb-1">{lang === 'ru' ? 'Создание индекса' : 'Index Creation'}</p>
                   <p className="text-neutral-500 text-sm">{lang === 'ru' ? 'Система организует векторы в специальные структуры (например, HNSW), которые позволяют искать "ближайших соседей" невероятно быстро.' : 'The system organizes vectors into specialized structures (e.g., HNSW) that allow searching for "nearest neighbors" incredibly fast.'}</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20 text-purple-500 font-bold">3</div>
+                <div className="w-12 h-12 rounded-md bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20 text-purple-500 font-bold">3</div>
                 <div>
                   <p className="text-white font-semibold mb-1">{lang === 'ru' ? 'Семантический поиск' : 'Semantic Retrieval'}</p>
                   <p className="text-neutral-500 text-sm">{lang === 'ru' ? 'Когда приходит вопрос, база данных мгновенно находит чанки, векторы которых находятся в той же области пространства.' : 'When a question arrives, the database instantly finds chunks whose vectors are in the same region of space.'}</p>

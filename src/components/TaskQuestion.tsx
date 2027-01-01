@@ -156,7 +156,7 @@ export default function TaskQuestion({
                   : 'border-border-subtle bg-base text-neutral-500 hover:border-neutral-700'
               }`}
             >
-              <div className={`w-3.5 h-3.5 rounded-sm border flex items-center justify-center ${
+              <div className={`w-3.5 h-3.5 shrink-0 rounded-sm border flex items-center justify-center ${
                 selected
                   ? 'border-neutral-500 bg-neutral-500' : 'border-neutral-700'
               }`}>

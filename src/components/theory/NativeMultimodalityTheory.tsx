@@ -133,10 +133,10 @@ export default function NativeMultimodalityTheory({ lang }: { lang: string }) {
           <div className="p-8 bg-deep rounded-2xl border border-border-card space-y-4">
              <h4 className="text-sm font-bold text-neutral-500 uppercase mb-4">{lang === 'ru' ? 'Пример мультимодального промпта:' : 'Example of a multimodal prompt:'}</h4>
              <div className="flex flex-wrap gap-3 items-center">
-                <span className="px-3 py-1.5 bg-info-500/10 border border-info-500/20 rounded-full text-info-400 text-xs flex items-center gap-2"><MessageSquare size={12} /> {lang === 'ru' ? 'Текст: Посмотри на этот график' : 'Text: Look at this chart'}</span>
-                <span className="px-3 py-1.5 bg-accent-500/10 border border-accent-500/20 rounded-full text-accent-400 text-xs flex items-center gap-2"><ImageIcon size={12} /> {lang === 'ru' ? 'Картинка: sales_2024.png' : 'Image: sales_2024.png'}</span>
-                <span className="px-3 py-1.5 bg-info-500/10 border border-info-500/20 rounded-full text-info-400 text-xs flex items-center gap-2"><MessageSquare size={12} /> {lang === 'ru' ? 'Текст: И послушай мои комментарии' : 'Text: And listen to my comments'}</span>
-                <span className="px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 rounded-full text-purple-400 text-xs flex items-center gap-2"><Music size={12} /> {lang === 'ru' ? 'Аудио: voice_note.mp3' : 'Audio: voice_note.mp3'}</span>
+                <span className="px-3 py-1.5 bg-info-500/10 border border-info-500/20 rounded-md text-info-400 text-xs flex items-center gap-2"><MessageSquare size={12} /> {lang === 'ru' ? 'Текст: Посмотри на этот график' : 'Text: Look at this chart'}</span>
+                <span className="px-3 py-1.5 bg-accent-500/10 border border-accent-500/20 rounded-md text-accent-400 text-xs flex items-center gap-2"><ImageIcon size={12} /> {lang === 'ru' ? 'Картинка: sales_2024.png' : 'Image: sales_2024.png'}</span>
+                <span className="px-3 py-1.5 bg-info-500/10 border border-info-500/20 rounded-md text-info-400 text-xs flex items-center gap-2"><MessageSquare size={12} /> {lang === 'ru' ? 'Текст: И послушай мои комментарии' : 'Text: And listen to my comments'}</span>
+                <span className="px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 rounded-md text-purple-400 text-xs flex items-center gap-2"><Music size={12} /> {lang === 'ru' ? 'Аудио: voice_note.mp3' : 'Audio: voice_note.mp3'}</span>
              </div>
              <p className="text-neutral-400 italic text-sm mt-4">
                 {lang === 'ru' 

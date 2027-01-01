@@ -23,6 +23,54 @@ Russian mirror: [`DESIGN_FORKS.ru.md`](DESIGN_FORKS.ru.md).
 
 ---
 
+## Current direction — Omarchy (owner's decision, 2027-01-01)
+
+The owner named [Omarchy](https://omarchy.org/) as an important design reference: the site should move
+closer to its aesthetics. This sets the direction for Forks 1–4 and 6. The exact values below are the
+agent's first pass and stay open.
+
+| Trait of Omarchy | Where it comes from | On our site |
+|---|---|---|
+| Square corners | `cornerRadius: 0` in `shell/Commons/Style.qml` | all `--radius-*` tokens are `0`; `rounded-full` only for status dots and avatars |
+| One monospace face | JetBrains Mono is the system font (manual, "Fonts") | interface, headings, meta and terminal; theory and task text stay IBM Plex Sans |
+| Tokyo Night palette | `themes/tokyo-night/colors.toml` | surfaces, neutral ramp, terminal |
+| One green accent | omarchy.org | accent ramp `#9ece6a` |
+| Flat fills, 1 px lines | `normalBorderWidth: 1` | no glows, gradients or card shadows in the shell, room page, professions and skills matrix |
+| Selected = quiet fill | `selected-fill-alpha: 0.18`, no border | sidebar row: fill plus an accent icon |
+
+**Deliberately not copied:** the pixel logo and the pixel field on the home page (their brand, and decoration
+under our Anti-Vibecode gate), and monospace for long prose (slow to read in Russian).
+
+**Still open:** a theme switcher with several palettes, as in Omarchy; the page structure from Fork 6.
+
+**Previous dark surfaces (until 2027-01-01), ready to paste.** Also remove the `--color-neutral-*` and
+`--radius-*` lines from `@theme`; Tailwind's defaults return.
+
+```css
+--color-base: #121211;
+--color-deep: #0e0e0d;
+--color-card-dark: #171715;
+--color-card: #1c1b19;
+--color-input: #1a1917;
+--color-muted: #2d2b28;
+--color-heading: #d4d4d4;
+--color-border-card: #2b2926;
+--color-border-subtle: #302e2b;
+--color-border-emphasis: #393733;
+--background: #121211;
+--foreground: #e6e2da;
+--card: #1c1b19;
+--card-foreground: #e6e2da;
+--primary: #e6e2da;
+--primary-foreground: #121211;
+--muted: #2d2b28;
+--muted-foreground: #8f8a82;
+--border: #302e2b;
+--radius-card: 0.875rem;
+```
+
+---
+
 ## Fork 1 — Terminal design
 
 **Context.** `src/components/Terminal.tsx` is a core design element, currently rendered in
@@ -45,7 +93,26 @@ terminal on light UI too. Any new preset must preserve this.
 > judging a font) plus a palette terminal that exercises `dir`/`link`/`warn`, and emits a
 > paste-ready token block. Judge a preset on real output, not on hex values.
 
-### Current pick — Ubuntu GNOME Terminal, aubergine (2026-07-17; restored 2026-07-21)
+### Current pick — Tokyo Night, as in Omarchy (since 2027-01-01)
+
+Part of the Omarchy direction above. One palette and one typeface with the interface; the header has a
+title and no window buttons. Size went 14px → 13px because JetBrains Mono is wider than Ubuntu Mono.
+
+```css
+--color-term-bg: #0e0e14;
+--color-term-head: #13141c;
+--color-term-line: #414868;
+--color-term-text: #c0caf5;
+--color-term-dim: #7a82a8;
+--color-term-prompt: #9ece6a;
+--color-term-red: #f7768e;
+--color-term-blue: #7aa2f7;
+--color-term-cyan: #0db9d7;
+--color-term-yellow: #e0af68;
+--font-term: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+```
+
+### Previous pick — Ubuntu GNOME Terminal, aubergine (2026-07-17 … 2027-01-01)
 
 Adopted from an owner-supplied reference screenshot: GNOME Terminal on Ubuntu, Unity-era.
 Aubergine background + Tango ANSI palette + Ubuntu Mono. **History note:** on 2026-07-21 the
@@ -152,7 +219,9 @@ blue. Two of the most likely, pre-converted to our token names:
 
 Two independent picks that interact: the **site** typeface and the **terminal** typeface.
 
-### 2a — Site typeface. Current pick: IBM Plex Sans (since 2026-07-16)
+### 2a — Site typeface. Current pick: JetBrains Mono for the interface, IBM Plex Sans for reading (since 2027-01-01)
+
+*Until 2027-01-01 both roles were IBM Plex Sans; to go back, point `--font-ui` at `--font-plex-sans`.*
 
 Loaded in `src/app/[lang]/layout.tsx` via `next/font/google`, subsets `latin`+`cyrillic`, weights
 400–700, exposed as `--font-plex-sans` and mapped in `globals.css` onto `--font-ui` and
@@ -160,22 +229,25 @@ Loaded in `src/app/[lang]/layout.tsx` via `next/font/google`, subsets `latin`+`c
 
 | Option | State | Note |
 |---|---|---|
-| **IBM Plex Sans** | current | Neutral, technical, excellent Cyrillic. Reading + UI share one family. |
+| **JetBrains Mono (UI) + IBM Plex Sans (reading)** | current | Omarchy direction; has Cyrillic. Wider glyphs: the sidebar grew 208 → 232px. |
+| IBM Plex Sans for both | previous | Neutral, technical, excellent Cyrillic. Reading + UI share one family. |
 | Inter | alternative | More neutral still; weaker character. |
 | Ubuntu Sans | alternative | Would pair the site with the terminal — coherent, but commits the whole platform to the Ubuntu look, not just the terminal. |
 | Split UI/reading | unexplored | `--font-ui` and `--font-reading` are separate tokens on purpose — a serif reading face is still possible without touching UI chrome. TechPolicy.Press (below) is the inverse split worth knowing: serif for the display headline, a light sans for reading. |
 | Lexend 300 (reading) + Libre Baskerville 700 (display) | blocked — no Cyrillic | Owner sent [TechPolicy.Press](https://www.techpolicy.press/can-democracy-survive-artificial-general-intelligence/) on 2026-09-05 (captures: `design-refs/techpolicy-article.jpg`, `design-refs/techpolicy-body.jpg`). Measured in the DOM: article body **Lexend 300, 16 px / 28 px** (line-height 1.75), reading column ~746 px; H1 **Libre Baskerville 700, 32 px**; subheads Lexend 700, 26.6 px; nav and bylines Lexend 400 at 12–14 px. Roboto is declared in the CSS but never used. Reads airy and calm — the light weight and generous leading do the work. **Not usable as our site face:** on Google Fonts Lexend ships `latin`, `latin-ext`, `vietnamese` only and Libre Baskerville ships `latin`, `latin-ext` only — on a RU-default platform every Russian glyph would fall back to a system face. What transfers is the rhythm, not the family: try `IBM Plex Sans` 300 for theory paragraphs with `line-height: 1.75` before looking for another Cyrillic-capable light sans (candidates: Golos Text, PT Sans, Manrope — all with Cyrillic). |
 
-### 2b — Terminal typeface. Current pick: Ubuntu Mono (since 2026-07-17)
+### 2b — Terminal typeface. Current pick: JetBrains Mono (since 2027-01-01)
+
+*Ubuntu Mono is no longer loaded in `layout.tsx`; every preset that names `--font-ubuntu-mono` needs it loaded again.*
 
 Loaded via `next/font/google`, subsets `latin`+`cyrillic` (**required** — terminal comments are
 authored in RU too), exposed as `--font-ubuntu-mono` → `--font-term` → `font-term` utility.
 
 | Option | State | Note |
 |---|---|---|
-| **Ubuntu Mono** | current | Authentic to the Ubuntu look; narrow glyphs. |
+| Ubuntu Mono | previous | Authentic to the Ubuntu look; narrow glyphs. |
 | IBM Plex Mono | alternative | **Would unify typography** — same family as the site typeface. The strongest contender if the Ubuntu look is dropped. |
-| JetBrains Mono | alternative | Wider, very legible, good Cyrillic; more "IDE" than "terminal". |
+| **JetBrains Mono** | current | Wider, very legible, good Cyrillic; more "IDE" than "terminal". |
 | Fira Code / Cascadia Code | unexplored | Ligatures — likely noise for short teaching snippets. |
 | system `ui-monospace` | alternative | Zero network cost; look varies per OS, which hurts a design element meant to be consistent. |
 
@@ -194,7 +266,11 @@ text will look mis-scaled.
 **Context.** Opened and resolved 2026-07-21 by the owner: the emerald-vs-aubergine clash (Fork 1)
 was to be fixed by re-coloring the **headings and similar accents**, not the terminal.
 
-### Current pick — light gray (since 2026-07-21)
+### Current pick — Tokyo Night light foreground (since 2027-01-01)
+
+`--color-heading: #c0caf5` on dark UI; light UI keeps `#3f3f46`. The rule is the same: headings are not the accent.
+
+### Previous pick — light gray (2026-07-21 … 2027-01-01)
 
 ```css
 --color-heading: #d4d4d4;   /* @theme — dark UI */
@@ -251,7 +327,29 @@ migrated to a semantic ramp, so this fork is now a token edit rather than a repo
 `src/__tests__/design-tokens.test.ts`, which fails `check-all` if a literal palette name comes
 back.
 
-### Current pick — emerald (unchanged since the project start)
+### Current pick — Tokyo Night green (since 2027-01-01)
+
+```css
+/* @theme */
+--color-accent-100: #e4f3d4;
+--color-accent-200: #cbe8ae;
+--color-accent-300: #b4dc8a;
+--color-accent-400: #9ece6a;
+--color-accent-500: #9ece6a;
+--color-accent-600: #7fae4f;
+--color-accent-950: #172110;
+
+/* [data-theme="saas"] */
+--color-accent-100: #e4f3d4;
+--color-accent-200: #2c4512;
+--color-accent-300: #385817;
+--color-accent-400: #44691d;
+--color-accent-500: #4b7420;
+--color-accent-600: #44691d;
+--color-accent-950: #f1f8e9;
+```
+
+### Previous pick — emerald (project start … 2027-01-01)
 
 ```css
 /* @theme — dark UI */

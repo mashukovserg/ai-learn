@@ -73,9 +73,9 @@ export default function DashboardContinue({ lang, labels }: { lang: Lang; labels
                     <span>{labels.pathProgress}</span>
                     <span>{percent}%</span>
                   </div>
-                  <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-muted rounded-md overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-accent-400 to-lime-300 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-accent-400 to-lime-300 rounded-md transition-all duration-500"
                       style={{ width: `${percent}%` }}
                     />
                   </div>

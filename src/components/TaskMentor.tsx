@@ -53,7 +53,7 @@ export default function TaskMentor({
 
   return (
     <div className={`bg-card-dark border rounded-xl overflow-hidden mb-4 transition-all duration-500 ${
-      completed ? 'border-accent-500/30 shadow-[0_0_20px_rgba(16,185,129,0.05)]' : 'border-border-card'
+      completed ? 'border-accent-500/30' : 'border-border-card'
     }`}>
       {image && <div className="px-4 pt-4"><TaskIllustration image={image} /></div>}
       {/* Header */}
@@ -167,7 +167,7 @@ export default function TaskMentor({
               className="bg-accent-500/[0.03] border border-accent-500/10 rounded-xl p-5"
             >
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-accent-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                <div className="w-1.5 h-1.5 rounded-full bg-accent-500" />
                 <span className="text-[10px] font-bold text-accent-500 uppercase tracking-widest">
                   {lang === 'ru' ? 'Инсайт' : 'Insight'}
                 </span>
