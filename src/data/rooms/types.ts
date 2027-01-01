@@ -9,6 +9,8 @@ export type TaskCountByType = Partial<Record<Task['type'], number>>;
 
 export interface LocalizedRoomMetadata {
   id: string;
+  /** Date the room first appeared in the catalog, `YYYY-MM-DD`. Drives "Newest first". */
+  addedAt: string;
   title: LocalizedString;
   description: LocalizedString;
   category: LocalizedString;

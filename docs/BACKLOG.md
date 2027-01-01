@@ -4,6 +4,7 @@
 
 ## Completed (2027-01-01 — by Claude Code)
 
+- [x] **Room catalog: "Newest first" order.** New `addedAt` field on every room (dates taken from git history), an Order select in the filter panel, and the date on each card while this order is on. (by Claude Code)
 - [x] **New room `ai-operating-systems` — Operating Systems for AI Agents / «Операционные системы для ИИ-агентов» (owner's request: content on operating systems for AI, e.g. Omarchy).** (by Claude Code)
   1. Format and placement are the agent's choice, not the owner's: a room rather than a chapter, because no existing room covers the OS layer; `agentic-systems` path, between `mcp-tool-ecosystems` and `agentic-swarm-management`.
   2. Six chapters: whose rights the agent uses; Omarchy; local models in a container; the price of convenience (no-ask launch, passwordless sudo, snapshots that skip `/home`); Windows agent workspace and MXC; AIOS. 11 tasks across 7 types, three of them exact-term inputs.
