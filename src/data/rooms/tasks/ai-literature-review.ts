@@ -408,8 +408,8 @@ export const aiLiteratureReviewTasks: LocalizedTask[] = [
     id: 12,
     type: 'multiple-choice',
     question: {
-      ru: 'На какой стадии систематического обзора сегодня сосредоточен почти весь ИИ?',
-      en: 'Which stage of the systematic review concentrates nearly all the AI today?',
+      ru: 'Какой стадии систематического обзора посвящён почти весь ИИ в инструментах, которые разобрали Bolaños et al. в 2024 году?',
+      en: 'Which stage of the systematic review gets nearly all the AI in the tools examined by Bolaños et al. in 2024?',
     },
     options: [
       { ru: 'Планирование: модели формулируют исследовательские вопросы', en: 'Planning: models formulate the research questions' },
@@ -720,5 +720,60 @@ export const aiLiteratureReviewTasks: LocalizedTask[] = [
       ],
       passingScore: 70,
     },
+  },
+  {
+    id: 21,
+    type: 'categorize',
+    question: { ru: 'Какой стадии обзора помогает каждый открытый проект?', en: 'Which stage of the review does each open project help with?' },
+    answer: '',
+    explanation: { ru: 'arxiv-mcp-server ищет статьи. ASReview LAB и MetaScreener отбирают записи. PaperQA2 и zotero-mcp работают с текстами, которые вы уже собрали.', en: 'arxiv-mcp-server finds papers. ASReview LAB and MetaScreener screen records. PaperQA2 and zotero-mcp work with texts you have already collected.' },
+    categorize: {
+      items: [{ ru: 'arxiv-mcp-server', en: 'arxiv-mcp-server' }, { ru: 'ASReview LAB', en: 'ASReview LAB' }, { ru: 'MetaScreener', en: 'MetaScreener' }, { ru: 'PaperQA2', en: 'PaperQA2' }, { ru: 'zotero-mcp', en: 'zotero-mcp' }],
+      buckets: [{ ru: 'Поиск', en: 'Search' }, { ru: 'Скрининг', en: 'Screening' }, { ru: 'Чтение своих статей', en: 'Reading your own papers' }],
+      correctMapping: {
+        'arxiv-mcp-server': 'Search',
+        'ASReview LAB': 'Screening',
+        'MetaScreener': 'Screening',
+        'PaperQA2': 'Reading your own papers',
+        'zotero-mcp': 'Reading your own papers',
+      },
+    },
+  },
+  {
+    id: 22,
+    type: 'input',
+    question: { ru: 'Как называется открытый реестр, у которого можно спросить, какая статья на самом деле стоит за DOI?', en: 'What is the name of the open registry you can ask which paper really sits behind a DOI?' },
+    answer: ['Crossref', 'crossref.org', 'api.crossref.org', 'кроссреф'],
+    explanation: { ru: 'Crossref возвращает название, авторов и год по DOI. Эти поля сравнивают с тем, что написала модель.', en: 'Crossref returns the title, authors and year for a DOI. You compare these fields with what the model wrote.' },
+  },
+  {
+    id: 23,
+    type: 'multiple-choice',
+    question: { ru: 'DOI из ссылки открывается, но ведёт к статье с другим названием, автором и годом. Что это значит?', en: 'The DOI in a reference opens but leads to a paper with a different title, author and year. What does it mean?' },
+    options: [
+      { ru: 'Ссылка ошибочная: её нельзя переносить в список, пока вы не найдёте нужную работу', en: 'The reference is wrong: it must not go into the list until you find the intended work' },
+      { ru: 'Ссылка верная: раз DOI открывается, работа существует', en: 'The reference is correct: the DOI opens, so the work exists' },
+      { ru: 'Статья отозвана, и DOI передали другой работе', en: 'The paper was retracted and its DOI was given to another work' },
+    ],
+    answer: { ru: 'Ссылка ошибочная: её нельзя переносить в список, пока вы не найдёте нужную работу', en: 'The reference is wrong: it must not go into the list until you find the intended work' },
+    explanation: { ru: 'Открытая страница доказывает только то, что существует какая-то статья. Проверять нужно совпадение полей: название, автор, год.', en: 'A page that opens only proves that some paper exists. What you check is whether the fields match: title, author, year.' },
+  },
+  {
+    id: 24,
+    type: 'multiple-select',
+    question: { ru: 'ИИ подсказывал вам решения при скрининге. Что, согласно позиции Cochrane и партнёров, нужно указать в отчёте? Выберите все верные.', en: 'AI suggested decisions to you during screening. What should the report state, according to Cochrane and its partners? Select all that apply.' },
+    options: [
+      { ru: 'Название инструмента, его версию и даты использования', en: 'The name of the tool, its version and the dates of use' },
+      { ru: 'Для чего использовали ИИ и на каких стадиях', en: 'What AI was used for and at which stages' },
+      { ru: 'Почему инструменту можно доверять в этой задаче', en: 'Why the tool can be trusted with this task' },
+      { ru: 'Число звёзд проекта на GitHub', en: 'The number of stars the project has on GitHub' },
+      { ru: 'Ничего: за решения ИИ отвечает его разработчик', en: 'Nothing: the developer answers for the AI’s decisions' },
+    ],
+    answer: [
+      { ru: 'Название инструмента, его версию и даты использования', en: 'The name of the tool, its version and the dates of use' },
+      { ru: 'Для чего использовали ИИ и на каких стадиях', en: 'What AI was used for and at which stages' },
+      { ru: 'Почему инструменту можно доверять в этой задаче', en: 'Why the tool can be trusted with this task' },
+    ],
+    explanation: { ru: 'Читатель должен понять, чем пользовались, где и почему этому можно верить. Звёзды показывают популярность. Отвечает за обзор автор, а не разработчик.', en: 'The reader must understand what was used, where, and why it can be trusted. Stars show popularity. The author answers for the review, not the developer.' },
   },
 ];

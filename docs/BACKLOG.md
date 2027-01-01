@@ -10,6 +10,12 @@
   3. Sources read: Omarchy manual at tag v4.6.3, pages [17-ai](https://github.com/omacom/omarchy/blob/v4.6.3/manual/17-ai.md), 47-system-snapshots, 48-security; `bin/omarchy-agent`; PR omacom/omarchy#7001; the omarchy.org 4.6 announcement; Microsoft Support "Experimental Agentic Features" (dated edits Oct–Dec 2025); Windows Developer Blog on MXC (2026-10-07); Mei et al., AIOS, arXiv:2403.16971v5 (§2, §3.3–3.8, §4.1, §4.3). Omarchy was not installed or run. Checks: `check-all` green (3074); browser: both locales render, 258–401 words per chapter, input tasks accepted in RU, no overflow at 375 px.
   4. Left out for lack of a primary source: "Omarchy 4 was built almost entirely by agents" and a third-party audit.
 - [ ] **`ai-operating-systems`: recheck the dated facts** — Omarchy ships several releases a month, the agent workspace page dates from December 2025, and the MXC MicroVM backend was experimental in October 2026. (logged 2027-01-01)
+- [x] **`ai-literature-review`: new tools from GitHub (owner request, 2027-01-02).** (by Claude Code)
+  1. New chapter "What Is on GitHub: Tools by Stage": six projects, how to choose, what the authors do not promise. The citation chapter gained the Nature estimate and a DOI check through Crossref, the trust chapter gained the position of Cochrane and partners. Tasks 21–24; question 12 now names its 2024 data.
+  2. Sources: [Nature, 23.12.2026](https://doi.org/10.1038/s41586-026-11457-9) (abstract), [Delgado-Chaves et al. 2025](https://doi.org/10.1073/pnas.2411962122) (abstract), [Flemyng et al. 2025](https://doi.org/10.11124/JBIES-25-00480), README: [ASReview](https://github.com/asreview/asreview), [MetaScreener](https://github.com/ChaokunHong/MetaScreener), [PaperQA2](https://github.com/Future-House/paper-qa), [zotero-mcp](https://github.com/54yyyu/zotero-mcp), [arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server), [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills), [catalogue](https://github.com/brycewang-stanford/lit-review-agent-tools).
+  3. Left out: `paper-search-mcp`, because it can download through Sci-Hub.
+  4. Checked: `check-all` (3101 tests); browser, RU and EN, 375 px. The tools were not run, the Crossref command was.
+- [ ] `ai-literature-review`: re-check the project table every six months (licence, last change, stars).
 
 ## Completed (2027-01-01, design — by Claude Code)
 

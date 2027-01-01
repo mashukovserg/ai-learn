@@ -10,6 +10,12 @@
   3. Прочитанные источники: руководство Omarchy на теге v4.6.3, страницы [17-ai](https://github.com/omacom/omarchy/blob/v4.6.3/manual/17-ai.md), 47-system-snapshots, 48-security; `bin/omarchy-agent`; PR omacom/omarchy#7001; анонс 4.6 на omarchy.org; Microsoft Support «Experimental Agentic Features» (датированные правки — октябрь–декабрь 2025); блог Windows Developer о MXC (07.10.2026); Mei et al., AIOS, arXiv:2403.16971v5 (§2, §3.3–3.8, §4.1, §4.3). Omarchy не устанавливали и не запускали. Проверки: `check-all` зелёный (3074); браузер: обе локали открываются, 258–401 слово на главу, задания с вводом приняты в RU, на 375 px нет горизонтальной прокрутки.
   4. Не вошло, потому что нет первоисточника: «Omarchy 4 почти целиком написан агентами» и сторонний аудит.
 - [ ] **`ai-operating-systems`: перепроверить датированные факты** — Omarchy выпускает несколько версий в месяц, страница о рабочем пространстве агента датирована декабрём 2025 года, а MicroVM в MXC в октябре 2026 года была экспериментальной. (записано 2027-01-01)
+- [x] **`ai-literature-review`: новые инструменты с GitHub (просьба владельца, 02.01.2027).** (by Claude Code)
+  1. Новая глава «Что лежит на GitHub: инструменты по стадиям»: шесть проектов, как выбирать, чего не обещают авторы. В главу о ссылках добавлены оценка Nature и проверка DOI через Crossref, в главу о доверии — позиция Cochrane и партнёров. Задания 21–24; вопрос 12 теперь прямо говорит о данных 2024 года.
+  2. Источники: [Nature, 23.12.2026](https://doi.org/10.1038/s41586-026-11457-9) (аннотация), [Delgado-Chaves et al. 2025](https://doi.org/10.1073/pnas.2411962122) (аннотация), [Flemyng et al. 2025](https://doi.org/10.11124/JBIES-25-00480), README: [ASReview](https://github.com/asreview/asreview), [MetaScreener](https://github.com/ChaokunHong/MetaScreener), [PaperQA2](https://github.com/Future-House/paper-qa), [zotero-mcp](https://github.com/54yyyu/zotero-mcp), [arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server), [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills), [каталог](https://github.com/brycewang-stanford/lit-review-agent-tools).
+  3. Не вошло: `paper-search-mcp`, потому что он умеет скачивать через Sci-Hub.
+  4. Проверено: `check-all` (3101 тест); браузер, RU и EN, 375 px. Инструменты не запускались, команда Crossref выполнена.
+- [ ] `ai-literature-review`: раз в полгода перепроверять таблицу проектов (лицензия, дата изменений, звёзды).
 
 ## Завершено (2027-01-01, дизайн — Claude Code)
 
