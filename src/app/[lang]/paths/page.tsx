@@ -56,7 +56,7 @@ export default async function PathsPage(props: {
                 {path.unlocked ? (
                   <Link
                     href={`/${lang}/paths/${path.id}`}
-                    className="px-5 py-2 bg-accent-300 text-accent-950 text-sm font-semibold rounded-md flex items-center gap-2 hover:bg-accent-200 transition-colors shadow-[0_0_0_1px_rgba(16,185,129,0.35),0_10px_24px_-12px_rgba(52,211,153,0.45)]"
+                    className="px-5 py-2 bg-accent-300 text-accent-950 text-sm font-semibold rounded-md flex items-center gap-2 hover:bg-accent-200 transition-colors"
                   >
                     {lang === 'ru' ? 'Начать путь' : 'Start Path'} <ArrowRight size={16} />
                   </Link>

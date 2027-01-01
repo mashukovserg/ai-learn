@@ -17,7 +17,7 @@ export default function AppShell({
     <AuthProvider>
       <div
         className="min-h-screen md:grid md:transition-[grid-template-columns] md:duration-300 md:ease-out md:[grid-template-columns:var(--sidebar-w)_minmax(0,1fr)]"
-        style={{ "--sidebar-w": sidebarCollapsed ? "64px" : "208px" } as React.CSSProperties}
+        style={{ "--sidebar-w": sidebarCollapsed ? "64px" : "232px" } as React.CSSProperties}
       >
         {/* Mobile drawer backdrop */}
         {mobileOpen && (

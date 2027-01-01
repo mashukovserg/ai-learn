@@ -4,8 +4,8 @@ import React from 'react';
 
 /**
  * A styled terminal window used inside theory chapters to show a concrete
- * command sequence. Styled after GNOME Terminal on Ubuntu: aubergine
- * background, Tango ANSI palette, Ubuntu Mono. Intentionally dark in BOTH
+ * command sequence. Styled after an Omarchy terminal window: Tokyo
+ * Night palette, JetBrains Mono, square hairline frame, no window buttons. Intentionally dark in BOTH
  * themes (see the --color-term-* tokens in globals.css, which are NOT
  * overridden in the [data-theme="saas"] block) — a terminal stays a terminal
  * on light UI.
@@ -45,13 +45,10 @@ export default function Terminal({
 }) {
   return (
     <div
-      className={`rounded-xl overflow-hidden border border-term-line my-4 font-term text-[14px] leading-relaxed ${className}`}
+      className={`rounded-xl overflow-hidden border border-term-line my-4 font-term text-[13px] leading-relaxed ${className}`}
     >
       <div className="flex items-center gap-2 px-4 py-2.5 bg-term-head border-b border-term-line">
-        <span className="w-3 h-3 rounded-full bg-term-dim" />
-        <span className="w-3 h-3 rounded-full bg-term-dim" />
-        <span className="w-3 h-3 rounded-full bg-term-dim" />
-        <span className="ml-2 text-xs text-term-dim">{title}</span>
+        <span className="text-xs text-term-dim">{title}</span>
       </div>
       <div className="bg-term-bg text-term-text px-4 py-4 overflow-x-auto whitespace-pre">
         {lines.map((line, i) =>

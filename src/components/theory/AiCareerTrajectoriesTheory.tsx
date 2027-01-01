@@ -671,7 +671,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
 
   return (
     <div className="not-prose space-y-8">
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-neutral-500 font-mono mb-5">
           {currentLang === 'ru' ? 'Глава 1' : 'Chapter 1'}
         </p>
@@ -708,7 +708,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <div className="max-w-3xl">
           <p className="text-xs md:text-sm uppercase tracking-[0.35em] text-neutral-500 font-mono mb-4">
             {currentLang === 'ru' ? 'Карта карьеры' : 'Career Roadmap'}
@@ -751,7 +751,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
           })}
         </div>
 
-        <div className="mt-8 rounded-[1.5rem] border border-border-card bg-card p-5 md:p-6">
+        <div className="mt-8 rounded-2xl border border-border-card bg-card p-5 md:p-6">
           <h3 className="text-lg md:text-xl text-neutral-100 font-semibold mb-2">{text(roadmap.title, currentLang)}</h3>
           <p className="text-neutral-400 leading-relaxed">{text(roadmap.subtitle, currentLang)}</p>
         </div>
@@ -770,7 +770,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
                   <span className="text-sm font-mono text-neutral-500 mt-2">{text(stage.years, currentLang)}</span>
                 </div>
 
-                <div className="rounded-[1.5rem] border border-border-card bg-card p-5 md:p-6">
+                <div className="rounded-2xl border border-border-card bg-card p-5 md:p-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <p className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-500 mb-2 md:hidden">
@@ -796,7 +796,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {stage.chips.map((chip) => (
-                      <span key={text(chip.label, currentLang)} className={`px-3 py-1 rounded-full text-sm font-medium ${CHIP_STYLES[chip.tone]}`}>
+                      <span key={text(chip.label, currentLang)} className={`px-3 py-1 rounded-md text-sm font-medium ${CHIP_STYLES[chip.tone]}`}>
                         {text(chip.label, currentLang)}
                       </span>
                     ))}
@@ -818,7 +818,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-neutral-500 font-mono mb-5">
           {currentLang === 'ru' ? 'Глава 2' : 'Chapter 2'}
         </p>
@@ -855,16 +855,16 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-neutral-500 font-mono mb-5">
           {text(roadmap.branchesTitle, currentLang)}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {roadmap.branches.map((branch) => (
-            <article key={text(branch.title, currentLang)} className="rounded-[1.35rem] border border-border-card bg-base p-5">
+            <article key={text(branch.title, currentLang)} className="rounded-2xl border border-border-card bg-base p-5">
               <h3 className="text-2xl font-medium text-neutral-100 mb-3">{text(branch.title, currentLang)}</h3>
               <p className="text-neutral-400 leading-relaxed mb-4">{text(branch.body, currentLang)}</p>
-              <span className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${CHIP_STYLES[branch.badge.tone]}`}>
+              <span className={`inline-flex px-3 py-1 rounded-md text-sm font-medium ${CHIP_STYLES[branch.badge.tone]}`}>
                 {text(branch.badge.label, currentLang)}
               </span>
             </article>
@@ -872,7 +872,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-neutral-500 font-mono mb-5">
           {currentLang === 'ru' ? 'Глава 3' : 'Chapter 3'}
         </p>
@@ -909,20 +909,20 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-neutral-500 font-mono mb-5">
           {currentLang === 'ru' ? 'Как выбрать свой путь' : 'How to choose your lane'}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {DECISION_CARDS.map((card) => (
-            <article key={text(card.title, currentLang)} className="rounded-[1.35rem] border border-border-card bg-base p-5">
+            <article key={text(card.title, currentLang)} className="rounded-2xl border border-border-card bg-base p-5">
               <h3 className="text-lg font-medium text-neutral-100 mb-3">{text(card.title, currentLang)}</h3>
               <p className="text-sm text-neutral-400 leading-relaxed">{text(card.body, currentLang)}</p>
             </article>
           ))}
         </div>
       </section>
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-neutral-500 font-mono mb-5">
           {currentLang === 'ru' ? 'Глава 4' : 'Chapter 4'}
         </p>
@@ -959,7 +959,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-neutral-500 font-mono mb-5">
           {currentLang === 'ru' ? 'Глава 5' : 'Chapter 5'}
         </p>
@@ -996,7 +996,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
         </div>
       </section>
 
-      <section className="bg-card-dark border border-border-card rounded-[1.75rem] p-6 md:p-8">
+      <section className="bg-card-dark border border-border-card rounded-2xl p-6 md:p-8">
         <h2 className="text-2xl md:text-3xl font-semibold text-heading leading-snug mb-4">
           {currentLang === 'ru' ? 'Источники' : 'Sources'}
         </h2>
@@ -1005,7 +1005,7 @@ export default function AiCareerTrajectoriesTheory({ lang }: { lang: string }) {
             ? 'Все числа, цитаты и названные документы в этой комнате опираются на источники ниже; ссылки проверены 26.08.2026. Уровни, годы и названия ролей в карте карьеры — обобщение практики, а не выдержка из одной рамки: сверяйте их с рамкой конкретной компании.'
             : 'Every number, quote, and named document in this room rests on the sources below; the links were checked on 2026-08-26. The levels, year ranges, and role names in the career map are a generalisation of common practice rather than an extract from a single framework — check them against the framework of the specific company.'}
         </p>
-        <div className="bg-deep border border-border-subtle rounded-[1.35rem] p-5">
+        <div className="bg-deep border border-border-subtle rounded-2xl p-5">
           <ul className="text-sm text-neutral-400 space-y-3">
             {SOURCES.map((source) => (
               <li key={source.href}>

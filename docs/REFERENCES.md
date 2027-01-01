@@ -4,6 +4,16 @@
 
 ---
 
+## Omarchy — главный референс по дизайну (01.01.2027)
+
+- **Ссылка:** https://omarchy.org/ и https://github.com/omacom/omarchy (назван владельцем 01.01.2027: «хочу чтобы дизайн сайта был ближе к эстетическим решениям Omarchy — это важный референс для нас по дизайну»). Снимки: [`design-refs/omarchy-home.jpg`](design-refs/omarchy-home.jpg), [`design-refs/omarchy-themes.jpg`](design-refs/omarchy-themes.jpg).
+- **Что это:** дистрибутив Linux с цельным рабочим столом: одна палитра, один моноширинный шрифт и прямые углы во всех программах сразу.
+- **Что взять:** прямые углы, JetBrains Mono в интерфейсе, палитру Tokyo Night, один зелёный акцент, линии в 1 px вместо теней, тихую заливку выбранной строки; позже — переключатель палитр.
+- **Что не брать:** пиксельный логотип и пиксельное поле (чужой бренд и декор), моноширинный шрифт для длинного чтения.
+- **Куда записано:** [`DESIGN_FORKS.ru.md`](DESIGN_FORKS.ru.md) → «Текущее направление — Omarchy».
+
+---
+
 ## AI Safety × Philosophy Reading Group — программа чтений
 
 - **Ссылка:** https://docs.google.com/document/d/144LDnZb6ZX8rD4ubHKkI9_XUGTfdpK7gepmAo-ZNv8I (прислана владельцем 07.09.2026)

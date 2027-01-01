@@ -2,6 +2,12 @@
 
 > **Active roadmap:** [`ROADMAP_3M.md`](ROADMAP_3M.md) (2026-05-16 → 2026-08-15) — agents pick work from there first; this file keeps the detailed punch lists and the work log.
 
+## Completed (2027-01-01, design — by Claude Code)
+
+- [x] **Omarchy design direction, first pass (owner's request).** Square corners, JetBrains Mono interface, Tokyo Night surfaces and terminal, one green accent, flat fills. Mostly tokens in `globals.css`; glows and gradients removed from components. Previous presets are kept in `DESIGN_FORKS.md`. (by Claude Code)
+- [ ] **Hydration mismatch on rooms with a reorder task** — seen in dev on `agentic-cli-tools`: the server and the client render the items in a different order. Likely cause: `Math.random()` in the initial state of `TaskTimeline`. Not caused by the design pass. (logged 2027-01-01)
+- [ ] **Design follow-ups:** palette switcher; page structure (Fork 6) in the Omarchy direction. (logged 2027-01-01)
+
 ## Completed (2026-12-29 — by Claude Code)
 
 - [x] **`ai-security` — new Chapter 6 "Stealing the Model Itself", built on the Gemini 4 code theft.** The owner pasted a news item and asked to add it where relevant. (by Claude Code)

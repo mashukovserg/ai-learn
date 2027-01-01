@@ -76,7 +76,7 @@ export default function TaskScenario({
 
   return (
     <div className={`bg-card-dark border rounded-xl overflow-hidden mb-4 transition-all duration-500 ${
-      completed ? 'border-accent-500/30 shadow-[0_0_20px_rgba(16,185,129,0.05)]' : 'border-border-card'
+      completed ? 'border-accent-500/30' : 'border-border-card'
     }`}>
       {image && <div className="px-4 pt-4"><TaskIllustration image={image} /></div>}
       {/* Header */}
@@ -188,7 +188,7 @@ export default function TaskScenario({
                       {selected.score}/100
                     </span>
                   </div>
-                  <div className="h-1.5 bg-deep rounded-full overflow-hidden border border-border-card">
+                  <div className="h-1.5 bg-deep rounded-md overflow-hidden border border-border-card">
                     <motion.div
                       className={`h-full rounded-full ${getScoreBarColor(selected.score)}`}
                       initial={{ width: 0 }}
@@ -225,7 +225,7 @@ export default function TaskScenario({
               {completed && explanation && (
                 <div className="bg-accent-500/[0.03] border border-accent-500/10 rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-accent-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-accent-500" />
                     <span className="text-[10px] font-bold text-accent-500 uppercase tracking-widest">
                       {lang === 'ru' ? 'Разбор' : 'Analysis'}
                     </span>

@@ -102,7 +102,7 @@ export default function AiAgentsTheory({ lang }: { lang: string }) {
                   : 'Waits for a prompt. Limited by weights knowledge. Has no feedback from reality. Result is text.'}
               </p>
             </div>
-            <div className="bg-card p-6 rounded-2xl border border-accent-500/30 shadow-[0_0_15px_rgba(16,185,129,0.05)]">
+            <div className="bg-card p-6 rounded-2xl border border-accent-500/30">
               <h4 className="text-heading font-bold mb-3 flex items-center gap-2">
                 <Zap size={18} /> {lang === 'ru' ? 'Активный Агент' : 'Active Agent'}
               </h4>

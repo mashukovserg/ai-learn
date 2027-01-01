@@ -30,29 +30,28 @@ export default function AIProfessionCard({ profession }: { profession: Professio
   return (
     <Link
       href={`/${lang}${profession.href}`}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card-dark transition-all duration-300 ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card-dark transition-colors ${
         profession.featured
-          ? 'border-accent-400/60 shadow-[0_0_0_1px_rgba(74,222,128,0.12)]'
-          : 'border-border-card hover:-translate-y-1 hover:border-border-emphasis'
+          ? 'border-accent-400/60'
+          : 'border-border-card hover:border-border-emphasis'
       }`}
     >
       {profession.featured && (
-        <div className="absolute left-5 top-0 z-20 -translate-y-1/2 rounded-full bg-lime-300 px-4 py-1 text-xs font-semibold text-lime-950">
+        <div className="absolute left-0 top-0 z-20 bg-accent-300 px-3 py-1 text-xs font-semibold text-accent-950">
           {lang === 'ru' ? 'Рекомендуемый старт' : 'Recommended start'}
         </div>
       )}
 
-      <div className={`relative h-48 overflow-hidden border-b border-border-card bg-gradient-to-br ${profession.visualClassName}`}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.14),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.08),transparent_24%)]" />
+      <div className="relative h-36 border-b border-border-card bg-base">
         <div className="absolute right-5 top-5">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-full border text-sm font-semibold ${progressTone(profession.progress)}`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-md border text-sm font-semibold ${progressTone(profession.progress)}`}>
             {profession.progress}%
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 px-6 pb-6 pt-10">
           <div className="flex items-end justify-between gap-4">
-            <div className={`rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm ${profession.iconColorClass}`}>
-              <Icon size={44} strokeWidth={1.8} />
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-accent-300">
+              <Icon size={32} strokeWidth={1.8} />
             </div>
             <ArrowUpRight className="text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white/70" size={20} />
           </div>
@@ -66,7 +65,7 @@ export default function AIProfessionCard({ profession }: { profession: Professio
           <span>{profession.progress}%</span>
         </div>
 
-        <h3 className="mb-2 text-[1.65rem] leading-tight font-semibold text-neutral-100 transition-colors group-hover:text-white">
+        <h3 className="mb-2 text-xl leading-tight font-semibold text-neutral-100 transition-colors group-hover:text-white">
           {profession.title[lang]}
         </h3>
 
@@ -78,7 +77,7 @@ export default function AIProfessionCard({ profession }: { profession: Professio
           {profession.highlights.map((highlight) => (
             <span
               key={highlight[lang]}
-              className="rounded-full border border-border-subtle bg-base px-3 py-1 text-xs font-medium text-neutral-300"
+              className="rounded-md border border-border-subtle bg-base px-3 py-1 text-xs font-medium text-neutral-300"
             >
               {highlight[lang]}
             </span>

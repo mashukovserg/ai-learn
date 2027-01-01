@@ -623,27 +623,27 @@ export default function LlmLandscapeTheory({ lang }: { lang: string }) {
         </h2>
         <div className="grid grid-cols-1 gap-3 text-sm">
           <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">1</span>
+            <span className="w-5 h-5 rounded-md bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">1</span>
             <p className="text-neutral-300">{lang === 'ru' ? 'Классифицируйте workload по целям: качество, latency, цена.' : 'Classify workloads by objective: quality, latency, and cost.'}</p>
           </div>
           <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">2</span>
+            <span className="w-5 h-5 rounded-md bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">2</span>
             <p className="text-neutral-300">{lang === 'ru' ? 'Опишите классы данных и требования к data residency.' : 'Map data classes and residency requirements.'}</p>
           </div>
           <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">3</span>
+            <span className="w-5 h-5 rounded-md bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">3</span>
             <p className="text-neutral-300">{lang === 'ru' ? 'Выберите топологию: API, VPC, On-prem или гибрид.' : 'Choose topology: API, VPC, on-prem, or hybrid.'}</p>
           </div>
           <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">4</span>
+            <span className="w-5 h-5 rounded-md bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">4</span>
             <p className="text-neutral-300">{lang === 'ru' ? 'Заранее задайте fallback-модели и план vendor exit.' : 'Define fallback models and a vendor-exit plan in advance.'}</p>
           </div>
           <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">5</span>
+            <span className="w-5 h-5 rounded-md bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">5</span>
             <p className="text-neutral-300">{lang === 'ru' ? 'Поставьте eval-gates: качество, безопасность, комплаенс.' : 'Set evaluation gates for quality, safety, and compliance.'}</p>
           </div>
           <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">6</span>
+            <span className="w-5 h-5 rounded-md bg-accent-500/20 text-accent-300 text-xs flex items-center justify-center mt-0.5">6</span>
             <p className="text-neutral-300">{lang === 'ru' ? 'Считайте полный TCO ежемесячно: инференс + DevOps + комплаенс.' : 'Track full monthly TCO: inference, operations, and compliance.'}</p>
           </div>
         </div>

@@ -66,10 +66,10 @@ export default function CompletionModal({
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="relative w-full max-w-md bg-card-dark border border-border-card rounded-2xl overflow-hidden shadow-2xl shadow-accent-500/10"
+            className="relative w-full max-w-md bg-card-dark border border-border-card rounded-2xl overflow-hidden"
           >
-            {/* Header with gradient */}
-            <div className="h-32 bg-gradient-to-br from-accent-500/20 to-info-500/10 flex items-center justify-center relative overflow-hidden">
+            {/* Header */}
+            <div className="h-32 bg-accent-500/10 flex items-center justify-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-20 pointer-events-none">
                 <Sparkles className="absolute top-4 left-10 text-accent-400 animate-pulse" size={24} />
                 <Sparkles className="absolute bottom-6 right-12 text-info-400 animate-bounce" size={16} />
@@ -78,7 +78,7 @@ export default function CompletionModal({
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', damping: 12, stiffness: 200, delay: 0.2 }}
-                className="bg-card-dark p-4 rounded-full border-4 border-accent-500/30"
+                className="bg-card-dark p-4 rounded-md border-4 border-accent-500/30"
               >
                 <CheckCircle2 className="text-accent-500" size={48} />
               </motion.div>
@@ -113,7 +113,7 @@ export default function CompletionModal({
                   <Link 
                     href={`/${lang}/rooms/${nextRoomId}`}
                     onClick={onClose}
-                    className="flex items-center justify-center gap-2 w-full py-4 bg-accent-500 hover:bg-accent-600 text-black font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
+                    className="flex items-center justify-center gap-2 w-full py-4 bg-accent-500 hover:bg-accent-600 text-black font-bold rounded-xl transition-all"
                   >
                     {lang === 'ru' ? 'Следующая комната' : 'Next Room'}
                     <ArrowRight size={18} />

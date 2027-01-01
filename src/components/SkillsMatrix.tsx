@@ -60,7 +60,7 @@ export default function SkillsMatrix() {
   }, []);
 
   return (
-    <div className="flex flex-col md:flex-row bg-deep border border-border-card rounded-2xl overflow-hidden md:min-h-[600px] shadow-2xl">
+    <div className="flex flex-col md:flex-row bg-deep border border-border-card rounded-2xl overflow-hidden md:min-h-[600px]">
       {/* Role picker: horizontal chip row on mobile, vertical sidebar from md up */}
       <aside className="w-full md:w-[200px] border-b md:border-b-0 md:border-r border-border-card bg-base p-2 md:p-4 flex flex-row md:flex-col gap-1.5 md:gap-2 shrink-0 overflow-x-auto md:overflow-visible">
         <h4 className="hidden md:block text-[10px] font-bold text-neutral-600 uppercase tracking-widest px-3 mb-2">
@@ -80,7 +80,7 @@ export default function SkillsMatrix() {
                   ? 'border'
                   : 'text-neutral-500 hover:text-neutral-300 hover:bg-white/5 border border-transparent'
               }`}
-              style={isActive ? { backgroundColor: rs.bg10, color: rs.text, borderColor: rs.border30, boxShadow: rs.shadow } : undefined}
+              style={isActive ? { backgroundColor: rs.bg10, color: rs.text, borderColor: rs.border30 } : undefined}
             >
               <Icon
                 size={18}
@@ -102,11 +102,6 @@ export default function SkillsMatrix() {
 
       {/* Main Area */}
       <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col relative overflow-hidden">
-        {/* Background glow based on role */}
-        <div
-          className="absolute -top-[10%] -right-[10%] w-[400px] h-[400px] blur-[120px] opacity-20 transition-colors duration-1000 rounded-full"
-          style={{ backgroundColor: role.accentColor }}
-        />
 
         {/* Header */}
         <div className="flex flex-wrap justify-between items-start gap-4 mb-8 lg:mb-12 relative z-10">
@@ -201,7 +196,7 @@ export default function SkillsMatrix() {
                           {Math.round(chartData.find(d => d.name === lastSelectedSkill)?.value || 0)}%
                         </span>
                       </div>
-                      <div className="h-1 bg-black rounded-full overflow-hidden">
+                      <div className="h-1 bg-black rounded-md overflow-hidden">
                         <motion.div
                           className="h-full"
                           style={{ backgroundColor: styles.solid }}
@@ -255,7 +250,7 @@ export default function SkillsMatrix() {
                 </AnimatePresence>
               </div>
 
-              <div className="mt-auto bg-gradient-to-br from-card-dark to-black border border-white/5 rounded-xl p-5">
+              <div className="mt-auto bg-card-dark border border-white/5 rounded-xl p-5">
                 <div className="flex items-center gap-3 mb-3">
                   <div
                     className="w-8 h-8 rounded-lg flex items-center justify-center"
