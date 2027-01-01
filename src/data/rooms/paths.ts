@@ -99,13 +99,15 @@ export const PATHS_METADATA: PathMetadata[] = [
     difficulty: { ru: 'Продвинутый', en: 'Advanced' },
     unlocked: true,
     // What an agent is -> how it searches -> how it turns search into a rigorous
-    // review -> how it reaches tools -> how many agents are coordinated.
+    // review -> how it reaches tools -> what the machine
+    // under it allows -> how many agents are coordinated.
     roomIds: [
       'ai-agents',
       'deep-search-agents',
       'research-ai-era',
       'ai-literature-review',
       'mcp-tool-ecosystems',
+      'ai-operating-systems',
       'agentic-swarm-management',
     ],
   },

@@ -657,6 +657,19 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
     icon: 'Cpu',
   },
   {
+    id: 'ai-operating-systems',
+    title: { ru: 'Операционные системы для ИИ-агентов', en: 'Operating Systems for AI Agents' },
+    description: {
+      ru: 'Что значит «ОС для ИИ» на примере Omarchy, Windows и AIOS: встроенные агенты, локальные модели, права, контейнеры и очередь к модели.',
+      en: 'What an "OS for AI" means, through Omarchy, Windows, and AIOS: built-in agents, local models, rights, containers, and the queue for the model.',
+    },
+    difficulty: 'Intermediate',
+    time: { ru: '30 мин', en: '30m' },
+    category: { ru: 'Агентная разработка', en: 'Agent Coding' },
+    pathIds: ['agentic-systems'],
+    icon: 'Cpu',
+  },
+  {
     id: 'agentic-swarm-management',
     title: { ru: 'Управление агентными роями', en: 'The Agentic Swarm' },
     description: {

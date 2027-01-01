@@ -26,6 +26,7 @@ Last synced with codebase: **2026-05-16**
 ## Platform milestones
 | Date | Milestone |
 |------|-----------|
+| 2027-01-01 | New room `ai-operating-systems` (Intermediate, agentic-systems path, after `mcp-tool-ecosystems`): what "an OS for AI" means through Omarchy 4.6.3, Windows (agent workspace, MXC) and AIOS. 6 bilingual chapters, one genuine capture, 11 tasks across 7 types. Room count 57→58. |
 | 2027-01-01 | Omarchy design direction, first pass: square corners, JetBrains Mono interface, Tokyo Night palette and terminal, one green accent. See `DESIGN_FORKS.md`. |
 | 2026-12-29 | `ai-security` gains Chapter 6 on stealing the model itself: code vs weights, the Gemini 4 code theft, how weights are protected; defense is now Ch. 7. Tasks 15–16 added, 16 total (by Claude Code) |
 | 2026-12-14 | `mcp-tool-ecosystems` Chapter 4 explains how to protect the HTTP transport: TLS, SSH port forwarding, VPN. Tasks 16–18 added, 18 total (by Claude Code) |
