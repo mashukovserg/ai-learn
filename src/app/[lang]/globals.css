@@ -7,12 +7,12 @@
      name: `text-base` paints text in the page background instead of sizing it, and
      `md:text-base` even beats a plain `text-neutral-*` on the same element. Use `bg-base`
      freely; never `text-base` (guarded in src/__tests__/design-tokens.test.ts). */
-  --color-base: #13141c;
-  --color-deep: #0e0e14;
-  --color-card-dark: #16171f;
-  --color-card: #1a1b26;
-  --color-input: #16171f;
-  --color-muted: #24283b;
+  --color-base: #111111;
+  --color-deep: #0a0a0a;
+  --color-card-dark: #171717;
+  --color-card: #1c1c1c;
+  --color-input: #141414;
+  --color-muted: #282828;
 
   /* ============================================================
      ACCENT RAMP — the semantic brand color. Components must use
@@ -20,15 +20,15 @@
      guard in src/__tests__/design-tokens.test.ts enforces this.
      Swapping the whole site accent = editing the values below
      (+ the [data-theme="saas"] overrides). See docs/DESIGN_FORKS.md.
-     Current ramp: Tokyo Night green (#9ece6a), the accent of omarchy.org.
+     Current ramp: Sage, a muted gray-green (owner's pick in green-accent-picker.html).
      ============================================================ */
-  --color-accent-100: #e4f3d4;
-  --color-accent-200: #cbe8ae;
-  --color-accent-300: #b4dc8a;
-  --color-accent-400: #9ece6a;
-  --color-accent-500: #9ece6a;
-  --color-accent-600: #7fae4f;
-  --color-accent-950: #172110;
+  --color-accent-100: #e3ebe4;
+  --color-accent-200: #c3d4c6;
+  --color-accent-300: #9dbaa3;
+  --color-accent-400: #7fa287;
+  --color-accent-500: #7fa287;
+  --color-accent-600: #5f8468;
+  --color-accent-950: #14241a;
 
 
   /* ============================================================
@@ -65,22 +65,22 @@
      accent: chapter headings sat too close to the aubergine terminal.
      Hierarchy is carried by size and weight; the accent stays for interactive
      things (<Term> links, buttons, progress). Flipped for light UI below. */
-  --color-heading: #c0caf5;
+  --color-heading: #e4e4e4;
 
-  /* Neutral ramp — Tokyo Night foregrounds instead of Tailwind's gray, so every
-     existing `text-neutral-*` / `border-neutral-*` follows the palette. */
-  --color-neutral-100: #dbe1ff;
-  --color-neutral-200: #c0caf5;
-  --color-neutral-300: #a9b1d6;
-  --color-neutral-400: #969ec4;
-  --color-neutral-500: #7f87ad;
-  --color-neutral-600: #656d94;
-  --color-neutral-700: #414868;
-  --color-neutral-800: #292e42;
-  --color-neutral-900: #1f2335;
-  --color-neutral-950: #13141c;
+  /* Neutral ramp — pure grays with no hue, tuned for the #111 page: 300–500 pass
+     WCAG AA (4.5:1) as text on every dark surface. */
+  --color-neutral-100: #f0f0f0;
+  --color-neutral-200: #dedede;
+  --color-neutral-300: #c2c2c2;
+  --color-neutral-400: #a6a6a6;
+  --color-neutral-500: #8c8c8c;
+  --color-neutral-600: #727272;
+  --color-neutral-700: #484848;
+  --color-neutral-800: #2e2e2e;
+  --color-neutral-900: #1e1e1e;
+  --color-neutral-950: #111111;
 
-  /* Square corners everywhere (Omarchy: `cornerRadius: 0`). Components keep their
+  /* Square corners everywhere. Components keep their
      `rounded-*` classes, so the radius stays one edit away. `rounded-full` is left
      for real circles only: status dots and avatars. */
   --radius: 0px;
@@ -93,39 +93,39 @@
   --radius-3xl: 0px;
 
   /* Borders */
-  --color-border-card: #24283b;
-  --color-border-subtle: #292e42;
-  --color-border-emphasis: #414868;
+  --color-border-card: #282828;
+  --color-border-subtle: #2e2e2e;
+  --color-border-emphasis: #444444;
 
-  /* Terminal block — Tokyo Night, the palette Omarchy ships as its default look
-     (Fork 1, docs/DESIGN_FORKS.md; the previous Ubuntu aubergine preset is kept
-     there). Intentionally dark in BOTH themes — these tokens are NOT overridden in
+  /* Terminal block — graphite, one step LIGHTER than the page and the card, so the
+     window does not merge with them; muted ANSI hues (Fork 1, docs/DESIGN_FORKS.md;
+     Tokyo Night and Ubuntu aubergine presets are kept there). Intentionally dark in BOTH themes — these tokens are NOT overridden in
      the [data-theme="saas"] block, so a terminal stays a terminal on light UI. */
-  --color-term-bg: #0e0e14;
-  --color-term-head: #13141c;
-  --color-term-line: #414868;
-  --color-term-text: #c0caf5;
-  --color-term-dim: #7a82a8;
-  --color-term-prompt: #9ece6a;
-  --color-term-red: #f7768e;
-  --color-term-blue: #7aa2f7;
-  --color-term-cyan: #0db9d7;
-  --color-term-yellow: #e0af68;
+  --color-term-bg: #202020;
+  --color-term-head: #292929;
+  --color-term-line: #3d3d3d;
+  --color-term-text: #e0e0e0;
+  --color-term-dim: #949494;
+  --color-term-prompt: #9dbaa3;
+  --color-term-red: #d98a84;
+  --color-term-blue: #94acc8;
+  --color-term-cyan: #8fb8b8;
+  --color-term-yellow: #d2b77c;
 
   /* Terminal typeface — the same JetBrains Mono as the interface. */
   --font-term: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root {
-  --background: #13141c;
-  --foreground: #c0caf5;
-  --card: #1a1b26;
-  --card-foreground: #c0caf5;
-  --primary: #c0caf5;
-  --primary-foreground: #13141c;
-  --muted: #24283b;
-  --muted-foreground: #8f97bd;
-  --border: #292e42;
+  --background: #111111;
+  --foreground: #dedede;
+  --card: #1c1c1c;
+  --card-foreground: #dedede;
+  --primary: #dedede;
+  --primary-foreground: #111111;
+  --muted: #282828;
+  --muted-foreground: #9a9a9a;
+  --border: #2e2e2e;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
@@ -237,13 +237,13 @@ li {
 
   /* Accent ramp darkened for contrast on light backgrounds.
      Keep in sync with the @theme ramp above when swapping the accent. */
-  --color-accent-100: #e4f3d4;
-  --color-accent-200: #2c4512;
-  --color-accent-300: #385817;
-  --color-accent-400: #44691d;
-  --color-accent-500: #4b7420;
-  --color-accent-600: #44691d;
-  --color-accent-950: #f1f8e9;
+  --color-accent-100: #e3ebe4;
+  --color-accent-200: #263d2d;
+  --color-accent-300: #30503a;
+  --color-accent-400: #3c6147;
+  --color-accent-500: #446c50;
+  --color-accent-600: #3c6147;
+  --color-accent-950: #eff5f0;
 
   /* Theory headings on light UI (Fork 3) */
   --color-heading: #3f3f46;
@@ -276,7 +276,7 @@ li {
 
   /* white/black flip: bg-white/10 overlays and text-white emphasis
      become dark ink on light surfaces */
-  --color-white: #10131a;
+  --color-white: #121212;
   --color-black: #ffffff;
 
   /* Accent hues darkened for contrast on light backgrounds */

@@ -20,7 +20,7 @@ const plexSans = IBM_Plex_Sans({
   display: "swap",
 });
 
-// Interface typeface: JetBrains Mono — Omarchy's default system font (Fork 2,
+// Interface typeface: JetBrains Mono (Fork 2,
 // docs/DESIGN_FORKS.md). Navigation, headings, buttons, meta lines, terminals.
 // cyrillic subset is required — RU is the default locale.
 const jetbrainsMono = JetBrains_Mono({

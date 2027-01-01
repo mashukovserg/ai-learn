@@ -4,8 +4,8 @@ import React from 'react';
 
 /**
  * A styled terminal window used inside theory chapters to show a concrete
- * command sequence. Styled after an Omarchy terminal window: Tokyo
- * Night palette, JetBrains Mono, square hairline frame, no window buttons. Intentionally dark in BOTH
+ * command sequence. Graphite window one step lighter than the page,
+ * muted ANSI hues, JetBrains Mono, square hairline frame, no window buttons. Intentionally dark in BOTH
  * themes (see the --color-term-* tokens in globals.css, which are NOT
  * overridden in the [data-theme="saas"] block) — a terminal stays a terminal
  * on light UI.
@@ -15,7 +15,7 @@ import React from 'react';
  *
  * Line kinds:
  *   { cmd, comment?, prompt? } — a prompt line: `$ cmd   # comment`
- *   { out, tone? }             — an output line; tone maps to the Tango palette
+ *   { out, tone? }             — an output line; tone maps to the --color-term-* tokens
  *                                ('dim' default | 'ok' green | 'bad' red |
  *                                 'dir' blue | 'link' cyan | 'warn' yellow)
  */
