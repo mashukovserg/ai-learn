@@ -263,8 +263,8 @@ export const fineTuning101Tasks: LocalizedTask[] = [
       id: 11,
       type: 'input',
       question: {
-        ru: 'В каком формате файлов нужны данные для файн-тюнинга через OpenAI API?',
-        en: 'What file format is required for fine-tuning data via the OpenAI API?'
+        ru: 'В каком формате готовят файл с примерами для файн-тюнинга через API, если каждая строка — отдельный JSON-объект?',
+        en: 'Which format is used for the example file in fine-tuning via an API, where each line is a separate JSON object?'
       },
       answer: 'JSONL',
       hint: { ru: 'JSON + одна буква...', en: 'JSON + one letter...' },

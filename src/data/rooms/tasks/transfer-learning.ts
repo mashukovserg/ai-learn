@@ -289,8 +289,8 @@ export const transferLearningTasks: LocalizedTask[] = [
     ],
     answer: { ru: 'Да, если провайдер это предлагает: веса остаются у него, а вы получаете идентификатор новой модели', en: 'Yes, if the provider offers it: the weights stay with the provider, and you get the identifier of a new model' },
     explanation: {
-      ru: 'Модели Gemini дообучают в облаке Google, и веса для этого не нужны. Но доступность решает провайдер: OpenAI с мая 2026 года сворачивает свою платформу дообучения. «Невозможно» — слишком сильно, «всегда доступно» — тоже. Промпт веса не меняет и дообучением не является.',
-      en: 'Gemini models are fine-tuned in Google\'s cloud, with no weights needed. But the provider decides availability: since May 2026 OpenAI has been winding down its fine-tuning platform. "Impossible" is too strong, and so is "always available". A prompt does not change weights and is not fine-tuning.'
+      ru: 'Модели Gemini дообучают в облаке Google, и веса для этого не нужны. Но доступность решает провайдер: OpenAI закрыла своё дообучение через API 15 декабря 2026 года. «Невозможно» — слишком сильно, «всегда доступно» — тоже. Промпт веса не меняет и дообучением не является.',
+      en: 'Gemini models are fine-tuned in Google\'s cloud, with no weights needed. But the provider decides availability: OpenAI closed its fine-tuning API on December 15, 2026. "Impossible" is too strong, and so is "always available". A prompt does not change weights and is not fine-tuning.'
     }
   },
 ];
