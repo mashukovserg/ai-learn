@@ -41,6 +41,7 @@ import {
 } from 'lucide-react';
 import { DIFFICULTY_LABELS, ROOM_TASKS, ROOMS_METADATA } from '@/data/rooms';
 import { getRoomProgress } from '@/hooks/useProgress';
+import { sortRooms, type RoomSort } from '@/lib/sortRooms';
 import { toLang } from '@/types/lang';
 
 type ProgressStatus = 'not-started' | 'in-progress' | 'completed';
@@ -183,6 +184,7 @@ export default function RoomsPage(props: {
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [focusFilter, setFocusFilter] = useState<FocusFilter>('all');
+  const [sort, setSort] = useState<RoomSort>('curriculum');
   const [roomSnapshots, setRoomSnapshots] = useState<Record<string, RoomProgressSnapshot>>(() => createInitialRoomSnapshots());
 
   const focusCategories = useMemo(() => {
@@ -214,7 +216,7 @@ export default function RoomsPage(props: {
   }, []);
 
   const filteredRooms = useMemo(
-    () => ROOMS_METADATA.filter((room) => {
+    () => sortRooms(ROOMS_METADATA.filter((room) => {
       const roomStatus = roomSnapshots[room.id]?.status ?? 'not-started';
       const matchesDifficulty = difficultyFilter === 'all' || room.difficulty === difficultyFilter;
       const matchesStatus = statusFilter === 'all' || roomStatus === statusFilter;
@@ -225,8 +227,8 @@ export default function RoomsPage(props: {
         || (focusFilter.startsWith('category:')
           && room.category.en === focusFilter.slice('category:'.length));
       return matchesDifficulty && matchesStatus && matchesFocus;
-    }),
-    [difficultyFilter, focusFilter, roomSnapshots, statusFilter]
+    }), sort),
+    [difficultyFilter, focusFilter, roomSnapshots, sort, statusFilter]
   );
 
   const hasActiveFilters = difficultyFilter !== 'all' || focusFilter !== 'all' || statusFilter !== 'all';
@@ -235,6 +237,7 @@ export default function RoomsPage(props: {
     setDifficultyFilter('all');
     setFocusFilter('all');
     setStatusFilter('all');
+    setSort('curriculum');
   };
 
   return (
@@ -266,12 +269,12 @@ export default function RoomsPage(props: {
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-neutral-500">
                   {lang === 'ru'
-                    ? 'Отберите комнаты по уровню, теме и статусу прогресса.'
-                    : 'Narrow rooms by level, topic, and progress status.'}
+                    ? 'Отберите комнаты по уровню, теме и прогрессу или начните с новых.'
+                    : 'Narrow rooms by level, topic, and progress, or start with the newest.'}
                 </p>
               </div>
 
-              {hasActiveFilters ? (
+              {hasActiveFilters || sort !== 'curriculum' ? (
                 <button
                   type="button"
                   onClick={resetFilters}
@@ -283,6 +286,20 @@ export default function RoomsPage(props: {
             </div>
 
             <div className="space-y-4">
+              <label className="flex flex-col gap-2">
+                <span className="text-xs uppercase tracking-wide text-neutral-500">
+                  {lang === 'ru' ? 'Порядок' : 'Order'}
+                </span>
+                <select
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value as RoomSort)}
+                  className="bg-input border border-border-subtle rounded-lg px-3 py-2 text-sm text-neutral-200 outline-none focus:border-cyan-400/70 transition-colors"
+                >
+                  <option value="curriculum">{lang === 'ru' ? 'По программе' : 'Curriculum order'}</option>
+                  <option value="newest">{lang === 'ru' ? 'Сначала новые' : 'Newest first'}</option>
+                </select>
+              </label>
+
               <label className="flex flex-col gap-2">
                 <span className="text-xs uppercase tracking-wide text-neutral-500">
                   {lang === 'ru' ? 'Сложность' : 'Difficulty'}
@@ -399,7 +416,13 @@ export default function RoomsPage(props: {
                     <Icon size={17} strokeWidth={2} />
                   </div>
                   <span className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-neutral-500">
-                    {room.category[lang]}
+                    {sort === 'newest' ? (
+                      <time dateTime={room.addedAt}>
+                        {new Date(`${room.addedAt}T00:00:00Z`).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US', {
+                          day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+                        })}
+                      </time>
+                    ) : room.category[lang]}
                   </span>
                 </div>
 

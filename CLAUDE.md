@@ -116,7 +116,7 @@ The locale contract lives in `src/types/lang.ts` (`Lang`, `LANGS`, `DEFAULT_LANG
 There is **no runtime validation** of task data — malformed tasks silently become unsolvable. The Vitest suite is the only safety net (see Testing + `docs/AGENTS.md` "Task data validation gate").
 
 ### Adding a new room
-1. Add metadata entry to `src/data/rooms/metadata.ts` (`ROOMS_METADATA`).
+1. Add metadata entry to `src/data/rooms/metadata.ts` (`ROOMS_METADATA`), with `addedAt` = today (`YYYY-MM-DD`; drives "Newest first" in the catalog).
 2. Create `src/data/rooms/tasks/<room-id>.ts` and register it in `src/data/rooms/tasks/index.ts`.
 3. Create `src/components/theory/<RoomName>Theory.tsx`.
 4. Map the theory component in the lazy registry `src/components/theory/index.ts` (a missing mapping fails `check-all` via the registry guard).

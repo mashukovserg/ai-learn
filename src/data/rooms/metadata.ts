@@ -3,6 +3,7 @@ import { LocalizedRoomMetadata } from './types';
 export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   {
     id: 'llm-landscape',
+    addedAt: '2026-03-29',
     title: { ru: 'Ландшафт LLM', en: 'The LLM Landscape' },
     description: {
       ru: 'Изучите экосистему 2026 года: OpenAI, Anthropic, DeepSeek и битву за лидерство в рейтинге ELO.',
@@ -16,6 +17,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'llm-mechanics',
+    addedAt: '2026-03-29',
     title: { ru: 'Как мыслят LLM', en: 'How LLMs Think' },
     description: {
       ru: 'Погрузитесь в токены, предсказание следующего токена, контекстные окна и температуру.',
@@ -29,6 +31,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-history',
+    addedAt: '2026-03-29',
     title: { ru: 'История AI', en: 'History of AI' },
     description: {
       ru: 'Как AI прошел путь от раздела Computer Science к глобальному феномену с реальными последствиями.',
@@ -42,6 +45,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'chatgpt-moment',
+    addedAt: '2026-03-29',
     title: { ru: 'ChatGPT moment', en: 'ChatGPT Moment' },
     description: {
       ru: 'Поворотный момент 2022: как ChatGPT перевёл AI из лабораторий в массовый пользовательский формат.',
@@ -55,6 +59,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'post-chatgpt-history',
+    addedAt: '2026-03-29',
     title: { ru: 'Пост-ChatGPT эпоха', en: 'Post-ChatGPT Era' },
     description: {
       ru: 'Открытые модели против закрытых, гонка за вычислениями и сдвиг к моделям рассуждений.',
@@ -68,6 +73,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'search-retrieval-to-synthesis',
+    addedAt: '2026-08-10',
     title: {
       ru: 'Поиск: от извлечения к синтезу',
       en: 'Search: From Retrieval to Synthesis',
@@ -84,6 +90,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-singularity',
+    addedAt: '2026-03-29',
     title: { ru: 'Сингулярность в AI-дебатах', en: 'Singularity in AI Debates' },
     description: {
       ru: 'Сингулярность как особая идея в AI-сообществе: технологический оптимизм, критика и практические выводы.',
@@ -97,6 +104,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-existential-risk',
+    addedAt: '2026-07-22',
     title: { ru: 'Экзистенциальный риск: анатомия аргумента', en: 'Existential Risk: Anatomy of the Argument' },
     description: {
       ru: 'Что такое экзистенциальный риск по Бострому, правило maxipok и разбор базового аргумента об AI-риске по посылкам — вместе с контраргументами.',
@@ -110,6 +118,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-alignment-limits',
+    addedAt: '2026-08-02',
     title: { ru: 'Чьи ценности? Пределы выравнивания', en: 'Whose Values? The Limits of Alignment' },
     description: {
       ru: 'Двойной вызов Шустера и Килова: почему краудсорсинг, RLHF и конституционный ИИ не дают оснований принимать морально спорные решения систем.',
@@ -123,6 +132,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-political-philosophy',
+    addedAt: '2026-09-07',
     title: { ru: 'Политическая философия ИИ', en: 'Political Philosophy of AI' },
     description: {
       ru: 'Свобода, справедливость, легитимность и демократия: как классические политические идеи помогают разбирать власть современных ИИ-систем.',
@@ -136,6 +146,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'prompting-101',
+    addedAt: '2026-03-29',
     title: { ru: 'Основы промптинга', en: 'Prompting 101' },
     description: {
       ru: 'Системные промпты, few-shot/zero-shot техники и борьба с галлюцинациями.',
@@ -148,6 +159,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-career-trajectories',
+    addedAt: '2026-05-06',
     title: { ru: 'Карьерные траектории в AI', en: 'AI Career Trajectories' },
     description: {
       ru: 'IC, research и management-треки в AI: этапы роста, точки развилки и сигналы выбора подходящей роли.',
@@ -161,6 +173,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'native-multimodality',
+    addedAt: '2026-03-29',
     title: { ru: 'Нативная мультимодальность', en: 'Native Multimodality' },
     description: {
       ru: 'Как модели "видят" и "слышат": image patches, спектрограммы и аудио-токены.',
@@ -173,6 +186,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'prompt-evals',
+    addedAt: '2026-03-29',
     title: { ru: 'Prompt Evaluation & Evals', en: 'Prompt Evaluation & Evals' },
     description: {
       ru: 'Как строить eval-наборы, выбирать метрики и ставить release gate для LLM-фичей.',
@@ -185,6 +199,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-image-creation',
+    addedAt: '2026-03-29',
     title: { ru: 'AI для создания изображений', en: 'AI for Image Creation' },
     description: {
       ru: 'Промпты, композиция, negative prompt, seed и практики коммерческого использования.',
@@ -197,6 +212,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'scaling-hypothesis',
+    addedAt: '2026-03-29',
     title: { ru: 'Гипотеза масштабирования', en: 'The Scaling Hypothesis' },
     description: {
       ru: 'Почему добавление данных и вычислительных мощностей делает ИИ умнее? Разбираем магию масштаба.',
@@ -210,6 +226,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-alignment',
+    addedAt: '2026-03-29',
     title: { ru: 'Alignment: Выравнивание ИИ', en: 'AI Alignment & RLHF' },
     description: {
       ru: 'Как превратить "дикую" нейросеть в послушного помощника: разбор SFT, RLHF, DPO и конституционного ИИ.',
@@ -222,6 +239,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agent-coding-foundations',
+    addedAt: '2026-03-29',
     title: { ru: 'AC-101: Основы агентной разработки', en: 'AC-101: Agent Coding Foundations' },
     description: {
       ru: 'Как превратить работу с coding-агентом в управляемый инженерный цикл: постановка цели, роли, проверки и безопасный релиз.',
@@ -235,6 +253,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-coding-tools',
+    addedAt: '2026-05-06',
     title: { ru: 'AC-102: Инструменты Agent Coding', en: 'AC-102: Agentic Coding Tools' },
     description: {
       ru: 'Как проектировать инструментальный контур coding-агента: контракты вызовов, роли инструментов, guardrails и эксплуатационная надежность.',
@@ -248,6 +267,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-cli-tools',
+    addedAt: '2026-05-06',
     title: { ru: 'AC-201: CLI-инструменты для Agent Coding', en: 'AC-201: CLI Tools for Agent Coding' },
     description: {
       ru: 'Практика инженерного цикла в терминале: быстрый анализ репозитория, безопасные изменения, проверка quality gates и rollback.',
@@ -261,6 +281,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'prompt-contracts',
+    addedAt: '2026-05-06',
     title: { ru: 'AC-103: Промпт-контракты для агентов', en: 'AC-103: Prompt Contracts for Agents' },
     description: {
       ru: 'Как перевести продуктовые цели в исполняемые спецификации: JSON-схемы, negative constraints и борьба с дрейфом логики.',
@@ -274,6 +295,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'multi-agent-collaboration',
+    addedAt: '2026-05-06',
     title: { ru: 'AC-104: Паттерны многоагентного взаимодействия', en: 'AC-104: Multi-Agent Collaboration Patterns' },
     description: {
       ru: 'Как заставить нескольких агентов работать как единая команда: оркестрация, гигиена контекста, передача управления (handoffs) и изоляция задач.',
@@ -287,6 +309,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-testing-loop',
+    addedAt: '2026-05-06',
     title: { ru: 'AC-202: Агентный цикл тестирования', en: 'AC-202: Agentic Testing Loop' },
     description: {
       ru: 'Как построить надежный цикл автономной разработки: Test-First подход, триаж ошибок, петли самоисцеления и борьба с регрессией.',
@@ -300,6 +323,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'git-safety-net',
+    addedAt: '2026-07-29',
     title: {
       ru: 'AC-105: Git как страховка агентной работы',
       en: 'AC-105: Git as a Safety Net for Agent Work',
@@ -316,6 +340,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'github-actions-ci',
+    addedAt: '2026-07-29',
     title: {
       ru: 'AC-206: CI своими руками — GitHub Actions',
       en: 'AC-206: Build Your Own CI with GitHub Actions',
@@ -332,6 +357,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-release-control',
+    addedAt: '2026-07-29',
     title: {
       ru: 'AC-205: Релизный контур для агентного кода',
       en: 'AC-205: Release Control for Agent-Written Code',
@@ -348,6 +374,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-guardrails',
+    addedAt: '2026-08-07',
     title: {
       ru: 'AC-301: Доставка agentic-фич с guardrails',
       en: 'AC-301: Shipping Agentic Features with Guardrails',
@@ -364,6 +391,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-cost-latency',
+    addedAt: '2026-08-07',
     title: {
       ru: 'AC-302: Стоимость и задержка агентов',
       en: 'AC-302: Cost and Latency Control for Agents',
@@ -380,6 +408,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-team-protocols',
+    addedAt: '2026-09-03',
     title: {
       ru: 'AC-303: Командные протоколы Agent Coding',
       en: 'AC-303: Team Protocols for Agent Coding',
@@ -396,6 +425,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-ui-delivery',
+    addedAt: '2026-05-06',
     title: { ru: 'AC-203: Агентная UI-доставка', en: 'AC-203: Agentic UI Delivery' },
     description: {
       ru: 'Мастерство генерации фронтенда: адаптивность, доступность (a11y), работа с дизайн-системами и визуальные петли обратной связи.',
@@ -409,6 +439,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-agents',
+    addedAt: '2026-03-29',
     title: { ru: 'Agents & Tools: Модели с руками', en: 'Agents & Tools: Models with Hands' },
     description: {
       ru: 'От простых чат-ботов к автономным системам: разбор Function Calling, циклов ReAct, планирования и многоагентных сред.',
@@ -422,6 +453,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'deep-search-agents',
+    addedAt: '2026-03-29',
     title: { ru: 'Глубокий поиск в AI-агентах', en: 'Deep Search in AI Agents' },
     description: {
       ru: 'Как агент выполняет глубокий поиск: планирует подзапросы, проверяет источники, управляет задержкой и собирает итог с цитированием.',
@@ -435,6 +467,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-rag',
+    addedAt: '2026-03-29',
     title: { ru: 'RAG: Подключение к реальности', en: 'RAG: Connecting to Reality' },
     description: {
       ru: 'Как заставить ИИ работать с вашими личными данными и документами без галлюцинаций: разбор эмбеддингов, векторных баз и чанкинга.',
@@ -447,6 +480,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-security',
+    addedAt: '2026-03-29',
     title: { ru: 'LLM Security: Атаки на ИИ', en: 'LLM Security: Attacking AI' },
     description: {
       ru: 'Изучите темную сторону ИИ: промпт-инъекции, джейлбрейки, отравление данных и способы защиты корпоративных систем от взлома.',
@@ -459,6 +493,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-research',
+    addedAt: '2026-03-29',
     title: { ru: 'AI Research: ИИ-исследователь', en: 'AI for Research' },
     description: {
       ru: 'Мастер-класс по использованию агентов для академической работы: автоматический поиск статей, синтез знаний и проверка гипотез.',
@@ -472,6 +507,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'transfer-learning',
+    addedAt: '2026-09-28',
     title: {
       ru: 'Transfer learning: предобучение и адаптация',
       en: 'Transfer Learning: Pretrain, Then Adapt',
@@ -488,6 +524,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'fine-tuning-101',
+    addedAt: '2026-03-29',
     title: { ru: 'Файн-тюнинг и адаптация', en: 'Fine-Tuning & Adaptation' },
     description: {
       ru: 'LoRA, QLoRA, полный файн-тюнинг vs промптинг vs RAG: когда и что использовать, подготовка данных и ловушки переобучения.',
@@ -501,6 +538,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'reasoning-models',
+    addedAt: '2026-10-01',
     title: {
       ru: 'Модели-рассуждатели и test-time compute',
       en: 'Reasoning Models and Test-Time Compute',
@@ -517,6 +555,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'llm-interpretability',
+    addedAt: '2026-10-01',
     title: {
       ru: 'Интерпретируемость LLM: от чёрного ящика к схемам',
       en: 'LLM Interpretability: From Black Box to Circuits',
@@ -533,6 +572,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'local-models-101',
+    addedAt: '2026-07-09',
     title: {
       ru: 'Локальные модели 101: свой ИИ без облака',
       en: 'Local Models 101: Your Own AI Without the Cloud',
@@ -549,6 +589,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'llama-3-1-8b',
+    addedAt: '2026-07-09',
     title: {
       ru: 'Llama 3.1 8B: открытая модель, которая меняет правила',
       en: 'Llama 3.1 8B: The Open Model That Changed the Rules',
@@ -565,6 +606,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'local-rag-docs',
+    addedAt: '2026-07-23',
     title: {
       ru: 'Локальный RAG: приватный поиск по своим документам',
       en: 'Local RAG: Private Search over Your Documents',
@@ -581,6 +623,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'embeddings-101',
+    addedAt: '2026-03-29',
     title: { ru: 'Эмбеддинги и векторный поиск', en: 'Embeddings & Vector Search' },
     description: {
       ru: 'Что такое эмбеддинги, как работает семантический поиск, векторные базы данных и стратегии чанкинга для RAG.',
@@ -594,6 +637,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'research-grounding',
+    addedAt: '2026-03-29',
     title: { ru: 'Исследования и заземление (grounding)', en: 'Research & Grounding' },
     description: {
       ru: 'Поймите основы RAG, качество поиска, цитирование источников и калибровку доверия.',
@@ -607,6 +651,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'llm-guardrails',
+    addedAt: '2026-03-29',
     title: { ru: 'Guardrails: Защита и фильтрация', en: 'Guardrails: Safeguarding AI' },
     description: {
       ru: 'Узнайте, как контролировать ввод и вывод LLM с помощью LlamaGuard, NeMo и кастомной логики.',
@@ -619,6 +664,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-regulation-ru',
+    addedAt: '2026-03-29',
     title: { ru: 'AI-регулирование в России 2026', en: 'AI Regulation in Russia 2026' },
     description: {
       ru: 'Разбор нового закона от 18 марта 2026 года: маркировка, уровни риска и ответственность для продуктовых команд.',
@@ -632,6 +678,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-regulation-eu',
+    addedAt: '2026-03-29',
     title: { ru: 'EU AI Act: Глобальный стандарт', en: 'EU AI Act: The Global Standard' },
     description: {
       ru: 'Разбор первого в мире комплексного закона об ИИ: риск-ориентированный подход, запрещенные практики и штрафы до 7% оборота.',
@@ -645,6 +692,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'mcp-tool-ecosystems',
+    addedAt: '2026-05-06',
     title: { ru: 'MCP & Tool Ecosystems', en: 'MCP & Tool Ecosystems' },
     description: {
       ru: 'Model Context Protocol: как AI-модели подключаются к внешним инструментам через единый открытый стандарт — архитектура, серверы, транспорты и безопасность.',
@@ -658,6 +706,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-operating-systems',
+    addedAt: '2027-01-01',
     title: { ru: 'Операционные системы для ИИ-агентов', en: 'Operating Systems for AI Agents' },
     description: {
       ru: 'Что значит «ОС для ИИ» на примере Omarchy, Windows и AIOS: встроенные агенты, локальные модели, права, контейнеры и очередь к модели.',
@@ -671,6 +720,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'agentic-swarm-management',
+    addedAt: '2026-05-06',
     title: { ru: 'Управление агентными роями', en: 'The Agentic Swarm' },
     description: {
       ru: 'Как перейти от "исполнения" к "управлению": делегирование задач роям агентов, контроль качества и архитектура будущего труда.',
@@ -684,6 +734,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'frontier-evals-logic',
+    addedAt: '2026-05-06',
     title: { ru: 'Frontier Evals: Измерение интеллекта', en: 'Frontier Evals: Measuring Intelligence' },
     description: {
       ru: 'Как тестировать модели на границе человеческих знаний: разбор Humanity\'s Last Exam, бенчмарков рассуждений и ловушек заучивания.',
@@ -696,6 +747,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'claude-code-agentic-loop',
+    addedAt: '2026-05-06',
     title: { ru: 'Анатомия цикла Claude Code', en: 'Claude Code Agentic Loop' },
     description: {
       ru: 'Разбор трех фаз работы агента: сбор контекста, выполнение действия и верификация результата.',
@@ -709,6 +761,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'claude-code-pro-workflow',
+    addedAt: '2026-05-06',
     title: { ru: 'Claude Code: Профессиональный воркфлоу', en: 'Claude Code: Pro Workflow' },
     description: {
       ru: 'Мастерство управления сессиями, режимы планирования, контроль токенов и кастомизация CLI.',
@@ -722,6 +775,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'opencode-terminal-agent',
+    addedAt: '2026-08-23',
     title: { ru: 'OpenCode: открытый агент в терминале', en: 'OpenCode: The Open Terminal Agent' },
     description: {
       ru: 'Открытый (MIT) кодинг-агент с подключаемыми моделями: агенты build и plan, файл правил AGENTS.md, откат /undo и шлюз моделей OpenCode Zen — на подлинных снимках рабочей сессии.',
@@ -735,6 +789,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'context-engineering-101',
+    addedAt: '2026-07-21',
     title: { ru: 'Контекст-инжиниринг 101', en: 'Context Engineering 101' },
     description: {
       ru: 'Слои контекста, экономика окна, скиллы и агенты как артефакты, гигиена памяти проекта.',
@@ -748,6 +803,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'taxonomy-matching',
+    addedAt: '2026-07-15',
     title: {
       ru: 'Сопоставление вакансий с таксономией навыков',
       en: 'Matching Jobs to a Skill Taxonomy',
@@ -763,6 +819,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'research-ai-era',
+    addedAt: '2026-08-18',
     title: {
       ru: 'Исследование в эпоху ИИ: метод Эбботта',
       en: 'Research in the AI Era: The Abbott Method',
@@ -779,6 +836,7 @@ export const ROOMS_METADATA: LocalizedRoomMetadata[] = [
   },
   {
     id: 'ai-literature-review',
+    addedAt: '2026-07-31',
     title: {
       ru: 'Литературный обзор в эпоху ИИ',
       en: 'Literature Review in the AI Era',
