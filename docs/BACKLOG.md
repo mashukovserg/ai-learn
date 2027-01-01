@@ -2,6 +2,15 @@
 
 > **Active roadmap:** [`ROADMAP_3M.md`](ROADMAP_3M.md) (2026-05-16 → 2026-08-15) — agents pick work from there first; this file keeps the detailed punch lists and the work log.
 
+## Completed (2027-01-01 — by Claude Code)
+
+- [x] **New room `ai-operating-systems` — Operating Systems for AI Agents / «Операционные системы для ИИ-агентов» (owner's request: content on operating systems for AI, e.g. Omarchy).** (by Claude Code)
+  1. Format and placement are the agent's choice, not the owner's: a room rather than a chapter, because no existing room covers the OS layer; `agentic-systems` path, between `mcp-tool-ecosystems` and `agentic-swarm-management`.
+  2. Six chapters: whose rights the agent uses; Omarchy; local models in a container; the price of convenience (no-ask launch, passwordless sudo, snapshots that skip `/home`); Windows agent workspace and MXC; AIOS. 11 tasks across 7 types, three of them exact-term inputs.
+  3. Sources read: Omarchy manual at tag v4.6.3, pages [17-ai](https://github.com/omacom/omarchy/blob/v4.6.3/manual/17-ai.md), 47-system-snapshots, 48-security; `bin/omarchy-agent`; PR omacom/omarchy#7001; the omarchy.org 4.6 announcement; Microsoft Support "Experimental Agentic Features" (dated edits Oct–Dec 2025); Windows Developer Blog on MXC (2026-10-07); Mei et al., AIOS, arXiv:2403.16971v5 (§2, §3.3–3.8, §4.1, §4.3). Omarchy was not installed or run. Checks: `check-all` green (3074); browser: both locales render, 258–401 words per chapter, input tasks accepted in RU, no overflow at 375 px.
+  4. Left out for lack of a primary source: "Omarchy 4 was built almost entirely by agents" and a third-party audit.
+- [ ] **`ai-operating-systems`: recheck the dated facts** — Omarchy ships several releases a month, the agent workspace page dates from December 2025, and the MXC MicroVM backend was experimental in October 2026. (logged 2027-01-01)
+
 ## Completed (2026-12-14 — by Claude Code)
 
 - [x] **`mcp-tool-ecosystems` Chapter 4 — securing the HTTP transport (TLS, SSH, VPN).** The owner pasted the introduction of a TryHackMe room on secure network protocols. The project has no networking room; Chapter 4 recommended HTTP for remote servers without a word on protecting the channel. Rewritten for MCP, not copied. (by Claude Code)

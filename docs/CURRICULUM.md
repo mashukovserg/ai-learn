@@ -40,6 +40,7 @@
   - *Topics:* Prompt Injection, Jailbreaking, Defense patterns (Dual-LLM).
 - [x] **AI Research (ИИ-исследователь)** — 5 tasks (Enriched)
   - *Topics:* Automated search, synthesis, hypothesis testing.
+- [x] **Operating Systems for AI Agents** (`ai-operating-systems`, agentic-systems path) — 11 tasks across 7 types; Omarchy, Windows agent isolation, AIOS; rights, containers, and the queue for the model (added 2027-01-01)
 
 ### Module 5: Practice
 - [x] **Prompt Evaluation & Evals** — 6 tasks
