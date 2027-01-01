@@ -24,7 +24,7 @@ export const ROLES: Role[] = [
     name: { en: 'Foundational', ru: 'Основы' },
     icon: Book,
     color: 'emerald',
-    accentColor: '#7fae4f',
+    accentColor: '#7fa287',
     skills: [
       { name: 'Python Programming', slug: 'python' },
       { name: 'Math & Statistics', slug: 'math' },

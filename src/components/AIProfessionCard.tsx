@@ -7,8 +7,8 @@ import { ProfessionCard } from '@/data/professions';
 
 function progressTone(progress: number) {
   if (progress >= 15) return 'text-accent-200 border-accent-300/50 bg-accent-500/10';
-  if (progress >= 8) return 'text-cyan-200 border-cyan-300/50 bg-cyan-500/10';
-  return 'text-neutral-200 border-white/35 bg-white/5';
+  if (progress >= 8) return 'text-neutral-200 border-border-emphasis bg-white/5';
+  return 'text-neutral-400 border-border-subtle bg-white/5';
 }
 
 export default function AIProfessionCard({ profession }: { profession: ProfessionCard }) {
@@ -84,7 +84,7 @@ export default function AIProfessionCard({ profession }: { profession: Professio
           ))}
         </div>
 
-        <div className="mt-auto flex items-center justify-between border-t border-border-subtle pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border-subtle pt-4">
           <div className="flex items-center gap-2 text-sm text-neutral-400">
             <SignalHigh size={14} className={profession.difficulty === 'Beginner' ? 'text-accent-300' : profession.difficulty === 'Intermediate' ? 'text-warning-300' : 'text-rose-300'} />
             <span>{difficultyLabel}</span>

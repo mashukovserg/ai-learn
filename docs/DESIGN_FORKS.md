@@ -23,7 +23,91 @@ Russian mirror: [`DESIGN_FORKS.ru.md`](DESIGN_FORKS.ru.md).
 
 ---
 
-## Current direction — Omarchy (owner's decision, 2027-01-01)
+> **One picker for every fork:** [`design-picker.html`](design-picker.html) shows all open forks on one live
+> mock-up (room, catalog, paths; dark and light; desktop and phone) and copies the chosen set as text.
+> Its values are copied from this file and `globals.css`: when a pick or a preset changes, update the picker too.
+
+## Current direction — Omarchy for the structure, our own graphite for the colors (owner's decision, 2027-01-01)
+
+**Update of the same day.** The first pass read as a copy of Omarchy, so the owner asked for a shift towards
+gray and black. From Omarchy we keep the structure: square corners, 1 px lines, flat fills, a monospace
+interface. The colors are ours: pure grays with no blue, and Sage (Fork 4) as the only accent. Tokyo Night
+is demoted to an alternative; its complete preset is below. Rows about Tokyo Night and `#9ece6a` in the
+table describe the first pass.
+
+Current surfaces:
+
+```css
+--color-base: #111111;
+--color-deep: #0a0a0a;
+--color-card-dark: #171717;
+--color-card: #1c1c1c;
+--color-input: #141414;
+--color-muted: #282828;
+--color-heading: #e4e4e4;
+--color-neutral-100: #f0f0f0;
+--color-neutral-200: #dedede;
+--color-neutral-300: #c2c2c2;
+--color-neutral-400: #a6a6a6;
+--color-neutral-500: #8c8c8c;
+--color-neutral-600: #727272;
+--color-neutral-700: #484848;
+--color-neutral-800: #2e2e2e;
+--color-neutral-900: #1e1e1e;
+--color-neutral-950: #111111;
+--color-border-card: #282828;
+--color-border-subtle: #2e2e2e;
+--color-border-emphasis: #444444;
+--background: #111111;
+--foreground: #dedede;
+--card: #1c1c1c;
+--card-foreground: #dedede;
+--primary: #dedede;
+--primary-foreground: #111111;
+--muted: #282828;
+--muted-foreground: #9a9a9a;
+--border: #2e2e2e;
+```
+
+Previous surfaces — Tokyo Night (a few hours on 2027-01-01). Lost because the blue tint is what made the site look copied:
+
+```css
+--color-base: #13141c;
+--color-deep: #0e0e14;
+--color-card-dark: #16171f;
+--color-card: #1a1b26;
+--color-input: #16171f;
+--color-muted: #24283b;
+--color-heading: #c0caf5;
+--color-neutral-100: #dbe1ff;
+--color-neutral-200: #c0caf5;
+--color-neutral-300: #a9b1d6;
+--color-neutral-400: #969ec4;
+--color-neutral-500: #7f87ad;
+--color-neutral-600: #656d94;
+--color-neutral-700: #414868;
+--color-neutral-800: #292e42;
+--color-neutral-900: #1f2335;
+--color-neutral-950: #13141c;
+--color-border-card: #24283b;
+--color-border-subtle: #292e42;
+--color-border-emphasis: #414868;
+--background: #13141c;
+--foreground: #c0caf5;
+--card: #1a1b26;
+--card-foreground: #c0caf5;
+--primary: #c0caf5;
+--primary-foreground: #13141c;
+--muted: #24283b;
+--muted-foreground: #8f97bd;
+--border: #292e42;
+```
+
+**Light theme grays (2027-01-01).** The owner said gray on white does not work. The palest text step was
+`#9e9e9e` (2.7:1). Now `neutral-400/500/600` are `#383838` / `#505050` / `#696969`, all at least 4.7:1 on every
+light surface. Previous: `#4d4d4d` / `#6f6f6f` / `#9e9e9e`, heading `#3f3f46`, borders `#e4e4e4` / `#dcdcdc` / `#cfcfcf`.
+
+### First pass (2027-01-01)
 
 The owner named [Omarchy](https://omarchy.org/) as an important design reference: the site should move
 closer to its aesthetics. This sets the direction for Forks 1–4 and 6. The exact values below are the
@@ -93,7 +177,25 @@ terminal on light UI too. Any new preset must preserve this.
 > judging a font) plus a palette terminal that exercises `dir`/`link`/`warn`, and emits a
 > paste-ready token block. Judge a preset on real output, not on hex values.
 
-### Current pick — Tokyo Night, as in Omarchy (since 2027-01-01)
+### Current pick — graphite, muted ANSI (since 2027-01-01)
+
+One step lighter than the page and the card: Alternative C showed that a near-black window merges with a near-black page. The prompt is Sage.
+
+```css
+--color-term-bg: #202020;
+--color-term-head: #292929;
+--color-term-line: #3d3d3d;
+--color-term-text: #e0e0e0;
+--color-term-dim: #949494;
+--color-term-prompt: #9dbaa3;
+--color-term-red: #d98a84;
+--color-term-blue: #94acc8;
+--color-term-cyan: #8fb8b8;
+--color-term-yellow: #d2b77c;
+--font-term: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+```
+
+### Previous pick — Tokyo Night, as in Omarchy (a few hours on 2027-01-01)
 
 Part of the Omarchy direction above. One palette and one typeface with the interface; the header has a
 title and no window buttons. Size went 14px → 13px because JetBrains Mono is wider than Ubuntu Mono.
@@ -266,9 +368,11 @@ text will look mis-scaled.
 **Context.** Opened and resolved 2026-07-21 by the owner: the emerald-vs-aubergine clash (Fork 1)
 was to be fixed by re-coloring the **headings and similar accents**, not the terminal.
 
-### Current pick — Tokyo Night light foreground (since 2027-01-01)
+### Current pick — light neutral gray (since 2027-01-01)
 
-`--color-heading: #c0caf5` on dark UI; light UI keeps `#3f3f46`. The rule is the same: headings are not the accent.
+*Tokyo Night `#c0caf5` held this place for a few hours on 2027-01-01.*
+
+`--color-heading: #e4e4e4` on dark UI; `#1f1f1f` on light UI (was `#3f3f46`). The rule is the same: headings are not the accent.
 
 ### Previous pick — light gray (2026-07-21 … 2027-01-01)
 
@@ -327,7 +431,31 @@ migrated to a semantic ramp, so this fork is now a token edit rather than a repo
 `src/__tests__/design-tokens.test.ts`, which fails `check-all` if a literal palette name comes
 back.
 
-### Current pick — Tokyo Night green (since 2027-01-01)
+### Current pick — Sage (since 2027-01-01)
+
+The owner's earlier pick from `green-accent-picker.html`. A gray-leaning green suits the graphite surfaces and is not Omarchy's accent. 500 equals 400 so that text and fills stay readable on `#111`; the light values are new and give at least 5.3:1.
+
+```css
+/* @theme */
+--color-accent-100: #e3ebe4;
+--color-accent-200: #c3d4c6;
+--color-accent-300: #9dbaa3;
+--color-accent-400: #7fa287;
+--color-accent-500: #7fa287;
+--color-accent-600: #5f8468;
+--color-accent-950: #14241a;
+
+/* [data-theme="saas"] */
+--color-accent-100: #e3ebe4;
+--color-accent-200: #263d2d;
+--color-accent-300: #30503a;
+--color-accent-400: #3c6147;
+--color-accent-500: #446c50;
+--color-accent-600: #3c6147;
+--color-accent-950: #eff5f0;
+```
+
+### Previous pick — Tokyo Night green (a few hours on 2027-01-01)
 
 ```css
 /* @theme */
@@ -362,7 +490,7 @@ back.
 --color-accent-500: #059669;  --color-accent-600: #047857;  --color-accent-950: #ecfdf5;
 ```
 
-### Candidate — Sage (prioritized by the owner in `green-accent-picker.html`)
+### Original values — Sage (prioritized by the owner in `green-accent-picker.html`)
 
 Verified live on 2026-07-21 by overriding the ramp at runtime: the whole site followed — nav,
 breadcrumbs, difficulty chips, callouts, progress. Ready to paste:
