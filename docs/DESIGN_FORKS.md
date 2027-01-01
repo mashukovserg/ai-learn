@@ -23,6 +23,10 @@ Russian mirror: [`DESIGN_FORKS.ru.md`](DESIGN_FORKS.ru.md).
 
 ---
 
+> **One picker for every fork:** [`design-picker.html`](design-picker.html) shows all open forks on one live
+> mock-up (room, catalog, paths; dark and light; desktop and phone) and copies the chosen set as text.
+> Its values are copied from this file and `globals.css`: when a pick or a preset changes, update the picker too.
+
 ## Current direction — Omarchy for the structure, our own graphite for the colors (owner's decision, 2027-01-01)
 
 **Update of the same day.** The first pass read as a copy of Omarchy, so the owner asked for a shift towards
@@ -98,6 +102,10 @@ Previous surfaces — Tokyo Night (a few hours on 2027-01-01). Lost because the 
 --muted-foreground: #8f97bd;
 --border: #292e42;
 ```
+
+**Light theme grays (2027-01-01).** The owner said gray on white does not work. The palest text step was
+`#9e9e9e` (2.7:1). Now `neutral-400/500/600` are `#383838` / `#505050` / `#696969`, all at least 4.7:1 on every
+light surface. Previous: `#4d4d4d` / `#6f6f6f` / `#9e9e9e`, heading `#3f3f46`, borders `#e4e4e4` / `#dcdcdc` / `#cfcfcf`.
 
 ### First pass (2027-01-01)
 
@@ -364,7 +372,7 @@ was to be fixed by re-coloring the **headings and similar accents**, not the ter
 
 *Tokyo Night `#c0caf5` held this place for a few hours on 2027-01-01.*
 
-`--color-heading: #e4e4e4` on dark UI; light UI keeps `#3f3f46`. The rule is the same: headings are not the accent.
+`--color-heading: #e4e4e4` on dark UI; `#1f1f1f` on light UI (was `#3f3f46`). The rule is the same: headings are not the accent.
 
 ### Previous pick — light gray (2026-07-21 … 2027-01-01)
 

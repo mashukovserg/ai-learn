@@ -7,6 +7,8 @@
 - [x] **Omarchy design direction, first pass (owner's request).** Square corners, JetBrains Mono interface, Tokyo Night surfaces and terminal, one green accent, flat fills. Mostly tokens in `globals.css`; glows and gradients removed from components. Previous presets are kept in `DESIGN_FORKS.md`. (by Claude Code)
 - [ ] **Hydration mismatch on rooms with a reorder task** — seen in dev on `agentic-cli-tools`: the server and the client render the items in a different order. Likely cause: `Math.random()` in the initial state of `TaskTimeline`. Not caused by the design pass. (logged 2027-01-01)
 - [x] **Own graphite palette instead of Tokyo Night (owner's request: the copying of Omarchy should not show).** Pure gray and black surfaces, Sage accent, graphite terminal; structure unchanged. Checked in both themes, at 375px and in the completion modal. (by Claude Code)
+- [x] **Light theme: darker grays, and one picker for all design forks (owner's request).** No text step below 4.7:1 on light surfaces; `docs/design-picker.html` combines forks 1–6. (by Claude Code)
+- [ ] **Owner: choose a set in `docs/design-picker.html`** — then apply it to the site. (logged 2027-01-01)
 - [ ] **Design follow-ups:** palette switcher; page structure (Fork 6) in the Omarchy direction. (logged 2027-01-01)
 
 ## Completed (2026-12-14 — by Claude Code)

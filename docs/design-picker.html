@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Learn · пикер дизайна: все развилки</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#1b1b1b;color:#e4e4e4;font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;display:grid;grid-template-columns:330px minmax(0,1fr)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-align:left}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---- panel ---- */
+.panel{height:100vh;overflow:auto;border-right:1px solid #3a3a3a;padding:18px 16px 30px;background:#1b1b1b}
+.panel h1{font-size:17px;font-weight:600;margin-bottom:4px}
+.panel .lead{color:#b4b4b4;font-size:13px;margin-bottom:14px}
+.set{border-top:1px solid #343434;padding:12px 0}
+.set h2{font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.set h2 i{font-style:normal;font-weight:400;color:#a0a0a0;white-space:nowrap}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt{border:1px solid #484848;padding:5px 9px;font-size:13px;display:flex;align-items:center;gap:7px;min-height:32px}
+.opt:hover{border-color:#8a8a8a}
+.opt[aria-pressed=true]{background:#e4e4e4;color:#111;border-color:#e4e4e4}
+.sw{display:inline-flex}.sw{outline:1px solid #6a6a6a}.sw b{width:10px;height:14px;display:block}
+.note{color:#b4b4b4;font-size:12.5px;margin-top:8px;line-height:1.45}
+.acts{display:grid;gap:8px;margin-top:6px}
+.acts button{border:1px solid #6a6a6a;padding:9px 12px;text-align:center}
+.acts .main{background:#e4e4e4;color:#111;font-weight:600}
+textarea{width:100%;height:190px;margin-top:10px;background:#111;color:#dcdcdc;border:1px solid #484848;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
+
+/* ---- stage ---- */
+.right{height:100vh;display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid #3a3a3a}
+.bar .opts{margin:0}
+.view{flex:1;overflow:auto;padding:18px;background:#2b2b2b}
+.site{container-type:inline-size;margin:0 auto;max-width:1360px;background:var(--base);color:var(--t2);font-family:var(--fui);font-size:14px;line-height:1.6;border:1px solid var(--b2)}
+.site.phone{max-width:375px}
+.site a{color:inherit;text-decoration:none}
+.site h3,.site h4,.site h5{font-family:var(--fh);color:var(--head);font-weight:600;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.site .r{border-radius:var(--r)}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr)}
+.side{background:var(--card-dark);border-right:1px solid var(--b1);padding:16px 10px;min-height:720px}
+.logo{font-family:var(--fui);font-weight:600;color:var(--t1);font-size:17px;padding:0 8px 16px}
+.nav{display:flex;align-items:center;gap:10px;padding:7px 10px;font-size:13px;color:var(--t4);border-radius:var(--r)}
+.nav .ic{width:15px;height:15px;border:1.5px solid currentColor;border-radius:min(var(--r),4px);flex:none}
+.nav.on{background:var(--hover);color:var(--t1)}.nav.on .ic{color:var(--a)}
+.text .nav{padding:4px 10px}.text .nav .ic{display:none}.text .nav.on{background:none;color:var(--a);font-weight:600}
+.navh{display:none;font-size:11px;color:var(--t5);padding:14px 10px 4px}.text .navh{display:block}
+.top{height:48px;border-bottom:1px solid var(--b1);background:var(--card-dark);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;font-size:13px;color:var(--t4)}
+.srch{background:var(--input);border:1px solid var(--b2);border-radius:var(--r);padding:5px 12px;color:var(--t5);width:min(260px,55%)}
+.main{padding:24px 24px 40px}
+.crumb{font-size:12.5px;color:var(--t4);margin-bottom:12px}.crumb b{color:var(--a);font-weight:500}
+.h1{font-size:28px;margin-bottom:10px}
+.meta{font-size:12.5px;color:var(--t4)}
+.chip{display:inline-block;border:1px solid var(--aline);background:var(--afill);color:var(--a);padding:2px 8px;font-size:11.5px;border-radius:var(--r);margin-right:10px}
+.card{background:var(--card-dark);border:1px solid var(--b1);border-radius:var(--r)}
+.btn{display:inline-block;background:var(--a3);color:var(--a950);font-weight:600;padding:8px 16px;border-radius:var(--r);font-size:13.5px;white-space:nowrap}
+.read{font-family:var(--fread);font-size:15.5px;line-height:1.8;color:var(--t2)}
+.read p{margin:12px 0;max-width:70ch}.read .term{color:var(--a);border-bottom:1px dotted var(--a)}
+.read h4{font-size:20px;margin-bottom:6px}
+.tw{background:var(--tbg);border:1px solid var(--tline);border-radius:var(--r);margin:18px 0;font-family:var(--fterm);font-size:var(--tsize);line-height:1.65;color:var(--ttext);overflow:hidden}
+.tw .th{background:var(--thead);border-bottom:1px solid var(--tline);padding:7px 14px;color:var(--tdim);font-size:12px}
+.tw pre{font:inherit;padding:12px 14px;overflow-x:auto}
+.tw .p{color:var(--tp)}.tw .d{color:var(--tdim)}.tw .e{color:var(--tred)}.tw .b{color:var(--tblue)}.tw .c{color:var(--tcyan)}.tw .y{color:var(--tyel)}
+.task{font-family:var(--fread);font-size:14px;color:var(--t2)}
+.task .q{margin-bottom:10px;color:var(--t2)}
+.ans{border:1px solid var(--b2);background:var(--base);border-radius:var(--r);padding:8px 10px;margin-bottom:6px;color:var(--t4);font-size:13.5px;display:flex;gap:10px;line-height:1.45}
+.ans::before{content:"";width:13px;height:13px;border:1px solid var(--b3);border-radius:min(var(--r),3px);flex:none;margin-top:4px}
+.ans.sel{border-color:var(--t5);color:var(--t1)}.ans.sel::before{background:var(--t4)}
+.bar2{height:4px;background:var(--muted);border-radius:var(--r);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--a)}
+
+/* room layouts */
+.room-a{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:18px;align-items:start}
+.room-a .read{padding:26px 30px}.room-a .tasks{padding:18px}.room-a .task{border:1px solid var(--b1);padding:12px;border-radius:var(--r);margin-top:12px}
+.room-b{display:grid;grid-template-columns:170px minmax(0,1fr) 210px;gap:32px;margin-top:22px;align-items:start;border-top:1px solid var(--b1);padding-top:20px}
+.lst{font-size:13px;color:var(--t4);display:grid;gap:7px}.lst .hd{font-size:11.5px;color:var(--t5)}.lst .on{color:var(--a)}
+.lst .row{display:flex;gap:8px}.lst .row span:first-child{color:var(--t5);min-width:1.4em}
+.room-c{max-width:760px;margin:22px auto 0;border-top:1px solid var(--b1);padding-top:20px}
+.room-c .task{border-left:2px solid var(--a);padding:4px 0 4px 18px;margin:26px 0}
+
+/* catalog */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.rc{padding:14px;position:relative;display:flex;flex-direction:column;gap:7px;min-height:168px}
+.rc .topl{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--t4)}
+.rc .ico{width:30px;height:30px;border:1px solid var(--cat);background:color-mix(in srgb,var(--cat) 12%,transparent);border-radius:var(--r);display:grid;place-items:center;color:var(--cat);font-size:13px}
+.rc h5{font-size:14.5px}.rc p{font-size:13px;color:var(--t4);line-height:1.5}
+.rc .ft{margin-top:auto;font-size:12px;color:var(--t4);display:flex;justify-content:space-between}
+.rc .pg{position:absolute;left:0;bottom:0;height:2px;background:var(--a)}
+.spine .rc{border-left:3px solid var(--cat);min-height:140px}.spine .rc .topl{display:none}.spine .rc .cn{color:var(--cat)}
+.rc .cn{display:none}.spine .rc .cn{display:inline}
+.list{margin-top:20px;border-top:1px solid var(--b2)}
+.lr{display:grid;grid-template-columns:34px minmax(0,1fr) 130px 90px 60px;gap:12px;padding:8px 6px;border-bottom:1px solid var(--b1);font-size:13px;color:var(--t4)}
+.lr b{color:var(--t1);font-weight:500}.lr .s{color:var(--t5)}.lr.done .s{color:var(--a)}
+
+/* paths */
+.pa{display:flex;gap:18px;align-items:center;padding:20px;margin-top:14px}.pa>div:nth-child(2){flex:1;min-width:0}
+.pa .ico{width:44px;height:44px;border:1px solid var(--aline);background:var(--afill);border-radius:var(--r);flex:none}
+.site .pt{font-size:16px}.pd{font-size:13px;color:var(--t4)}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:24px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--b2)}
+.pbw{border-top:1px solid var(--b2);margin-top:20px}
+.pc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;margin-top:20px;border-top:1px solid var(--b2);padding-top:18px}
+.pc .it{padding:6px 10px;color:var(--t4);font-size:13.5px;display:flex;justify-content:space-between;border-left:2px solid transparent}.pc .it.on{border-color:var(--a);color:var(--t1);background:var(--hover)}
+.pc .rm{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid var(--b1);font-size:13.5px;color:var(--t3)}.pc .rm span:last-child{margin-left:auto;color:var(--t4);font-size:12px}
+.pdg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.pdg .card{padding:16px;display:grid;gap:8px}
+
+@container (max-width:900px){
+  .app{grid-template-columns:1fr}.side{display:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .room-a,.room-b{grid-template-columns:1fr}.room-b .lst.ch{display:none}
+}
+@container (max-width:560px){
+  .main{padding:18px 14px 30px}.h1{font-size:22px}.room-a .read{padding:16px}
+  .grid,.pdg,.pc,.pb{grid-template-columns:1fr}.pa{flex-direction:column;align-items:flex-start}
+  .lr{grid-template-columns:30px minmax(0,1fr) 56px}.lr>:nth-child(3),.lr>:nth-child(4){display:none}
+}
+@media (max-width:820px){
+  html,body{height:auto}
+  body{display:flex;flex-direction:column}
+  .right{height:58vh;position:sticky;top:0;z-index:2;border-bottom:1px solid #6a6a6a;background:#1b1b1b}.view{padding:0}.site{border:0}
+  .bar{padding:8px 10px;gap:8px}.wd{display:none}
+  .panel{height:auto;border:0;order:2}
+}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .12s}}
+</style>
+</head>
+<body>
+<aside class="panel" aria-label="Развилки">
+  <h1>Пикер дизайна</h1>
+  <p class="lead">Каждый блок — одна развилка. Нажмите вариант, макет изменится сразу. В конце скопируйте выбор и пришлите его в чат.</p>
+  <div class="set"><h2>Готовые наборы</h2><div class="opts" id="presets"></div></div>
+  <div id="sets"></div>
+  <div class="set">
+    <h2>Мой выбор</h2>
+    <div class="acts"><button class="main" id="copy">Скопировать выбор</button></div>
+    <textarea id="out" readonly aria-label="Текст с выбранными вариантами"></textarea>
+  </div>
+</aside>
+<main class="right">
+  <div class="bar">
+    <div class="opts" id="screens" aria-label="Страница"></div>
+    <div class="opts" id="themes" aria-label="Тема"></div>
+    <div class="opts wd" id="widths" aria-label="Ширина"></div>
+  </div>
+  <div class="view"><div class="site" id="site"></div></div>
+</main>
+
+<script>
+/* ---------- data: presets mirror docs/DESIGN_FORKS.md and globals.css ---------- */
+const T=(tbg,thead,tline,ttext,tdim,tp,tred,tblue,tcyan,tyel)=>({tbg,thead,tline,ttext,tdim,tp,tred,tblue,tcyan,tyel});
+const S=(base,deep,cardDark,input,muted,b1,b2,b3,t1,t2,t3,t4,t5)=>({base,deep,'card-dark':cardDark,input,muted,b1,b2,b3,t1,t2,t3,t4,t5});
+const MONO='ui-monospace,Menlo,Consolas,monospace', SANS='"Segoe UI",system-ui,sans-serif';
+const jb='"JetBrains Mono",'+MONO, px='"IBM Plex Sans",'+SANS, pm='"IBM Plex Mono",'+MONO, um='"Ubuntu Mono",'+MONO, it='Inter,'+SANS;
+
+const FORKS=[
+ {id:'surface',n:'Поверхности тёмной темы',f:'1–4',theme:'dark',o:[
+  ['graphite','Графит',S('#111111','#0a0a0a','#171717','#141414','#282828','#282828','#2e2e2e','#444444','#f0f0f0','#dedede','#c2c2c2','#8c8c8c','#727272'),'Чистый серый и чёрный, без оттенка. Сейчас в PR.'],
+  ['black','Почти чёрный',S('#070707','#000000','#0d0d0d','#0a0a0a','#212121','#212121','#292929','#414141','#f0f0f0','#dedede','#c2c2c2','#8c8c8c','#757575'),'Новый вариант: ещё темнее, рамки заметнее на фоне.'],
+  ['warm','Тёплый графит',S('#121211','#0e0e0d','#171715','#1a1917','#2d2b28','#2b2926','#302e2b','#393733','#f5f5f5','#e5e5e5','#d4d4d4','#8a8a8a','#6f6f6f'),'Был на сайте до 01.01.2027.'],
+  ['tokyo','Tokyo Night',S('#13141c','#0e0e14','#16171f','#16171f','#24283b','#24283b','#292e42','#414868','#dbe1ff','#c0caf5','#a9b1d6','#7f87ad','#656d94'),'Палитра Omarchy. Сходство с ним видно сразу.']]},
+ {id:'light',n:'Серый в светлой теме',f:'новая',theme:'light',o:[
+  ['strong','Контрастный',S('#fafafa','#f2f2f2','#ffffff','#ffffff','#e6e6e6','#d8d8d8','#d0d0d0','#adadad','#0f0f0f','#171717','#262626','#505050','#696969'),'Вторичный текст 8:1, самый бледный 5,5:1. Сейчас в PR.'],
+  ['ink','Почти чёрный',S('#ffffff','#f4f4f4','#ffffff','#ffffff','#e2e2e2','#cccccc','#c0c0c0','#8f8f8f','#000000','#0a0a0a','#141414','#333333','#4d4d4d'),'Серого текста почти нет: фон белый, всё тёмное.'],
+  ['paper','Тёплая бумага',S('#f6f4ef','#edeae3','#fcfbf8','#fcfbf8','#e3dfd6','#d9d4c9','#cfc9bd','#a59f92','#14120e','#1f1c17','#2e2a24','#534e45','#6a6459'),'Серый заменён тёплым тоном, фон не белый.'],
+  ['old','Как было',S('#fafafa','#f2f2f2','#ffffff','#ffffff','#efefef','#e4e4e4','#dcdcdc','#cfcfcf','#0f0f0f','#1a1a1a','#333333','#6f6f6f','#9e9e9e'),'Самый бледный текст 2,7:1, ниже нормы 4,5:1.']]},
+ {id:'accent',n:'Акцент',f:'4',o:[
+  ['sage','Sage',{d:['#7fa287','#9dbaa3','#14241a'],l:['#3c6147','#30503a','#eff5f0']},'Приглушённый серо-зелёный. Сейчас в PR.'],
+  ['emerald','Изумруд',{d:['#34d399','#6ee7b7','#022c22'],l:['#047857','#065f46','#ecfdf5']},'Был с начала проекта. Самый яркий.'],
+  ['lime','Салатовый',{d:['#9ece6a','#b4dc8a','#172110'],l:['#44691d','#385817','#f1f8e9']},'Зелёный Omarchy.'],
+  ['mono','Без цвета',{d:['#dedede','#e4e4e4','#111111'],l:['#171717','#171717','#ffffff']},'Новый вариант: кнопки и ссылки белые или чёрные.']]},
+ {id:'head',n:'Шрифт интерфейса и заголовков',f:'2a',o:[
+  ['mono','Всё моно',{fui:jb,fh:jb},'JetBrains Mono в меню и заголовках. Сейчас на сайте.'],
+  ['split','Заголовки обычные',{fui:jb,fh:px},'Меню моно, заголовки IBM Plex Sans: короче и меньше похоже на Omarchy.'],
+  ['plex','Семья Plex',{fui:pm,fh:px},'Меню IBM Plex Mono, заголовки Plex Sans: одна шрифтовая семья.'],
+  ['sans','Всё обычное',{fui:px,fh:px},'IBM Plex Sans везде. Было до 01.01.2027.'],
+  ['inter','Inter',{fui:it,fh:it},'Самый нейтральный, характера меньше.']]},
+ {id:'hcol',n:'Цвет заголовков теории',f:'3',o:[
+  ['light','Светлый серый',{d:'#e4e4e4',l:'#1f1f1f'},'Сейчас в PR.'],
+  ['text','Цвет текста',{d:'var(--t1)',l:'var(--t1)'},'Классическая типографика: заголовок — жирный текст.'],
+  ['dim','Приглушённый',{d:'#9e9e9e',l:'#5c5c5c'},'Тихо, но может читаться как неактивный.'],
+  ['acc','Акцент',{d:'var(--a)',l:'var(--a)'},'Было до 21.07.2026. Спорит со ссылками.']]},
+ {id:'term',n:'Терминал',f:'1',o:[
+  ['graphite','Графит',T('#202020','#292929','#3d3d3d','#e0e0e0','#949494','#9dbaa3','#d98a84','#94acc8','#8fb8b8','#d2b77c'),'Светлее страницы на шаг. Сейчас в PR.'],
+  ['aub','Ubuntu',T('#300a24','#26071c','#4a1839','#eeeeec','#a1889b','#8ae234','#ef2929','#729fcf','#34e2e2','#fce94f'),'Баклажан. Был до 01.01.2027, самый узнаваемый.'],
+  ['tokyo','Tokyo Night',T('#0e0e14','#13141c','#414868','#c0caf5','#7a82a8','#9ece6a','#f7768e','#7aa2f7','#0db9d7','#e0af68'),'Как в Omarchy.'],
+  ['tango','Tango на сером',T('#1e1e1e','#282828','#3a3a3a','#eeeeec','#8f8f8f','#8ae234','#ef2929','#729fcf','#34e2e2','#fce94f'),'Тот же графит, но яркие цвета.'],
+  ['black','Чёрный',T('#0d0d0d','#191919','#2a2a2a','#d4d4d4','#808080','#34d399','#f87171','#60a5fa','#22d3ee','#fbbf24'),'Исходный. На чёрной странице сливается с фоном.'],
+  ['solar','Solarized',T('#002b36','#01212b','#073642','#93a1a1','#748a90','#859900','#dc322f','#268bd2','#2aa198','#b58900'),'Не примерялся на сайте.'],
+  ['drac','Dracula',T('#282a36','#21222c','#44475a','#f8f8f2','#8490bd','#50fa7b','#ff5555','#bd93f9','#8be9fd','#f1fa8c'),'Не примерялся на сайте.']]},
+ {id:'tfont',n:'Шрифт терминала',f:'2b',o:[
+  ['jb','JetBrains Mono',{fterm:jb,tsize:'13px'},'Сейчас на сайте.'],
+  ['pm','IBM Plex Mono',{fterm:pm,tsize:'13px'},'Одна семья с текстом.'],
+  ['um','Ubuntu Mono',{fterm:um,tsize:'14.5px'},'Узкие буквы, подходит к баклажану.']]},
+ {id:'radius',n:'Углы',f:'к 6',o:[
+  ['0','Прямые',{r:'0px'},'Сейчас на сайте.'],['3','Чуть скруглены',{r:'3px'},'Мягче, но всё ещё строго.'],['8','Скруглённые',{r:'8px'},'Было до 01.01.2027.']]},
+ {id:'shell',n:'Боковое меню',f:'6',o:[
+  ['icons','Строки с иконками',{},'Сейчас на сайте.'],['text','Только текст',{},'Мелкие заголовки разделов, активный пункт цветом.']]},
+ {id:'room',n:'Страница комнаты',f:'6',screen:'room',o:[
+  ['a','Задания справа',{},'Сейчас: рамка теории и колонка карточек.'],['b','Три колонки',{},'Слева главы, справа список заданий, в центре чтение.'],['c','Задания в тексте',{},'Одна колонка, задание сразу после главы.']]},
+ {id:'cards',n:'Каталог комнат',f:'5',screen:'catalog',o:[
+  ['b','Тихая карточка',{},'Ваш выбор от 23.08.2026.'],['c','Корешок',{},'Категория — цветная полоса слева.'],['d','Список',{},'Много комнат на экране, но без описаний.']]},
+ {id:'paths',n:'Пути обучения',f:'6',screen:'paths',o:[
+  ['a','Большие блоки',{},'Сейчас на сайте.'],['b','Строки',{},'Тонкие линии, прогресс справа.'],['c','Две колонки',{},'Слева пути, справа комнаты пути.'],['d','Сетка',{},'Компактные карточки в два столбца.']]}
+];
+const PRESETS={
+ 'Сейчас в PR':{},
+ 'Советует Claude':{head:'split',shell:'text',room:'b',paths:'b'},
+ 'До 01.01.2027':{surface:'warm',light:'old',accent:'emerald',head:'sans',term:'aub',tfont:'um',radius:'8'},
+ 'Omarchy':{surface:'tokyo',accent:'lime',term:'tokyo'}
+};
+const DEF=Object.fromEntries(FORKS.map(f=>[f.id,f.o[0][0]])); Object.assign(DEF,{screen:'room',theme:'dark',width:'desk'});
+const state={...DEF};
+/* keys are checked against the option lists: the hash is free text */
+const VALID={screen:['room','catalog','paths'],theme:['dark','light'],width:['desk','phone']};
+FORKS.forEach(f=>VALID[f.id]=f.o.map(o=>o[0]));
+new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{if(VALID[k]&&VALID[k].includes(v))state[k]=v});
+
+const $=s=>document.querySelector(s), pick=id=>{const f=FORKS.find(x=>x.id===id);return f.o.find(o=>o[0]===state[id])};
+const btn=(label,on,fn,sw)=>{const b=document.createElement('button');b.className='opt';b.type='button';b.setAttribute('aria-pressed',on);
+ if(sw){const s=document.createElement('span');s.className='sw';sw.forEach(c=>{const i=document.createElement('b');i.style.background=c;s.append(i)});b.append(s)}
+ b.append(label);b.onclick=fn;return b};
+const set=o=>{Object.assign(state,o);render()};
+
+function swatch(f,o){const v=o[2];
+ if(f.id==='surface'||f.id==='light')return[v.base,v['card-dark'],v.b3,v.t4];
+ if(f.id==='accent')return v[state.theme==='light'?'l':'d'].slice(0,2);
+ if(f.id==='term')return[v.tbg,v.tp,v.tblue,v.tred];return null}
+
+/* ---------- mock pages, real room data ---------- */
+const TERM=`<div class="tw"><div class="th">agent · zsh</div><pre><span class="p">$</span> rg "validateSession" src/  <span class="d"># discover: где живёт логика</span>
+<span class="b">src/auth/service.ts</span><span class="d">:41:  function validateSession(token)</span>
+<span class="p">$</span> npm run check-all  <span class="d"># verify: линт, типы, тесты</span>
+<span class="e">✗ 1 failed</span>  <span class="y">⚠ 2 warnings</span>  <span class="c">session.test.ts</span>
+<span class="p">✓ lint · tsc · 1706 passed</span></pre></div>`;
+const P1=`<h4>Глава 1: CLI как контур управления агентной разработкой</h4><p>В этой комнате CLI рассматривается как рабочий контур, а не как набор случайных команд. Когда <span class="term">агент</span> работает через терминал, команда видит последовательность шагов, аргументы и результат каждого шага.</p>`;
+const P2=`<p>Ограничение модели на этапе <span class="term">inference</span> остаётся ключевым: она мыслит только в пределах <span class="term">контекстного окна</span>. Поэтому в CLI-цикле сначала фиксируют контекст и границы, затем делают изменение.</p>`;
+const TASK=`<div class="task"><div class="q">Какое утверждение лучше описывает роль CLI в agent coding?</div><div class="ans">CLI нужен только для запуска одной команды в конце релиза.</div><div class="ans sel">CLI — это управляемый контур исследования, изменения и проверки.</div><div class="ans">CLI можно пропустить, если модель выдала длинное объяснение.</div></div>`;
+const ROOMHEAD=`<div class="crumb">Комнаты › Агентная разработка › <b>AC-201</b></div><h3 class="h1">AC-201: CLI-инструменты для Agent Coding</h3><div class="meta"><span class="chip">Средний</span>35 мин</div>`;
+const row=(a,b,on)=>`<div class="row ${on?'on':''}"><span>${a}</span><span>${b}</span></div>`;
+const VIEWS={
+ room(){const k=state.room;
+  if(k==='a')return ROOMHEAD+`<div class="room-a"><div class="card read">${P1+P2+TERM}</div><div><div class="card tasks"><h4 style="font-size:16px">Задания комнаты</h4>${TASK}</div><div class="card tasks" style="margin-top:14px"><div class="meta" style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Прогресс</span><span>30%</span></div><div class="bar2"><i style="width:30%"></i></div></div></div></div>`;
+  if(k==='b')return ROOMHEAD+`<div class="room-b"><div class="lst ch"><div class="hd">Главы</div>${row(1,'CLI как контур',1)+row(2,'Поиск и чтение')+row(3,'Правки и откат')+row(4,'Проверка')}</div><div class="read">${P1+P2+TERM}</div><div class="lst"><div class="hd">Задания, 3 из 10</div>${row('✓','Роль CLI')+row('✓','Порядок шагов')+row('✓','Термин: откат')+row('4','Что проверить до выпуска',1)+row('5','Разложить команды')}<div class="bar2"><i style="width:30%"></i></div></div></div>`;
+  return ROOMHEAD+`<div class="room-c read">${P1+TERM}${TASK}${P2}</div>`},
+ catalog(){const k=state.cards,d=state.theme==='dark',c={o:d?'#7fa8d8':'#2456a6',i:d?'#a996d6':'#6a3fb5',a:d?'#7fbcc4':'#14707d'};
+  const R=[['Ландшафт LLM','Изучите экосистему 2026 года: OpenAI, Anthropic, DeepSeek.','Основы',c.o,'Новичок','25 мин',100],['Как мыслят LLM','Токены, предсказание следующего токена, контекстные окна.','Основы',c.o,'Новичок','25 мин',40],['ChatGPT moment','Поворотный момент 2022: AI становится массовым.','Идеи',c.i,'Новичок','25 мин',0],['CLI-инструменты','Контур исследования, изменения и проверки.','Агенты',c.a,'Средний','35 мин',30],['История AI','От раздела Computer Science к глобальному феномену.','Основы',c.o,'Новичок','25 мин',0],['Поиск: от извлечения к синтезу','Что произошло, когда выдачей стал ответ.','Идеи',c.i,'Средний','35 мин',0]];
+  const h=`<h3 class="h1">Все комнаты</h3><div class="meta">Каждая комната — интерактивный урок с теорией и заданиями.</div>`;
+  if(k==='d')return h+`<div class="list">${R.map(r=>`<div class="lr ${r[6]===100?'done':''}"><span class="s">${r[6]===100?'[x]':r[6]?'[~]':'[ ]'}</span><b>${r[0]}</b><span>${r[2]}</span><span>${r[4]}</span><span>${r[5]}</span></div>`).join('')}</div>`;
+  return h+`<div class="grid ${k==='c'?'spine':''}">${R.map(r=>`<div class="card rc" style="--cat:${r[3]}"><div class="topl"><span class="ico">›_</span><span>${r[2]}</span></div><h5>${r[0]}</h5><p>${r[1]}</p><div class="ft"><span><span class="cn">${r[2]} · </span>${r[4]} · ${r[5]}</span><span style="color:var(--a)">${r[6]===100?'✓':r[6]?r[6]+'%':''}</span></div>${r[6]?`<i class="pg" style="width:${r[6]}%"></i>`:''}</div>`).join('')}</div>`},
+ paths(){const k=state.paths,R=[['Основы AI','Точка входа: история, термины и концепции LLM.',30],['Идеи и споры об ИИ','Как менялись представления об интеллекте.',0],['Агентные системы','Агенты, MCP и управление несколькими агентами.',0],['Агентная разработка','Инженерные циклы с coding-агентами.',12]];
+  const h=`<h3 class="h1">Пути обучения</h3><div class="meta">Структурированные треки от новичка до практика.</div>`, pg=n=>`<div class="bar2"><i style="width:${n}%"></i></div>`;
+  if(k==='a')return h+R.map((r,i)=>`<div class="card pa"><span class="ico"></span><div><h5 class="pt">${r[0]}</h5><div class="pd">${r[1]}</div></div>${`<span class="btn">${r[2]?'Продолжить':'Начать путь'} →</span>`}</div>`).join('');
+  if(k==='b')return h+`<div class="pbw">${R.map(r=>`<div class="pb"><div><h5 class="pt">${r[0]}</h5><div class="pd">${r[1]}</div></div><div><div class="pd" style="margin-bottom:6px">${r[2]?r[2]+'% · продолжить':'не начат'}</div>${pg(r[2])}</div></div>`).join('')}</div>`;
+  if(k==='c')return h+`<div class="pc"><div>${R.map((r,i)=>`<div class="it ${i?'':'on'}"><span>${r[0]}</span><span>${r[2]}%</span></div>`).join('')}</div><div><h4 style="font-size:19px">Основы AI</h4><div class="pd" style="margin:6px 0 12px">${R[0][1]}</div><span class="btn">Продолжить →</span><div style="margin-top:14px">${['Ландшафт LLM','Как мыслят LLM','История AI','Карьерные траектории в AI'].map((x,i)=>`<div class="rm"><span>${i+1}</span><span>${x}</span><span>${i===3?35:25} мин</span></div>`).join('')}</div></div></div>`;
+  return h+`<div class="pdg">${R.map(r=>`<div class="card"><h5 class="pt">${r[0]}</h5><div class="pd">${r[1]}</div>${pg(r[2])}</div>`).join('')}</div>`}
+};
+
+function vars(){const L=state.theme==='light',k=L?'l':'d',a=pick('accent')[2][k];
+ return{...pick(L?'light':'surface')[2],...pick('head')[2],...pick('term')[2],...pick('tfont')[2],...pick('radius')[2],fread:px,a:a[0],a3:a[1],a950:a[2],
+  head:pick('hcol')[2][k],hover:L?'rgba(0,0,0,.09)':'rgba(255,255,255,.1)',afill:a[0]+'1a',aline:a[0]+'59'}}
+
+function summary(){const ch=FORKS.filter(f=>state[f.id]!==DEF[f.id]);
+ return'Мой выбор в пикере дизайна\n\n'+FORKS.map(f=>`${f.n}: ${pick(f.id)[1]}${state[f.id]!==DEF[f.id]?' (изменить)':''}`).join('\n')
+  +`\n\nОтличий от PR: ${ch.length}\nКод: ${FORKS.map(f=>f.id+'='+state[f.id]).join('&')}`}
+
+function render(){
+ const s=$('#site');s.className='site'+(state.width==='phone'?' phone':'');
+ for(const[k,v]of Object.entries(vars()))s.style.setProperty('--'+k,v);
+ const on={room:'Все комнаты',catalog:'Все комнаты',paths:'Пути обучения'}[state.screen];
+ const nav=x=>`<div class="nav ${x===on?'on':''}"><span class="ic"></span>${x}</div>`;
+ s.innerHTML=`<div class="app"><div class="side ${state.shell==='text'?'text':''}"><div class="logo">&gt;_ AI-Learn</div><div class="navh">Учёба</div>${['Панель управления','Пути обучения','Все комнаты','Профессии AI'].map(nav).join('')}<div class="navh">Практика</div>${['Лаборатории','Соревнования'].map(nav).join('')}<div class="navh">Прочее</div>${['FAQ','Профиль'].map(nav).join('')}</div><div><div class="top"><span class="srch">Поиск комнат...</span><span>0 очков</span></div><div class="main">${VIEWS[state.screen]()}</div></div></div>`;
+ const host=$('#sets');host.replaceChildren(...FORKS.map(f=>{const d=document.createElement('div');d.className='set';d.innerHTML=`<h2>${f.n}<i>развилка ${f.f}</i></h2>`;
+  const o=document.createElement('div');o.className='opts';
+  f.o.forEach(x=>o.append(btn(x[1],state[f.id]===x[0],()=>set({[f.id]:x[0],...(f.theme?{theme:f.theme}:{}),...(f.screen?{screen:f.screen}:{}),...((f.id==='term'||f.id==='tfont'||f.id==='hcol')?{screen:'room'}:{})}),swatch(f,x))));
+  const n=document.createElement('p');n.className='note';n.textContent=pick(f.id)[3];d.append(o,n);return d}));
+ $('#presets').replaceChildren(...Object.entries(PRESETS).map(([n,p])=>btn(n,FORKS.every(f=>state[f.id]===(p[f.id]??DEF[f.id])),()=>set({...Object.fromEntries(FORKS.map(f=>[f.id,DEF[f.id]])),...p}))));
+ const group=(el,key,list)=>$(el).replaceChildren(...list.map(([v,n])=>btn(n,state[key]===v,()=>set({[key]:v}))));
+ group('#screens','screen',[['room','Комната'],['catalog','Каталог'],['paths','Пути']]);
+ group('#themes','theme',[['dark','Тёмная'],['light','Светлая']]);
+ group('#widths','width',[['desk','Компьютер'],['phone','Телефон']]);
+ $('#out').value=summary();
+ try{history.replaceState(null,'','#'+new URLSearchParams(state))}catch(e){}
+}
+/* keep keyboard focus: render() rebuilds the buttons, so read the clicked one in the capture phase */
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const t=b.textContent,p=b.closest('.opts').id||b.closest('.set')?.querySelector('h2')?.textContent;
+ setTimeout(()=>{const g=[...document.querySelectorAll('.opts')].find(o=>(o.id||o.closest('.set')?.querySelector('h2')?.textContent)===p);[...(g?.children||[])].find(x=>x.textContent===t)?.focus({preventScroll:true})})},true);
+$('#copy').onclick=async()=>{const b=$('#copy'),o=$('#out');let ok=false;
+ try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){o.focus();o.select();try{ok=document.execCommand('copy')}catch(_){}}
+ b.textContent=ok?'Скопировано':'Выделено: скопируйте вручную';setTimeout(()=>b.textContent='Скопировать выбор',2000)};
+render();
+</script>
+</body>
+</html>
