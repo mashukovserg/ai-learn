@@ -55,7 +55,7 @@ export default function RadarChart({ data, color, onLabelClick }: RadarChartProp
             key={`grid-${i}`}
             d={path}
             fill="none"
-            stroke="#282828"
+            stroke="var(--color-border-emphasis)"
             strokeWidth="1"
           />
         ))}
@@ -65,7 +65,7 @@ export default function RadarChart({ data, color, onLabelClick }: RadarChartProp
           <path
             key={`axis-${i}`}
             d={path}
-            stroke="#282828"
+            stroke="var(--color-border-emphasis)"
             strokeWidth="1"
           />
         ))}
@@ -96,7 +96,7 @@ export default function RadarChart({ data, color, onLabelClick }: RadarChartProp
               key={`label-${i}`}
               x={x}
               y={y}
-              fill="#737373"
+              fill="var(--color-neutral-400)"
               fontSize="11"
               fontWeight="500"
               textAnchor={anchor}

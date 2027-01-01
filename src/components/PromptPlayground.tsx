@@ -153,7 +153,7 @@ export default function PromptPlayground({ lang, config }: PromptPlaygroundProps
                         key={i}
                         type="button"
                         onClick={() => applySuggestion(s.prompt[lang])}
-                        className="text-xs px-3 py-1.5 rounded-full border border-accent-500/25 text-accent-400 hover:bg-accent-500/10 hover:border-accent-500/40 transition-colors"
+                        className="text-xs px-3 py-1.5 rounded-md border border-accent-500/25 text-accent-400 hover:bg-accent-500/10 hover:border-accent-500/40 transition-colors"
                       >
                         {s.label[lang]}
                       </button>

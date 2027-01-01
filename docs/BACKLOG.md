@@ -2,6 +2,12 @@
 
 > **Active roadmap:** [`ROADMAP_3M.md`](ROADMAP_3M.md) (2026-05-16 → 2026-08-15) — agents pick work from there first; this file keeps the detailed punch lists and the work log.
 
+## Completed (2027-01-01, design — by Claude Code)
+
+- [x] **Omarchy design direction, first pass (owner's request).** Square corners, JetBrains Mono interface, Tokyo Night surfaces and terminal, one green accent, flat fills. Mostly tokens in `globals.css`; glows and gradients removed from components. Previous presets are kept in `DESIGN_FORKS.md`. (by Claude Code)
+- [ ] **Hydration mismatch on rooms with a reorder task** — seen in dev on `agentic-cli-tools`: the server and the client render the items in a different order. Likely cause: `Math.random()` in the initial state of `TaskTimeline`. Not caused by the design pass. (logged 2027-01-01)
+- [ ] **Design follow-ups:** palette switcher; page structure (Fork 6) in the Omarchy direction. (logged 2027-01-01)
+
 ## Completed (2026-12-14 — by Claude Code)
 
 - [x] **`mcp-tool-ecosystems` Chapter 4 — securing the HTTP transport (TLS, SSH, VPN).** The owner pasted the introduction of a TryHackMe room on secure network protocols. The project has no networking room; Chapter 4 recommended HTTP for remote servers without a word on protecting the channel. Rewritten for MCP, not copied. (by Claude Code)

@@ -59,7 +59,7 @@ export default function ProfessionsPage(props: {
         </p>
       </div>
 
-      <section className="mb-8 rounded-[1.75rem] border border-border-card bg-card-dark p-5 md:p-6">
+      <section className="mb-8 rounded-2xl border border-border-card bg-card-dark p-5 md:p-6">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_240px_220px]">
           <label className="flex items-center gap-3 rounded-xl border border-border-card bg-base px-4 py-3">
             <Search size={18} className="text-neutral-500" />

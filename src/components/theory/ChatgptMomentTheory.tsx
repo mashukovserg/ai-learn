@@ -160,14 +160,14 @@ export default function ChatgptMomentTheory({ lang }: { lang: string }) {
         <div className="grid grid-cols-1 gap-2  mb-6">
           <div className="flex items-center gap-4 bg-black/20 p-3 rounded-lg border border-white/5">
             <div className="w-24 text-neutral-500 font-mono">Netflix</div>
-            <div className="h-2 flex-1 bg-neutral-800 rounded-full overflow-hidden">
+            <div className="h-2 flex-1 bg-neutral-800 rounded-md overflow-hidden">
               <div className="h-full bg-neutral-600" style={{ width: '100%' }} />
             </div>
             <div className="w-20 text-right">3.5y</div>
           </div>
           <div className="flex items-center gap-4 bg-accent-500/10 p-3 rounded-lg border border-accent-500/20">
             <div className="w-24 text-accent-400 font-bold font-mono">ChatGPT</div>
-            <div className="h-2 flex-1 bg-neutral-800 rounded-full overflow-hidden">
+            <div className="h-2 flex-1 bg-neutral-800 rounded-md overflow-hidden">
               <div className="h-full bg-accent-500" style={{ width: '2%' }} />
             </div>
             <div className="w-20 text-right text-accent-400 font-bold">5d</div>

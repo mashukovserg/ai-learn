@@ -7,12 +7,12 @@
      name: `text-base` paints text in the page background instead of sizing it, and
      `md:text-base` even beats a plain `text-neutral-*` on the same element. Use `bg-base`
      freely; never `text-base` (guarded in src/__tests__/design-tokens.test.ts). */
-  --color-base: #121211;
-  --color-deep: #0e0e0d;
-  --color-card-dark: #171715;
-  --color-card: #1c1b19;
-  --color-input: #1a1917;
-  --color-muted: #2d2b28;
+  --color-base: #13141c;
+  --color-deep: #0e0e14;
+  --color-card-dark: #16171f;
+  --color-card: #1a1b26;
+  --color-input: #16171f;
+  --color-muted: #24283b;
 
   /* ============================================================
      ACCENT RAMP — the semantic brand color. Components must use
@@ -20,15 +20,15 @@
      guard in src/__tests__/design-tokens.test.ts enforces this.
      Swapping the whole site accent = editing the values below
      (+ the [data-theme="saas"] overrides). See docs/DESIGN_FORKS.md.
-     Shades mirror Tailwind's emerald so the migration was a no-op.
+     Current ramp: Tokyo Night green (#9ece6a), the accent of omarchy.org.
      ============================================================ */
-  --color-accent-100: #d1fae5;
-  --color-accent-200: #a7f3d0;
-  --color-accent-300: #6ee7b7;
-  --color-accent-400: #34d399;
-  --color-accent-500: #10b981;
-  --color-accent-600: #059669;
-  --color-accent-950: #022c22;
+  --color-accent-100: #e4f3d4;
+  --color-accent-200: #cbe8ae;
+  --color-accent-300: #b4dc8a;
+  --color-accent-400: #9ece6a;
+  --color-accent-500: #9ece6a;
+  --color-accent-600: #7fae4f;
+  --color-accent-950: #172110;
 
 
   /* ============================================================
@@ -65,55 +65,77 @@
      accent: chapter headings sat too close to the aubergine terminal.
      Hierarchy is carried by size and weight; the accent stays for interactive
      things (<Term> links, buttons, progress). Flipped for light UI below. */
-  --color-heading: #d4d4d4;
+  --color-heading: #c0caf5;
+
+  /* Neutral ramp — Tokyo Night foregrounds instead of Tailwind's gray, so every
+     existing `text-neutral-*` / `border-neutral-*` follows the palette. */
+  --color-neutral-100: #dbe1ff;
+  --color-neutral-200: #c0caf5;
+  --color-neutral-300: #a9b1d6;
+  --color-neutral-400: #969ec4;
+  --color-neutral-500: #7f87ad;
+  --color-neutral-600: #656d94;
+  --color-neutral-700: #414868;
+  --color-neutral-800: #292e42;
+  --color-neutral-900: #1f2335;
+  --color-neutral-950: #13141c;
+
+  /* Square corners everywhere (Omarchy: `cornerRadius: 0`). Components keep their
+     `rounded-*` classes, so the radius stays one edit away. `rounded-full` is left
+     for real circles only: status dots and avatars. */
+  --radius: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
 
   /* Borders */
-  --color-border-card: #2b2926;
-  --color-border-subtle: #302e2b;
-  --color-border-emphasis: #393733;
+  --color-border-card: #24283b;
+  --color-border-subtle: #292e42;
+  --color-border-emphasis: #414868;
 
-  /* Terminal block — Ubuntu GNOME Terminal look: the signature aubergine
-     background (#300A24) with the Tango ANSI palette, set in Ubuntu Mono
-     (--font-term). Restored 2026-07-21: the earlier gray swap was a misread of
-     the owner's intent — the clash with emerald is being solved by re-coloring
-     the HEADINGS, not the terminal (docs/DESIGN_FORKS.md, Forks 1 & 3).
-     Intentionally dark in BOTH themes — these tokens are NOT overridden in the
-     [data-theme="saas"] block, so a terminal stays a terminal on light UI. */
-  --color-term-bg: #300a24;
-  --color-term-head: #26071c;
-  --color-term-line: #4a1839;
-  --color-term-text: #eeeeec;
-  --color-term-dim: #a1889b;
-  --color-term-prompt: #8ae234;
-  --color-term-red: #ef2929;
-  --color-term-blue: #729fcf;
-  --color-term-cyan: #34e2e2;
-  --color-term-yellow: #fce94f;
+  /* Terminal block — Tokyo Night, the palette Omarchy ships as its default look
+     (Fork 1, docs/DESIGN_FORKS.md; the previous Ubuntu aubergine preset is kept
+     there). Intentionally dark in BOTH themes — these tokens are NOT overridden in
+     the [data-theme="saas"] block, so a terminal stays a terminal on light UI. */
+  --color-term-bg: #0e0e14;
+  --color-term-head: #13141c;
+  --color-term-line: #414868;
+  --color-term-text: #c0caf5;
+  --color-term-dim: #7a82a8;
+  --color-term-prompt: #9ece6a;
+  --color-term-red: #f7768e;
+  --color-term-blue: #7aa2f7;
+  --color-term-cyan: #0db9d7;
+  --color-term-yellow: #e0af68;
 
-  /* Terminal typeface — Ubuntu Mono, loaded via next/font in layout.tsx. */
-  --font-term: var(--font-ubuntu-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Terminal typeface — the same JetBrains Mono as the interface. */
+  --font-term: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root {
-  --background: #121211;
-  --foreground: #e6e2da;
-  --card: #1c1b19;
-  --card-foreground: #e6e2da;
-  --primary: #e6e2da;
-  --primary-foreground: #121211;
-  --muted: #2d2b28;
-  --muted-foreground: #8f8a82;
-  --border: #302e2b;
+  --background: #13141c;
+  --foreground: #c0caf5;
+  --card: #1a1b26;
+  --card-foreground: #c0caf5;
+  --primary: #c0caf5;
+  --primary-foreground: #13141c;
+  --muted: #24283b;
+  --muted-foreground: #8f97bd;
+  --border: #292e42;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
-  --radius-card: 0.875rem;
-  /* Site typeface — IBM Plex Sans (loaded via next/font in layout.tsx as --font-plex-sans),
-     used for both UI chrome and theory reading. Theory reading is sans by design. */
-  --font-ui: var(--font-plex-sans), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --radius-card: 0px;
+  /* Interface is monospace (JetBrains Mono); long reading text stays IBM Plex Sans:
+     a monospace column of Russian prose is slow to read. */
+  --font-ui: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-reading: var(--font-plex-sans), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -125,9 +147,9 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-ui, "Avenir Next"), "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-ui);
   line-height: 1.65;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.02em;
 }
 
 h1,
@@ -155,10 +177,9 @@ li {
   padding-block: clamp(var(--space-6), 2.2vw, var(--space-10));
 }
 
+/* Flat: no ambient gradients. */
 .app-main {
-  background:
-    radial-gradient(circle at 100% 0%, rgba(44, 85, 61, 0.12), transparent 36%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent 40%);
+  background: none;
 }
 
 .reading-prose {
@@ -177,8 +198,25 @@ li {
   flex-wrap: wrap;
 }
 
+.reading-prose h2,
+.reading-prose h3,
+.reading-prose h4 {
+  font-family: var(--font-ui);
+}
+
 .reading-prose p {
   margin-block: 0.95rem;
+}
+
+::selection {
+  background: var(--color-accent-400);
+  color: var(--color-accent-950);
+}
+
+/* Keyboard focus is always visible, as in a keyboard-first desktop. */
+:focus-visible {
+  outline: 1px solid var(--color-accent-400);
+  outline-offset: 2px;
 }
 
 /* ============================================================
@@ -199,13 +237,13 @@ li {
 
   /* Accent ramp darkened for contrast on light backgrounds.
      Keep in sync with the @theme ramp above when swapping the accent. */
-  --color-accent-100: #d1fae5;
-  --color-accent-200: #064e3b;
-  --color-accent-300: #065f46;
-  --color-accent-400: #047857;
-  --color-accent-500: #059669;
-  --color-accent-600: #047857;
-  --color-accent-950: #ecfdf5;
+  --color-accent-100: #e4f3d4;
+  --color-accent-200: #2c4512;
+  --color-accent-300: #385817;
+  --color-accent-400: #44691d;
+  --color-accent-500: #4b7420;
+  --color-accent-600: #44691d;
+  --color-accent-950: #f1f8e9;
 
   /* Theory headings on light UI (Fork 3) */
   --color-heading: #3f3f46;
@@ -224,11 +262,6 @@ li {
   --muted: #efefef;
   --muted-foreground: #666666;
   --border: #dcdcdc;
-
-  /* Sharper corners: tone down the default radii */
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.5rem;
-  --radius-2xl: 0.625rem;
 
   /* Neutral scale flipped: light-on-dark text becomes dark-on-light */
   --color-neutral-100: #0f0f0f;
@@ -294,24 +327,8 @@ li {
   --color-slate-300: #334155;
 }
 
-[data-theme="saas"] body {
-  letter-spacing: -0.011em;
-}
-
 [data-theme="saas"] h1,
 [data-theme="saas"] h2,
 [data-theme="saas"] h3 {
   letter-spacing: -0.03em;
-}
-
-/* Flat, no ambient gradients — terminal minimalism */
-[data-theme="saas"] .app-main {
-  background: none;
-}
-
-/* Terminal accent: all uppercase labels (badges, panel titles, meta)
-   render in monospace, like terminal chrome */
-[data-theme="saas"] .uppercase {
-  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  letter-spacing: 0.07em;
 }
